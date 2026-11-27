@@ -1,0 +1,64 @@
+{
+  "model": "opusplan",
+  "permissions": {
+    "allow": [
+      "Bash(make:*)",
+      "Bash(pytest:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python -m foundry:*)",
+      "Bash(ruff:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(terraform fmt:*)",
+      "Bash(terraform validate:*)",
+      "Bash(terraform plan:*)",
+      "Bash(aws sts get-caller-identity:*)",
+      "Bash(npm run:*)"
+    ],
+    "deny": [
+      "Edit(./src/foundry/**)",
+      "Edit(/src/foundry/**)",
+      "Write(./src/foundry/**)",
+      "Write(/src/foundry/**)",
+      "Edit(./tests/**)",
+      "Edit(/tests/**)",
+      "Write(./tests/**)",
+      "Write(/tests/**)",
+      "Edit(./examples/**)",
+      "Edit(/examples/**)",
+      "Write(./examples/**)",
+      "Write(/examples/**)",
+      "Edit(./workers/**)",
+      "Edit(/workers/**)",
+      "Write(./workers/**)",
+      "Write(/workers/**)",
+      "Edit(./infra/**)",
+      "Edit(/infra/**)",
+      "Write(./infra/**)",
+      "Write(/infra/**)",
+      "Edit(./.github/workflows/build.yml)",
+      "Edit(/.github/workflows/build.yml)",
+      "Write(./.github/workflows/build.yml)",
+      "Write(/.github/workflows/build.yml)",
+      "Read(./.env)",
+      "Read(./**/*.tfstate)",
+      "Bash(terraform destroy:*)",
+      "Bash(aws iam create-access-key:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sed -n '/^## Statut/,/^## Feuille de route/p' PROGRESS.md 2>/dev/null | head -12"
+          }
+        ]
+      }
+    ]
+  }
+}

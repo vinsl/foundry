@@ -1,0 +1,28 @@
+# Contexte personnel et notes d'entretien : jamais versionnés
+CLAUDE.local.md
+.claude/settings.local.json
+docs/interview-notes.md
+
+# Secrets et état
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+crash.log
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.coverage
+.ruff_cache/
+.venv/
+dist/
+build/
+
+# Site
+site/node_modules/
+site/dist/
+site/.astro/
