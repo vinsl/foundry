@@ -2,11 +2,11 @@
 
 ## Statut
 - Phase en cours : 1 — Jour 1, le cerveau
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 0 h
-- Dernière session : aucune
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 3,5 h
+- Dernière session : 2026-11-27
 
 ## Prochaine action
-Jour 1, étape 2 : `Job` et son chargement sont faits ; reste `WorkerType`, `Schedule`, détection de cycle et tri de Kahn. Commencer sur papier avec les 5 tâches de `robot` (15 min).
+Jour 1, algorithme naïf : sur papier, placer les 5 tâches `robot` de `examples/portfolio.json` sur 1 worker S et 1 worker M (début, fin, `min_memory` respectée ; 15 min), puis en faire le premier test. Première commande : `grep robot examples/portfolio.json`.
 
 ## Feuille de route
 
@@ -21,7 +21,7 @@ Jour 1, étape 2 : `Job` et son chargement sont faits ; reste `WorkerType`, `Sch
 
 ### Jour 1 — Le cerveau (Vincent)
 - [x] `examples/portfolio.json` (36 tâches, dépendances ; voir Décisions)
-- [ ] Modèle : `Job`, `WorkerType`, `Schedule` ; détection de cycle + tri de Kahn
+- [x] Modèle : `Job`, `WorkerType`, `Schedule` ; détection de cycle + tri de Kahn
 - [ ] Algorithme naïf (topologique + premier worker libre)
 - [ ] HEFT (rang ascendant, placement EFT, mémoire, concurrence, λ coût)
 - [ ] Tests à la main + test Hypothesis (dépendances, mémoire, pas de chevauchement)
@@ -80,3 +80,4 @@ Jour 1, étape 2 : `Job` et son chargement sont faits ; reste `WorkerType`, `Sch
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
+- 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
