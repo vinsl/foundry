@@ -1,26 +1,26 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 0 — Mise en place
+- Phase en cours : 1 — Jour 1, le cerveau
 - Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 0 h
 - Dernière session : aucune
 
 ## Prochaine action
-Phase 0, étape 1 : ouvrir le codespace, lancer `claude`, se connecter, puis taper `/reprendre`.
+Jour 1, étape 2 : `Job` et son chargement sont faits ; reste `WorkerType`, `Schedule`, détection de cycle et tri de Kahn. Commencer sur papier avec les 5 tâches de `robot` (15 min).
 
 ## Feuille de route
 
 ### Phase 0 — Mise en place (Claude fait, Vincent valide, ~1 h)
-- [ ] Dépôt GitHub public `vinsl/foundry` créé et ce kit poussé
-- [ ] Codespace ouvert dans VS Code, `make check` vert
-- [ ] Claude Code connecté dans le codespace
-- [ ] AWS SSO configuré (`docs/aws-setup.md`), `aws sts get-caller-identity` OK
-- [ ] Alerte AWS Budgets à 5 $ créée (console, avant toute ressource)
-- [ ] CI `ci.yml` verte sur `main`
-- [ ] Délai d'inactivité du codespace réglé à 30 min (Paramètres GitHub > Codespaces)
+- [x] Dépôt GitHub public `vinsl/foundry` créé et ce kit poussé
+- [x] Codespace ouvert dans VS Code, `make check` vert
+- [x] Claude Code connecté dans le codespace
+- [x] AWS SSO configuré (`docs/aws-setup.md`), `aws sts get-caller-identity` OK
+- [x] Alerte AWS Budgets à 5 $ créée (console, avant toute ressource)
+- [x] CI `ci.yml` verte sur `main`
+- [x] Délai d’inactivité du codespace réglé à 30 min (Paramètres GitHub > Codespaces)
 
 ### Jour 1 — Le cerveau (Vincent)
-- [ ] `examples/portfolio.json` écrit à la main (≈ 31 tâches, dépendances)
+- [x] `examples/portfolio.json` (36 tâches, dépendances ; voir Décisions)
 - [ ] Modèle : `Job`, `WorkerType`, `Schedule` ; détection de cycle + tri de Kahn
 - [ ] Algorithme naïf (topologique + premier worker libre)
 - [ ] HEFT (rang ascendant, placement EFT, mémoire, concurrence, λ coût)
@@ -29,7 +29,8 @@ Phase 0, étape 1 : ouvrir le codespace, lancer `claude`, se connecter, puis tap
 - [ ] Schéma `trace.json` confirmé (docs/trace-schema.md) ; couverture ≥ 80 % activée dans le Makefile
 
 ### Jour 2 — Les ouvriers (Vincent)
-- [ ] Handlers `repo-stats`, `diagram`, `thumbnail`, `cv-pdf`, `chapter`, `manifest`, `scene-catalog`, `scene-assets`
+- [ ] Handlers `repo-stats`, `diagram`, `thumbnail`, `cv-pdf`, `chapter-scene`, `chapter`, `manifest`, `scene-catalog`, `scene-assets`
+- [ ] Format de la description d'une scène et de `scene.json` fixé (docs/scenes.md)
 - [ ] Image Lambda unique (Dockerfile) testée avec l'émulateur Lambda, scannée par Trivy
 
 ### Jour 3 — Terraform depuis zéro (Vincent)
@@ -60,6 +61,7 @@ Phase 0, étape 1 : ouvrir le codespace, lancer `claude`, se connecter, puis tap
 
 ### Phase 7 — Design du portfolio (Claude, en dernier)
 - [ ] Direction artistique (robot qui grandit), animations, responsive, accessibilité
+- [ ] Scènes des chapitres soignées, dessinées et animées depuis `scene.json` (docs/scenes.md)
 
 ### Plus tard
 - [ ] Passage de GitHub Pages à S3 + CloudFront (+ domaine), via Terraform
@@ -68,6 +70,10 @@ Phase 0, étape 1 : ouvrir le codespace, lancer `claude`, se connecter, puis tap
 (gain HEFT vs naïf, durées, coût par construction — vraies valeurs uniquement)
 
 ## Décisions
+- 2026-11-27 : à la demande de Vincent, les tâches répétitives des chapitres `capteur`, `recherche`, `ecole`, `flotte` et `chef-d-orchestre` de `examples/portfolio.json` sont rédigées par Claude et copiées par Vincent (à mentionner honnêtement dans le README) ; `robot` et les tâches globales sont de Vincent.
+- 2026-11-27 : `work` des tâches exprimé en millisecondes (estimations provisoires, remplacées par les mesures).
+- 2026-11-27 : les scènes des chapitres sont la vitrine, à ne pas bâcler ; une tâche `chapter-scene` par chapitre les compose, le site les anime (ADR 0001, docs/scenes.md).
+- 2026-11-27 : alertes AWS Budgets en place : un budget à 0 $ et un budget de 5 € (au lieu de 5 $).
 - 2026-11-27 : monodépôt `vinsl/foundry` ; site servi d'abord sur `vinsl.github.io/foundry`, domaine racine au passage CloudFront.
 - 2026-11-27 : site en Astro (collections Markdown) pour importer les chapitres simplement ; design en phase 7 seulement.
 - 2026-11-27 : zones Vincent verrouillées en écriture pour Claude via `deny` dans `.claude/settings.json`.

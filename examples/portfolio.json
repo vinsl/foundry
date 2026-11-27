@@ -1,0 +1,47 @@
+{
+  "jobs": [
+    {"id": "repo-stats-robot", "type": "repo-stats", "chapter": "robot", "work": 1500, "min_memory": "S", "deps": []},
+    {"id": "diagram-robot", "type": "diagram", "chapter": "robot", "work": 500, "min_memory": "S", "deps": []},
+    {"id": "thumbnail-robot", "type": "thumbnail", "chapter": "robot", "work": 3000, "min_memory": "M", "deps": []},
+    {"id": "chapter-scene-robot", "type": "chapter-scene", "chapter": "robot", "work": 200, "min_memory": "S", "deps": ["diagram-robot", "thumbnail-robot", "repo-stats-robot"]},
+    {"id": "chapter-robot", "type": "chapter", "chapter": "robot", "work": 100, "min_memory": "S", "deps": ["chapter-scene-robot"]},
+    
+    {"id": "diagram-capteur", "type": "diagram", "chapter": "capteur", "work": 500, "min_memory": "S", "deps": []},
+    {"id": "thumbnail-capteur", "type": "thumbnail", "chapter": "capteur", "work": 3000, "min_memory": "M", "deps": []},
+    {"id": "chapter-scene-capteur", "type": "chapter-scene", "chapter": "capteur", "work": 200, "min_memory": "S", "deps": ["diagram-capteur", "thumbnail-capteur"]},
+    {"id": "chapter-capteur", "type": "chapter", "chapter": "capteur", "work": 100, "min_memory": "S", "deps": ["chapter-scene-capteur"]},
+
+    {"id": "diagram-recherche", "type": "diagram", "chapter": "recherche", "work": 500, "min_memory": "S", "deps": []},
+    {"id": "thumbnail-recherche", "type": "thumbnail", "chapter": "recherche", "work": 3000, "min_memory": "M", "deps": []},
+    {"id": "chapter-scene-recherche", "type": "chapter-scene", "chapter": "recherche", "work": 200, "min_memory": "S", "deps": ["diagram-recherche", "thumbnail-recherche"]},
+    {"id": "chapter-recherche", "type": "chapter", "chapter": "recherche", "work": 100, "min_memory": "S", "deps": ["chapter-scene-recherche"]},
+
+    {"id": "repo-stats-ecole", "type": "repo-stats", "chapter": "ecole", "work": 1500, "min_memory": "S", "deps": []},
+    {"id": "diagram-ecole", "type": "diagram", "chapter": "ecole", "work": 500, "min_memory": "S", "deps": []},
+    {"id": "thumbnail-ecole", "type": "thumbnail", "chapter": "ecole", "work": 3000, "min_memory": "M", "deps": []},
+    {"id": "chapter-scene-ecole", "type": "chapter-scene", "chapter": "ecole", "work": 200, "min_memory": "S", "deps": ["repo-stats-ecole", "diagram-ecole", "thumbnail-ecole"]},
+    {"id": "chapter-ecole", "type": "chapter", "chapter": "ecole", "work": 100, "min_memory": "S", "deps": ["chapter-scene-ecole"]},
+
+    {"id": "repo-stats-flotte", "type": "repo-stats", "chapter": "flotte", "work": 6000, "min_memory": "S", "deps": []},
+    {"id": "diagram-flotte", "type": "diagram", "chapter": "flotte", "work": 500, "min_memory": "S", "deps": []},
+    {"id": "thumbnail-flotte", "type": "thumbnail", "chapter": "flotte", "work": 3000, "min_memory": "M", "deps": []},
+    {"id": "chapter-scene-flotte", "type": "chapter-scene", "chapter": "flotte", "work": 200, "min_memory": "S", "deps": ["repo-stats-flotte", "diagram-flotte", "thumbnail-flotte"]},
+    {"id": "chapter-flotte", "type": "chapter", "chapter": "flotte", "work": 100, "min_memory": "S", "deps": ["chapter-scene-flotte"]},
+
+    {"id": "repo-stats-chef-d-orchestre", "type": "repo-stats", "chapter": "chef-d-orchestre", "work": 1500, "min_memory": "S", "deps": []},
+    {"id": "diagram-chef-d-orchestre", "type": "diagram", "chapter": "chef-d-orchestre", "work": 500, "min_memory": "S", "deps": []},
+    {"id": "thumbnail-chef-d-orchestre", "type": "thumbnail", "chapter": "chef-d-orchestre", "work": 3000, "min_memory": "M", "deps": []},
+    {"id": "chapter-scene-chef-d-orchestre", "type": "chapter-scene", "chapter": "chef-d-orchestre", "work": 200, "min_memory": "S", "deps": ["repo-stats-chef-d-orchestre", "diagram-chef-d-orchestre", "thumbnail-chef-d-orchestre"]},
+    {"id": "chapter-chef-d-orchestre", "type": "chapter", "chapter": "chef-d-orchestre", "work": 100, "min_memory": "S", "deps": ["chapter-scene-chef-d-orchestre"]},
+    
+    {"id": "scene-assets-labo", "type": "scene-assets", "chapter": "global", "work": 400, "min_memory": "M", "deps": []},
+    {"id": "scene-assets-data", "type": "scene-assets", "chapter": "global", "work": 400, "min_memory": "M", "deps": []},
+    {"id": "scene-assets-atelier", "type": "scene-assets", "chapter": "global", "work": 400, "min_memory": "M", "deps": []},
+    {"id": "scene-assets-serveurs", "type": "scene-assets", "chapter": "global", "work": 400, "min_memory": "M", "deps": []},
+    {"id": "scene-assets-default", "type": "scene-assets", "chapter": "global", "work": 400, "min_memory": "M", "deps": []},
+
+    {"id": "scene-catalog", "type": "scene-catalog", "chapter": "global", "work": 200, "min_memory": "S", "deps": []},
+    {"id": "cv-pdf", "type": "cv-pdf", "chapter": "global", "work": 10000, "min_memory": "L", "deps": []},
+    {"id": "manifest", "type": "manifest", "chapter": "global", "work": 300, "min_memory": "S", "deps": ["chapter-robot", "chapter-capteur", "chapter-recherche", "chapter-ecole", "chapter-flotte", "chapter-chef-d-orchestre", "scene-catalog", "cv-pdf", "scene-assets-labo", "scene-assets-data", "scene-assets-atelier", "scene-assets-serveurs", "scene-assets-default"]}
+  ]
+}

@@ -22,7 +22,7 @@ Non-objectifs : le front (fait par Claude, en dernier) ; une API publique ou un 
 Règle main/IA : tout le code de `src/foundry/`, `workers/`, `infra/`, `tests/`, `examples/` et `.github/workflows/build.yml` est écrit par Vincent. L'IA relit sans réécrire. README : « Hand-written, AI-reviewed ».
 
 ## 3. Expérience du visiteur (tout dans le navigateur)
-1. **Chapitres figés** : Pellenc, Rimuel, UTS, l'école (Condorcet), la flotte et l'infra. Chacun porte en bas une ligne grise écrite à la construction : « Schéma généré par l'ouvrier M-2 en 3,1 s ».
+1. **Chapitres figés** : Pellenc, Rimuel, UTS, l'école (Condorcet), la flotte et l'infra. Chacun est mis en scène (voir [scenes.md](scenes.md)) : c'est la vitrine du projet. Chacun porte en bas une ligne grise écrite à la construction : « Schéma généré par l'ouvrier M-2 en 3,1 s ».
 2. **La révélation** : « Tout ce que tu viens de lire a été construit par mon équipe. » Replay animé de la vraie dernière construction (une ligne par ouvrier, vraies durées) + bandeau de preuve (date, commit, temps total, coût, lien vers le run CI).
 3. **À toi d'écrire la suite** : entreprise, poste, type de projet.
    - Entreprise cherchée dans un catalogue d'environ 100 entrées (nom, couleur primaire, secteur), sans logos ; inconnue = couleur neutre + nom saisi sur l'enseigne.
@@ -39,14 +39,15 @@ Règle main/IA : tout le code de `src/foundry/`, `workers/`, `infra/`, `tests/`,
 - Objectif : min C_max + λ · Σ coût ; λ réglé par le visiteur dans la scène.
 - Algorithmes : 1) naïf (topologique, premier worker libre) ; 2) HEFT (rang ascendant, placement à la fin au plus tôt, coût via λ) ; 3) replanification des tâches restantes sur panne, 2 relances max ; 4) bonus : recherche locale (déplacer/échanger).
 
-## 5. Tâches de construction (≈ 31)
+## 5. Tâches de construction (36)
 | Type | Nb | Rôle | Mémoire min | Dépend de |
 |---|---|---|---|---|
-| repo-stats | 6 | stats d'un dépôt via l'API GitHub | S | — |
+| repo-stats | 4 | stats d'un dépôt via l'API GitHub | S | — |
 | diagram | 6 | schéma SVG d'un chapitre (Graphviz, depuis un `.dot`) | S | — |
 | thumbnail | 6 | images d'un chapitre en plusieurs tailles (Pillow) | M | — |
 | cv-pdf | 1 | CV LaTeX générique → PDF public sans téléphone | L | — |
-| chapter | 6 | assemble les briques d'un chapitre (JSON) | S | ses 3 tâches |
+| chapter-scene | 6 | compose la scène d'un chapitre (`scene.json`, ADR 0001) | à mesurer | diagram, thumbnail, repo-stats du chapitre |
+| chapter | 6 | assemble les briques d'un chapitre (JSON) | S | ses briques, dont chapter-scene |
 | manifest | 1 | manifeste final + vérification d'intégrité (hachages) | S | tout |
 | scene-catalog | 1 | catalogue entreprises + mots-clés des postes (`scenes.json`) | S | — |
 | scene-assets | 5 | éléments SVG d'un décor (serveurs, labo, data, atelier, défaut) | M | — |
@@ -66,6 +67,7 @@ Push sur `main` → GitHub Actions (OIDC) : 1) tests, ruff, Checkov, Trivy, Gitl
 2. `trace.json` (schéma : `docs/trace-schema.md`).
 3. `scene_jobs(company, role, project) -> list[Job]`.
 4. `scenes.json` produit par `scene-catalog`.
+5. Un `scene.json` par chapitre, produit par `chapter-scene` (format à fixer).
 
 ## 9. Critères d'acceptation
 - Push sur `main` → construction complète < 10 min + `trace.json` publié.
