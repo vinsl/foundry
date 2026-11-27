@@ -1,12 +1,11 @@
 from dataclasses import dataclass, field
 
-from foundry.jobs import Job
+from foundry.jobs import MEMORY, Job, Jobs
 
 
 @dataclass
 class WorkerType:
     category: str
-    capacity: int
     pace: float
     price: float
     max_concurrency: int
@@ -33,3 +32,31 @@ class Schedule:
         if not self.placements:
             return 0.0
         return max(placement.end for placement in self.placements)
+
+    def schedule_maker(self, jobs: Jobs, WorkerTypes: list[WorkerType]) -> "Schedule":
+        workertypes_end_dict = {wt.category: 0 for wt in WorkerTypes}
+        jobs_end_dict = {job.id: 0 for job in jobs.order}
+        for job in jobs.order:
+            possible_begins = []
+            for workertype in WorkerTypes:
+                if MEMORY[workertype.category] >= MEMORY[job.min_memory]:
+                    is_cold = workertypes_end_dict[workertype.category] == 0
+                    cold_start = workertype.cold_start_time * is_cold
+                    deps_wait = max([jobs_end_dict[dep] for dep in job.deps], default=0)
+                    begin = max(workertypes_end_dict[workertype.category], deps_wait) + cold_start
+                    end = begin + (job.work / workertype.pace)
+                    possible_begins.append((begin, workertype, end))
+            if len(possible_begins) == 0:
+                raise ValueError(f"No suitable worker type found for job {job.id}")
+            begin, workertype, end = min(possible_begins, key=lambda x: x[0])
+            placement = Placement(
+                job=job,
+                worker_type=workertype,
+                begin=begin,
+                end=end,
+                worker_id=f"{workertype.category}_0",
+            )
+            self.add_placement(placement)
+            workertypes_end_dict[workertype.category] = end
+            jobs_end_dict[job.id] = end
+        return self
