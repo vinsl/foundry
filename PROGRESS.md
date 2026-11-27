@@ -2,11 +2,11 @@
 
 ## Statut
 - Phase en cours : 1 — Jour 1, le cerveau
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 3,5 h
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 6 h
 - Dernière session : 2026-11-27
 
 ## Prochaine action
-Jour 1, algorithme naïf : sur papier, placer les 5 tâches `robot` de `examples/portfolio.json` sur 1 worker S et 1 worker M (début, fin, `min_memory` respectée ; 15 min), puis en faire le premier test. Première commande : `grep robot examples/portfolio.json`.
+Jour 1, HEFT : sur papier (15 min), calculer le rang ascendant des 5 tâches `robot` (`durée + max(rang des successeurs)`), les placer par rang décroissant sur S et M au plus tôt **fini**, comparer au naïf (3800). Première commande : `grep robot examples/portfolio.json`.
 
 ## Feuille de route
 
@@ -22,7 +22,7 @@ Jour 1, algorithme naïf : sur papier, placer les 5 tâches `robot` de `examples
 ### Jour 1 — Le cerveau (Vincent)
 - [x] `examples/portfolio.json` (36 tâches, dépendances ; voir Décisions)
 - [x] Modèle : `Job`, `WorkerType`, `Schedule` ; détection de cycle + tri de Kahn
-- [ ] Algorithme naïf (topologique + premier worker libre)
+- [x] Algorithme naïf (topologique + premier worker libre)
 - [ ] HEFT (rang ascendant, placement EFT, mémoire, concurrence, λ coût)
 - [ ] Tests à la main + test Hypothesis (dépendances, mémoire, pas de chevauchement)
 - [ ] `python -m foundry plan examples/portfolio.json` : Gantt ASCII + gain vs naïf
@@ -77,7 +77,9 @@ Jour 1, algorithme naïf : sur papier, placer les 5 tâches `robot` de `examples
 - 2026-11-27 : monodépôt `vinsl/foundry` ; site servi d'abord sur `vinsl.github.io/foundry`, domaine racine au passage CloudFront.
 - 2026-11-27 : site en Astro (collections Markdown) pour importer les chapitres simplement ; design en phase 7 seulement.
 - 2026-11-27 : zones Vincent verrouillées en écriture pour Claude via `deny` dans `.claude/settings.json`.
+- 2026-11-27 : les `Job` `robot` de `tests/test_workers.py` ont été recopiés par Claude depuis `examples/portfolio.json` (données seulement ; assertions et code par Vincent, avec relecture de Claude).
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
 - 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
+- 2026-11-27 · 2,5 h · algorithme naïf (`Schedule.schedule_maker` : dépendances, mémoire, démarrage à froid, worker au plus tôt) · `make check` vert (8 tests, couverture 98 % ; sans test : démarrage à froid non nul, aucun worker compatible) · HEFT, rangs sur papier
