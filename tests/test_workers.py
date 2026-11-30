@@ -60,6 +60,33 @@ robot_jobs = [
     ),
 ]
 
+wid_jobs = [
+    Job(
+        id="1",
+        type="1",
+        chapter="1",
+        work=1000,
+        min_memory="S",
+        deps=[],
+    ),
+    Job(
+        id="2",
+        type="1",
+        chapter="1",
+        work=800,
+        min_memory="S",
+        deps=[],
+    ),
+    Job(
+        id="3",
+        type="1",
+        chapter="1",
+        work=500,
+        min_memory="S",
+        deps=[],
+    ),
+]
+
 worker_types_robot = [
     WorkerType(
         category="S",
@@ -75,6 +102,16 @@ worker_types_robot = [
         max_concurrency=1,
         cold_start_time=0,
     ),
+]
+
+worker_types_wid = [
+    WorkerType(
+        category="S",
+        pace=1.0,
+        price=0.1,
+        max_concurrency=2,
+        cold_start_time=0,
+    )
 ]
 
 
@@ -99,3 +136,17 @@ def test_heft_schedule_maker_robot():
     jobs_robot = Jobs(robot_jobs)
     schedule = Schedule().heft_schedule_maker(jobs_robot, worker_types_robot)
     assert schedule.makespan() == 3300
+
+
+def test_heft_schedule_maker_wid():
+    jobs_wid = Jobs(wid_jobs)
+    schedule = Schedule().heft_schedule_maker(jobs_wid, worker_types_wid)
+    assert schedule.makespan() == 1300
+    for placement in schedule.placements:
+        if placement.job.id == "1":
+            workerid1 = placement.worker_id
+        elif placement.job.id == "2":
+            workerid2 = placement.worker_id
+        elif placement.job.id == "3":
+            workerid3 = placement.worker_id
+    assert workerid1 != workerid2 and workerid2 == workerid3
