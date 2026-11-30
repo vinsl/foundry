@@ -93,3 +93,9 @@ def test_schedule_maker_robot():
         if placement.job.id == "chapter-scene-robot":
             assert placement.begin == 3500
             assert placement.end == 3700
+
+
+def test_heft_schedule_maker_robot():
+    jobs_robot = Jobs(robot_jobs)
+    schedule = Schedule().heft_schedule_maker(jobs_robot, worker_types_robot)
+    assert schedule.makespan() == 3300
