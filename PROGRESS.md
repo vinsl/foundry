@@ -2,11 +2,11 @@
 
 ## Statut
 - Phase en cours : 1 — Jour 1, le cerveau
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 6 h
-- Dernière session : 2026-11-27
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 8 h
+- Dernière session : 2026-11-30
 
 ## Prochaine action
-Jour 1, HEFT : sur papier (15 min), calculer le rang ascendant des 5 tâches `robot` (`durée + max(rang des successeurs)`), les placer par rang décroissant sur S et M au plus tôt **fini**, comparer au naïf (3800). Première commande : `grep robot examples/portfolio.json`.
+Valider le nouveau partage (Décisions, 2026-11-30) : retirer dans `.claude/settings.json` les règles `deny` des zones confiées à Claude, puis lui demander le test Hypothesis et la CLI `plan` avec Gantt. Première commande : `grep -n -A15 deny .claude/settings.json`.
 
 ## Feuille de route
 
@@ -23,7 +23,7 @@ Jour 1, HEFT : sur papier (15 min), calculer le rang ascendant des 5 tâches `ro
 - [x] `examples/portfolio.json` (36 tâches, dépendances ; voir Décisions)
 - [x] Modèle : `Job`, `WorkerType`, `Schedule` ; détection de cycle + tri de Kahn
 - [x] Algorithme naïf (topologique + premier worker libre)
-- [ ] HEFT (rang ascendant, placement EFT, mémoire, concurrence, λ coût)
+- [x] HEFT (rang ascendant, placement EFT, mémoire, concurrence, λ coût)
 - [ ] Tests à la main + test Hypothesis (dépendances, mémoire, pas de chevauchement)
 - [ ] `python -m foundry plan examples/portfolio.json` : Gantt ASCII + gain vs naïf
 - [ ] Schéma `trace.json` confirmé (docs/trace-schema.md) ; couverture ≥ 80 % activée dans le Makefile
@@ -78,8 +78,12 @@ Jour 1, HEFT : sur papier (15 min), calculer le rang ascendant des 5 tâches `ro
 - 2026-11-27 : site en Astro (collections Markdown) pour importer les chapitres simplement ; design en phase 7 seulement.
 - 2026-11-27 : zones Vincent verrouillées en écriture pour Claude via `deny` dans `.claude/settings.json`.
 - 2026-11-27 : les `Job` `robot` de `tests/test_workers.py` ont été recopiés par Claude depuis `examples/portfolio.json` (données seulement ; assertions et code par Vincent, avec relecture de Claude).
+- 2026-11-30 : nouveau partage, pour finir plus vite et préparer le code en direct. Vincent écrit le Python algorithmique, un exemplaire de chaque type de handler, Terraform/IAM et le workflow principal ; Claude écrit les répétitions, le Gantt, les rendus et les tests annexes, Vincent relit. Remplace la règle « zone Vincent » pour ces parties (à mentionner honnêtement dans le README).
+- 2026-11-30 : λ coût : score = fin + λ × prix × durée ; λ = 0 par défaut (temps seul).
+- 2026-11-30 : le démarrage à froid compte dans le temps mais pas dans le coût (simplification ; facturation Lambda de l'initialisation à vérifier).
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
 - 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
 - 2026-11-27 · 2,5 h · algorithme naïf (`Schedule.schedule_maker` : dépendances, mémoire, démarrage à froid, worker au plus tôt) · `make check` vert (8 tests, couverture 98 % ; sans test : démarrage à froid non nul, aucun worker compatible) · HEFT, rangs sur papier
+- 2026-11-30 · 2 h · HEFT (rang ascendant, placement au plus tôt fini, concurrence par instance, λ coût) ; sur `robot`, 3300 contre 3800 en naïf (simulé, vitesses égales) · `make check` vert (12 tests, couverture 97 % ; sans test : choix début/fin à vitesses différentes, coût d'une tâche démarrant après 0, aucun worker compatible) · revoir le partage et le planning
