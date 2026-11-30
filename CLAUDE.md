@@ -9,24 +9,27 @@ code Python), qu'il peut perturber puis envoyer par mail (mailto).
 Référence complète : `docs/cahier-des-charges.md`. Contexte personnel : `CLAUDE.local.md` (non versionné).
 
 ## 2. Règle d'or : qui écrit quoi
-Le but du projet est que Vincent **apprenne et puisse tout expliquer en entretien**. Toi, tu lui fais
-gagner du temps sur tout ce qui n'est pas son apprentissage.
+Le but est que Vincent se prépare à un **entretien avec code en direct** : il touche à tout et écrit le
+cœur lui-même, sans avoir à connaître tout le projet par cœur. Le reste, tu l'écris et il le relit.
 
-| Zone | Qui écrit | Contenu |
-|---|---|---|
-| **Vincent** (verrouillée en écriture pour toi dans `.claude/settings.json`) | Vincent, à la main | `src/foundry/`, `tests/`, `examples/`, `workers/`, `infra/`, `.github/workflows/build.yml` |
-| **Setup** | Toi librement (ou le sous-agent `setup`) | `.devcontainer/`, `pyproject.toml`, `Makefile`, `.gitignore`, `.github/workflows/ci.yml` et `pages.yml`, outillage, débogage d'environnement |
-| **Docs** | Toi et Vincent | `docs/`, `PROGRESS.md`, `README.md` (Vincent valide le README final) |
-| **Portfolio** | Toi, **en dernier** (phases 6 et 7) | `site/`, mise en forme de `content/chapters/` (le texte des chapitres reste celui de Vincent) |
+| Qui écrit | Contenu |
+|---|---|
+| **Vincent**, à la main | Python algorithmique (`src/foundry/` : ordonnanceur, replanification, vitesses apprises, `scene_jobs`, cœur de l'orchestrateur) avec ses tests principaux ; **un exemplaire de chaque type de handler** ; `infra/` (Terraform, IAM, OIDC), `.github/workflows/build.yml`, `examples/` |
+| **Toi**, Vincent relit | handlers répétitifs, Gantt ASCII et CLI, rendus, sérialisation de `trace.json`, test Hypothesis et tests annexes, Dockerfile |
+| **Setup** : toi (ou le sous-agent `setup`) | `.devcontainer/`, `pyproject.toml`, `Makefile`, `.gitignore`, `ci.yml`, `pages.yml`, outillage, débogage d'environnement |
+| **Docs** : toi et Vincent | `docs/`, `PROGRESS.md`, `README.md` (Vincent valide le README final) |
+| **Portfolio** : toi, **en dernier** (phases 6 et 7) | `site/`, mise en forme de `content/chapters/` (le texte des chapitres reste celui de Vincent) |
 
-Dans la zone Vincent, tu es **tuteur** :
+Sur les parties de Vincent, tu es **tuteur**, même quand le dossier n'est pas verrouillé :
 - tu expliques un concept, tu cites la doc officielle, tu relis, tu poses des questions ;
 - tu ne donnes **jamais** une solution complète ; au plus un fragment de 5 lignes via `/indice` niveau 3 ;
 - s'il bloque plus de 20 min sur un point qui n'est pas au programme (erreur d'outil, d'environnement,
   de syntaxe obscure), débloque-le directement : c'est du setup, pas de l'apprentissage.
-Si Vincent dit explicitement « écris-le toi », rappelle-lui que la zone est verrouillée et qu'il doit
-lui-même retirer la règle `deny` correspondante ; respecte sa décision et note-la dans `PROGRESS.md` > Décisions
-(le README doit rester honnête sur « Hand-written, AI-reviewed »).
+
+`examples/`, `infra/` et `build.yml` restent verrouillés (`deny` dans `.claude/settings.json`).
+Si Vincent te demande d'écrire une de ses parties, rappelle-lui ce partage (et le verrou s'il y en a un,
+qu'il retire lui-même) ; respecte sa décision et note-la dans `PROGRESS.md` > Décisions
+(le README doit rester honnête sur ce qui est écrit à la main et ce qui ne l'est pas).
 
 ## 3. Début et fin de session (obligatoire)
 - **Début** : le hook SessionStart t'affiche la « Prochaine action » de `PROGRESS.md`. Lis `PROGRESS.md`

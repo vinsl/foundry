@@ -6,7 +6,7 @@
 - Dernière session : 2026-11-30
 
 ## Prochaine action
-Valider le nouveau partage (Décisions, 2026-11-30) : retirer dans `.claude/settings.json` les règles `deny` des zones confiées à Claude, puis lui demander le test Hypothesis et la CLI `plan` avec Gantt. Première commande : `grep -n -A15 deny .claude/settings.json`.
+Jour 1 : demander à Claude le test Hypothesis et la CLI `plan` avec Gantt, puis les relire. Ensuite, de mémoire (20 min), réécrire le tri de Kahn. Première commande : `/reprendre`.
 
 ## Feuille de route
 
