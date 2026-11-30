@@ -1,12 +1,12 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 1 — Jour 1, le cerveau
+- Phase en cours : 2 — Jour 2, les ouvriers
 - Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 8,5 h
 - Dernière session : 2026-11-30
 
 ## Prochaine action
-Réécrire de mémoire le tri de Kahn (20 min) dans un brouillon hors du dépôt (`/tmp/kahn.py`), sans ouvrir `src/foundry/jobs.py`, puis comparer. Ensuite, fin du jour 1 avec Claude : confirmer `docs/trace-schema.md` et passer `COV_MIN` à 80 dans le `Makefile`. Première commande : `/reprendre`.
+Exercice AWS Lambda (environ 45 min) : écrire `handler` dans `workers/repo_stats.py`, jusqu'à ce que `pytest tests/test_repo_stats.py` affiche `2 xpassed`.
 
 ## Feuille de route
 
@@ -26,7 +26,7 @@ Réécrire de mémoire le tri de Kahn (20 min) dans un brouillon hors du dépôt
 - [x] HEFT (rang ascendant, placement EFT, mémoire, concurrence, λ coût)
 - [x] Tests à la main + test Hypothesis (dépendances, mémoire, pas de chevauchement)
 - [x] `python -m foundry plan examples/portfolio.json` : Gantt ASCII + gain vs naïf
-- [ ] Schéma `trace.json` confirmé (docs/trace-schema.md) ; couverture ≥ 80 % activée dans le Makefile
+- [x] Schéma `trace.json` confirmé (docs/trace-schema.md) ; couverture ≥ 80 % activée dans le Makefile
 
 ### Jour 2 — Les ouvriers (Vincent)
 - [ ] Handlers `repo-stats`, `diagram`, `thumbnail`, `cv-pdf`, `chapter-scene`, `chapter`, `manifest`, `scene-catalog`, `scene-assets`
@@ -83,6 +83,9 @@ Réécrire de mémoire le tri de Kahn (20 min) dans un brouillon hors du dépôt
 - 2026-11-30 : le démarrage à froid compte dans le temps mais pas dans le coût (simplification ; facturation Lambda de l'initialisation à vérifier).
 - 2026-11-30 : le naïf utilise la même concurrence par instance que HEFT, pour une comparaison à machines égales.
 - 2026-11-30 : flotte de la CLI (`src/foundry/__main__.py`), hypothèses posées par Claude et provisoires jusqu'au jour 5 : vitesse = mémoire / 1769 plafonnée à 1, prix = Go de mémoire, 3 instances par type, démarrage à froid 500 ms.
+- 2026-11-30 : à la demande de Vincent, nouveau fonctionnement (CLAUDE.md §2) : Vincent ne code que des exercices (un par concept), Claude fait le reste, corrections comprises ; `/relecture` et `/entretien` supprimées ; Dockerfile passé à Vincent (exercice Docker). Remplace le partage précédent.
+- 2026-11-30 : limite de 15 min par tâche et planning remis à zéro à chaque appel, écrits par Claude dans `workers.py`, avec leurs tests.
+- 2026-11-30 : HEFT sans politique d'insertion (une tâche se place après la dernière de son instance) ; à dire tel quel dans le README.
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
@@ -90,3 +93,4 @@ Réécrire de mémoire le tri de Kahn (20 min) dans un brouillon hors du dépôt
 - 2026-11-27 · 2,5 h · algorithme naïf (`Schedule.schedule_maker` : dépendances, mémoire, démarrage à froid, worker au plus tôt) · `make check` vert (8 tests, couverture 98 % ; sans test : démarrage à froid non nul, aucun worker compatible) · HEFT, rangs sur papier
 - 2026-11-30 · 2 h · HEFT (rang ascendant, placement au plus tôt fini, concurrence par instance, λ coût) ; sur `robot`, 3300 contre 3800 en naïf (simulé, vitesses égales) · `make check` vert (12 tests, couverture 97 % ; sans test : choix début/fin à vitesses différentes, coût d'une tâche démarrant après 0, aucun worker compatible) · revoir le partage et le planning
 - 2026-11-30 · 0,5 h · concurrence du naïf et son test (Vincent) ; test Hypothesis, CLI `plan` et Gantt ASCII (Claude) ; sur `portfolio.json`, HEFT 10,8 s contre 15,3 s en naïf, gain 30 % (simulé, vitesses provisoires) · `make check` vert (19 tests, couverture 98 %) · tri de Kahn de mémoire (non fait)
+- 2026-11-30 · 0 h · limite de 15 min et double appel, nouveau fonctionnement, squelette et test de `repo-stats` (Claude) · `make check` vert (25 tests, 2 xfail attendus, couverture 99 %) · écrire le handler `repo-stats`

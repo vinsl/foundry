@@ -24,12 +24,10 @@ Puis dans Claude Code : `/reprendre`. Claude te guide pour la phase 0 (AWS SSO, 
 ## 4. Les commandes de Claude Code
 | Commande | Quand |
 |---|---|
-| `/reprendre` | au début de chaque session |
+| `/reprendre` | au début de chaque session : l'exercice suivant, prêt à coder |
 | `/fin-session` | à la fin de chaque session (enregistre la progression et commit) |
-| `/indice <problème>` | quand tu bloques : indice gradué, jamais la solution |
-| `/relecture [chemin]` | en fin de journée : relecture senior sans réécriture |
-| `/entretien` | en fin de journée : 5 questions d'entretien, corrigées |
-| `/setup <tâche>` | toute tâche de mise en place hors de ton code |
+| `/indice <problème>` | quand tu bloques |
+| `/setup <tâche>` | toute tâche de mise en place |
 
-## 5. Le verrou « écrit à la main »
-`.claude/settings.json` interdit à Claude d'éditer `src/foundry/`, `tests/`, `examples/`, `workers/`, `infra/` et `build.yml`. Si un jour tu veux lever le verrou sur un fichier, retire toi-même la règle `deny` correspondante et note-le dans `PROGRESS.md` > Décisions.
+## 5. Le verrou
+`.claude/settings.json` interdit à Claude d'éditer `examples/`, `infra/` et `build.yml`. Pour lever le verrou sur un fichier, retire toi-même la règle `deny` correspondante et note-le dans `PROGRESS.md` > Décisions. Le partage du code est décrit dans `CLAUDE.md` §2.

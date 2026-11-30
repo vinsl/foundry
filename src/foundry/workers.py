@@ -2,6 +2,8 @@ from dataclasses import dataclass, field
 
 from foundry.jobs import MEMORY, Job, Jobs
 
+MAX_DURATION_MS = 15 * 60 * 1000  # limite d'une invocation Lambda
+
 
 @dataclass
 class WorkerType:
@@ -34,6 +36,7 @@ class Schedule:
         return max(placement.end for placement in self.placements)
 
     def schedule_maker(self, jobs: Jobs, WorkerTypes: list[WorkerType]) -> "Schedule":
+        self.placements = []  # chaque appel repart d'un planning vide
         workertypes_end_dict = {
             f"{wt.category}_{i}": 0 for wt in WorkerTypes for i in range(wt.max_concurrency)
         }
@@ -41,7 +44,9 @@ class Schedule:
         for job in jobs.order:
             possible_begins = []
             for workertype in WorkerTypes:
-                if MEMORY[workertype.category] >= MEMORY[job.min_memory]:
+                fits_memory = MEMORY[workertype.category] >= MEMORY[job.min_memory]
+                fits_time = job.work / workertype.pace <= MAX_DURATION_MS
+                if fits_memory and fits_time:
                     for i in range(workertype.max_concurrency):
                         worker_id = f"{workertype.category}_{i}"
                         is_cold = workertypes_end_dict[worker_id] == 0
@@ -70,6 +75,7 @@ class Schedule:
     ) -> "Schedule":
         upward_rank = jobs.upward_rank()
         sorted_jobs = sorted(jobs.order, key=lambda job: upward_rank[job.id], reverse=True)
+        self.placements = []  # chaque appel repart d'un planning vide
         workertypes_end_dict = {
             f"{wt.category}_{i}": 0 for wt in WorkerTypes for i in range(wt.max_concurrency)
         }
@@ -77,7 +83,9 @@ class Schedule:
         for job in sorted_jobs:
             possible_ends = []
             for workertype in WorkerTypes:
-                if MEMORY[workertype.category] >= MEMORY[job.min_memory]:
+                fits_memory = MEMORY[workertype.category] >= MEMORY[job.min_memory]
+                fits_time = job.work / workertype.pace <= MAX_DURATION_MS
+                if fits_memory and fits_time:
                     for i in range(workertype.max_concurrency):
                         worker_id = f"{workertype.category}_{i}"
                         is_cold = workertypes_end_dict[worker_id] == 0

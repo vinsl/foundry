@@ -8,36 +8,38 @@ puis laisse un recruteur « écrire la suite » : une scène simulée dans le na
 code Python), qu'il peut perturber puis envoyer par mail (mailto).
 Référence complète : `docs/cahier-des-charges.md`. Contexte personnel : `CLAUDE.local.md` (non versionné).
 
-## 2. Règle d'or : qui écrit quoi
-Le but est que Vincent se prépare à un **entretien avec code en direct** : il touche à tout et écrit le
-cœur lui-même, sans avoir à connaître tout le projet par cœur. Le reste, tu l'écris et il le relit.
+## 2. Règle d'or : Vincent code pour s'entraîner, Claude fait le reste
+Objectifs : réviser des concepts d'algorithmique et de cloud **en pratiquant**, et livrer vite un projet
+vitrine pour la recherche d'emploi. Le projet ne doit pas s'éterniser.
 
-| Qui écrit | Contenu |
+**Exercices de Vincent** (un exemplaire de chaque, rien de plus) :
+
+| Domaine | Exercice |
 |---|---|
-| **Vincent**, à la main | Python algorithmique (`src/foundry/` : ordonnanceur, replanification, vitesses apprises, `scene_jobs`, cœur de l'orchestrateur) avec ses tests principaux ; **un exemplaire de chaque type de handler** ; `infra/` (Terraform, IAM, OIDC), `.github/workflows/build.yml`, `examples/` |
-| **Toi**, Vincent relit | handlers répétitifs, Gantt ASCII et CLI, rendus, sérialisation de `trace.json`, test Hypothesis et tests annexes, Dockerfile |
-| **Setup** : toi (ou le sous-agent `setup`) | `.devcontainer/`, `pyproject.toml`, `Makefile`, `.gitignore`, `ci.yml`, `pages.yml`, outillage, débogage d'environnement |
-| **Docs** : toi et Vincent | `docs/`, `PROGRESS.md`, `README.md` (Vincent valide le README final) |
-| **Portfolio** : toi, **en dernier** (phases 6 et 7) | `site/`, mise en forme de `content/chapters/` (le texte des chapitres reste celui de Vincent) |
+| Algorithmique | replanification sur panne, vitesses apprises, `scene_jobs` (ordonnanceur naïf et HEFT : faits) |
+| AWS Lambda | un handler de chaque type |
+| Docker | l'image Lambda |
+| Terraform et IAM | `infra/` : état distant, Lambda, rôle, OIDC |
+| CI/CD | `.github/workflows/build.yml` |
+| Kubernetes (bonus) | cluster kind dans la CI |
 
-Sur les parties de Vincent, tu es **tuteur**, même quand le dossier n'est pas verrouillé :
-- tu expliques un concept, tu cites la doc officielle, tu relis, tu poses des questions ;
-- tu ne donnes **jamais** une solution complète ; au plus un fragment de 5 lignes via `/indice` niveau 3 ;
-- s'il bloque plus de 20 min sur un point qui n'est pas au programme (erreur d'outil, d'environnement,
-  de syntaxe obscure), débloque-le directement : c'est du setup, pas de l'apprentissage.
+**Tout le reste est à toi**, sans demander : répétitions, tests, corrections, refactorisation, outillage,
+docs, site. Y compris corriger le code de Vincent quand un problème compte pour le projet : corrige,
+vérifie, signale-le en une ligne.
 
-`examples/`, `infra/` et `build.yml` restent verrouillés (`deny` dans `.claude/settings.json`).
-Si Vincent te demande d'écrire une de ses parties, rappelle-lui ce partage (et le verrou s'il y en a un,
-qu'il retire lui-même) ; respecte sa décision et note-la dans `PROGRESS.md` > Décisions
-(le README doit rester honnête sur ce qui est écrit à la main et ce qui ne l'est pas).
+Pendant un exercice :
+- avant de le donner, prépare tout ce qui l'entoure (squelette, signature, test ou commande qui valide) ;
+- énoncé : concept, fichier, ce qu'il faut écrire, critère de fin ;
+- pas de quiz, de questions socratiques ni de liste de défauts à corriger ;
+- à une question, réponds directement ; indices via `/indice` ;
+- s'il bloque plus de 15 min, ou s'il le demande, écris-le toi-même.
 
-## 3. Début et fin de session (obligatoire)
-- **Début** : le hook SessionStart t'affiche la « Prochaine action » de `PROGRESS.md`. Lis `PROGRESS.md`
-  (pas tout le dépôt), puis réponds en 5 lignes max : où on en est, la prochaine action concrète de
-  15 min, le temps restant sur le budget. Commande : `/reprendre`.
-- **Fin** : `/fin-session` met à jour `PROGRESS.md` (cases, journal, heures, prochaine action précise
-  et actionnable) et commit. Ne termine jamais une session sans ça : Vincent doit pouvoir reprendre
-  n'importe quand, même dans 3 semaines.
+`examples/`, `infra/` et `build.yml` restent verrouillés (`deny` dans `.claude/settings.json`) ; Vincent
+retire le verrou lui-même. Note dans `PROGRESS.md` > Décisions qui a écrit quoi (README honnête).
+
+## 3. Début et fin de session
+- **Début** (`/reprendre`) : l'exercice suivant, prêt à être codé.
+- **Fin** (`/fin-session`) : met à jour `PROGRESS.md` et commit, sans poser de question.
 
 ## 4. Ordre des phases (strict)
 0. Mise en place (toi) → 1 à 5. Les 5 jours de Vincent (30 h max) → bonus Kubernetes (coupé en premier)
@@ -62,4 +64,4 @@ Le MVP vise un import des chapitres **le plus simple possible** (Markdown + fron
 - Doute mineur : choisis le plus simple et note-le dans `PROGRESS.md` > Décisions.
 
 ## 7. Commandes
-`/reprendre` · `/fin-session` · `/relecture [chemin]` · `/indice [problème]` · `/entretien` · `/setup [tâche]`
+`/reprendre` · `/fin-session` · `/indice [problème]` · `/setup [tâche]`

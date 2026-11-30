@@ -1,6 +1,6 @@
 # Raccourcis du projet. `make check` = ce que la CI vérifie.
-# Passer COV_MIN à 80 à la fin du jour 1 (voir PROGRESS.md).
-COV_MIN ?= 0
+# Couverture minimale exigée sur src/foundry (cahier des charges).
+COV_MIN ?= 80
 
 .PHONY: install lint fmt test check plan wheel tf-fmt tf-validate tf-plan whoami
 

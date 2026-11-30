@@ -1,11 +1,8 @@
 ---
-description: Reprendre le projet là où il s'est arrêté
+description: Reprendre avec l'exercice suivant, prêt à coder
 ---
-Lis `PROGRESS.md` en entier, puis `git status` et `git log --oneline -5`. Ne lis aucun autre fichier.
-Réponds en 5 lignes maximum :
-1. Phase et étape en cours (case non cochée la plus haute).
-2. Ce qui a été fait à la dernière session (dernière ligne du Journal).
-3. La prochaine action concrète, réalisable en 15 min, et le fichier où elle se passe.
-4. Le budget restant (30 h moins les heures consommées).
-5. S'il y a du travail non commité, signale-le.
-Si l'étape est dans la zone Vincent, propose la doc officielle à lire en premier (1 lien), pas de code.
+Lis `PROGRESS.md`, `git status` et `git log --oneline -5`.
+1. Fais d'abord ce qui est à toi avant le prochain exercice (CLAUDE.md §2), sans demander.
+2. Prépare l'exercice : squelette, signature, test ou commande qui valide.
+3. Réponds en 6 lignes maximum : concept, fichier, ce qu'il faut écrire, critère de fin, durée estimée,
+   un lien de doc officielle. Aucune question.

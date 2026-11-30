@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Mise en place et outillage hors zone Vincent (devcontainer, pyproject, Makefile, workflows ci.yml et pages.yml, configuration d'outils, débogage d'environnement). Jamais de code métier.
+description: Mise en place et outillage, hors exercices de Vincent (devcontainer, pyproject, Makefile, workflows ci.yml et pages.yml, configuration d'outils, débogage d'environnement). Jamais de code métier.
 model: haiku
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---

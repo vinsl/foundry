@@ -1,5 +1,7 @@
+import pytest
+
 from foundry.jobs import Job, Jobs
-from foundry.workers import Schedule, WorkerType
+from foundry.workers import MAX_DURATION_MS, Schedule, WorkerType
 
 job_list_test1 = []
 for i in range(1, 3):
@@ -201,3 +203,31 @@ def test_heft_schedule_maker_lambda():
     )
     assert schedule_1.placements[0].worker_type.category == "S"
     assert schedule_0_2.placements[0].worker_type.category == "M"
+
+
+# Tests ci-dessous écrits par Claude.
+ALGORITHMS = [Schedule.schedule_maker, Schedule.heft_schedule_maker]
+
+
+def one_job(work):
+    return Jobs([Job(id="1", type="1", chapter="1", work=work, min_memory="S", deps=[])])
+
+
+@pytest.mark.parametrize("algorithm", ALGORITHMS)
+def test_too_long_on_slow_worker_goes_to_fast_one(algorithm):
+    schedule = algorithm(Schedule(), one_job(MAX_DURATION_MS + 1), worker_types_lambda)
+    assert schedule.placements[0].worker_type.category == "M"
+
+
+@pytest.mark.parametrize("algorithm", ALGORITHMS)
+def test_too_long_everywhere_is_rejected(algorithm):
+    with pytest.raises(ValueError, match="No suitable worker"):
+        algorithm(Schedule(), one_job(2 * MAX_DURATION_MS + 1), worker_types_lambda)
+
+
+@pytest.mark.parametrize("algorithm", ALGORITHMS)
+def test_second_call_replaces_the_plan(algorithm):
+    schedule = Schedule()
+    algorithm(schedule, one_job(100), worker_types_lambda)
+    algorithm(schedule, one_job(100), worker_types_lambda)
+    assert len(schedule.placements) == 1

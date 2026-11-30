@@ -10,7 +10,7 @@ Produit par l'orchestrateur à chaque construction réelle, publié avec le site
   "ci_url": "https://github.com/vinsl/foundry/actions/runs/123",
   "started_at": "2026-12-03T10:12:44Z",
   "workers": [
-    {"id": "L-1", "type": "L", "memory_mb": 3008}
+    {"id": "M_2", "type": "M", "memory_mb": 1769}
   ],
   "jobs": [
     {
@@ -18,7 +18,8 @@ Produit par l'orchestrateur à chaque construction réelle, publié avec le site
       "chapter": "robot",
       "type": "thumbnail",
       "deps": [],
-      "worker": "M-2",
+      "worker": "M_2",
+      "cold_start_s": 0.4,
       "start_s": 0.4,
       "end_s": 6.1,
       "status": "ok",
@@ -37,6 +38,8 @@ Produit par l'orchestrateur à chaque construction réelle, publié avec le site
 | Champ | Règle |
 |---|---|
 | `status` | `ok` · `failed` · `retried` |
-| `start_s`, `end_s` | secondes depuis `started_at`, mesurées (jamais estimées) |
+| `start_s`, `end_s` | début et fin d'exécution, en secondes depuis `started_at`, mesurés (jamais estimés) |
+| `cold_start_s` | initialisation mesurée juste avant `start_s`, non comprise dans `end_s - start_s` ; 0 si l'instance était chaude |
+| `worker` | `<type>_<numéro d'instance à partir de 0>`, comme dans l'ordonnanceur ; chaque `worker` figure dans `workers` |
 | `naive_*` | plan naïf **calculé** sur les mêmes durées mesurées (pas exécuté) |
 | `cost_usd` | prix Lambda GB-seconde × mémoire × durée facturée |
