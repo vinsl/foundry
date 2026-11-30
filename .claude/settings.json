@@ -1,5 +1,6 @@
 {
   "model": "opusplan",
+  "attribution": { "commit": "", "pr": "" },
   "permissions": {
     "allow": [
       "Bash(make:*)",
