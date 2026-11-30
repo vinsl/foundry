@@ -86,3 +86,12 @@ class Jobs:
         if len(sorted_jobs) != len(self.jobs):
             raise ValueError("Cycle detected in job dependencies")
         return sorted_jobs
+
+    def upward_rank(self) -> dict[str, int]:
+        upward_rank = {job.id: 0 for job in self.jobs}
+        for job in reversed(self.order):
+            max_successor_eft = max(
+                (upward_rank[successor] for successor in self.successors[job.id]), default=0
+            )
+            upward_rank[job.id] = job.work + max_successor_eft
+        return upward_rank

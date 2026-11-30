@@ -47,3 +47,13 @@ def test_topological_sort():
         for dep in job.deps:
             assert dep in seen_ids, f"Job {job.id} has unsatisfied dependency {dep}"
         seen_ids.add(job.id)
+
+
+def test_upward_rank():
+    jobs = Jobs.from_json("examples/portfolio.json")
+    upward_rank = jobs.upward_rank()
+    assert upward_rank["repo-stats-robot"] == 2100
+    assert upward_rank["diagram-robot"] == 1100
+    assert upward_rank["thumbnail-robot"] == 3600
+    assert upward_rank["chapter-scene-robot"] == 600
+    assert upward_rank["chapter-robot"] == 400
