@@ -61,7 +61,9 @@ class Schedule:
             jobs_end_dict[job.id] = end
         return self
 
-    def heft_schedule_maker(self, jobs: Jobs, WorkerTypes: list[WorkerType]) -> "Schedule":
+    def heft_schedule_maker(
+        self, jobs: Jobs, WorkerTypes: list[WorkerType], lambda_ratio: float = 0
+    ) -> "Schedule":
         upward_rank = jobs.upward_rank()
         sorted_jobs = sorted(jobs.order, key=lambda job: upward_rank[job.id], reverse=True)
         workertypes_end_dict = {
@@ -82,7 +84,9 @@ class Schedule:
                         possible_ends.append((begin, workertype, end, worker_id))
             if len(possible_ends) == 0:
                 raise ValueError(f"No suitable worker type found for job {job.id}")
-            begin, workertype, end, worker_id = min(possible_ends, key=lambda x: x[2])
+            begin, workertype, end, worker_id = min(
+                possible_ends, key=lambda x: x[2] + lambda_ratio * x[1].price * (x[2] - x[0])
+            )
             placement = Placement(
                 job=job,
                 worker_type=workertype,

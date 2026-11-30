@@ -87,6 +87,17 @@ wid_jobs = [
     ),
 ]
 
+lambda_job = [
+    Job(
+        id="1",
+        type="1",
+        chapter="1",
+        work=1000,
+        min_memory="S",
+        deps=[],
+    )
+]
+
 worker_types_robot = [
     WorkerType(
         category="S",
@@ -114,6 +125,23 @@ worker_types_wid = [
     )
 ]
 
+worker_types_lambda = [
+    WorkerType(
+        category="S",
+        pace=1.0,
+        price=1.0,
+        max_concurrency=1,
+        cold_start_time=0,
+    ),
+    WorkerType(
+        category="M",
+        pace=2.0,
+        price=4.0,
+        max_concurrency=1,
+        cold_start_time=0,
+    ),
+]
+
 
 def test_schedule_maker():
     schedule = Schedule().schedule_maker(Jobs_test1, worker_types_test1)
@@ -134,13 +162,13 @@ def test_schedule_maker_robot():
 
 def test_heft_schedule_maker_robot():
     jobs_robot = Jobs(robot_jobs)
-    schedule = Schedule().heft_schedule_maker(jobs_robot, worker_types_robot)
+    schedule = Schedule().heft_schedule_maker(jobs_robot, worker_types_robot, lambda_ratio=0)
     assert schedule.makespan() == 3300
 
 
 def test_heft_schedule_maker_wid():
     jobs_wid = Jobs(wid_jobs)
-    schedule = Schedule().heft_schedule_maker(jobs_wid, worker_types_wid)
+    schedule = Schedule().heft_schedule_maker(jobs_wid, worker_types_wid, lambda_ratio=0)
     assert schedule.makespan() == 1300
     for placement in schedule.placements:
         if placement.job.id == "1":
@@ -150,3 +178,13 @@ def test_heft_schedule_maker_wid():
         elif placement.job.id == "3":
             workerid3 = placement.worker_id
     assert workerid1 != workerid2 and workerid2 == workerid3
+
+
+def test_heft_schedule_maker_lambda():
+    jobs_lambda = Jobs(lambda_job)
+    schedule_1 = Schedule().heft_schedule_maker(jobs_lambda, worker_types_lambda, lambda_ratio=1)
+    schedule_0_2 = Schedule().heft_schedule_maker(
+        jobs_lambda, worker_types_lambda, lambda_ratio=0.2
+    )
+    assert schedule_1.placements[0].worker_type.category == "S"
+    assert schedule_0_2.placements[0].worker_type.category == "M"
