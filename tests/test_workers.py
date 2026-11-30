@@ -160,6 +160,19 @@ def test_schedule_maker_robot():
             assert placement.end == 3700
 
 
+def test_schedule_maker_wid():
+    jobs_wid = Jobs(wid_jobs)
+    schedule = Schedule().schedule_maker(jobs_wid, worker_types_wid)
+    assert len(schedule.placements) == 3
+    assert schedule.makespan() == 1300
+    for placement in schedule.placements:
+        if placement.job.id == "1":
+            workerid1 = placement.worker_id
+        elif placement.job.id == "2":
+            workerid2 = placement.worker_id
+    assert workerid1 != workerid2
+
+
 def test_heft_schedule_maker_robot():
     jobs_robot = Jobs(robot_jobs)
     schedule = Schedule().heft_schedule_maker(jobs_robot, worker_types_robot, lambda_ratio=0)

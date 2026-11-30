@@ -34,30 +34,34 @@ class Schedule:
         return max(placement.end for placement in self.placements)
 
     def schedule_maker(self, jobs: Jobs, WorkerTypes: list[WorkerType]) -> "Schedule":
-        workertypes_end_dict = {wt.category: 0 for wt in WorkerTypes}
+        workertypes_end_dict = {
+            f"{wt.category}_{i}": 0 for wt in WorkerTypes for i in range(wt.max_concurrency)
+        }
         jobs_end_dict = {job.id: 0 for job in jobs.order}
         for job in jobs.order:
             possible_begins = []
             for workertype in WorkerTypes:
                 if MEMORY[workertype.category] >= MEMORY[job.min_memory]:
-                    is_cold = workertypes_end_dict[workertype.category] == 0
-                    cold_start = workertype.cold_start_time * is_cold
-                    deps_wait = max([jobs_end_dict[dep] for dep in job.deps], default=0)
-                    begin = max(workertypes_end_dict[workertype.category], deps_wait) + cold_start
-                    end = begin + (job.work / workertype.pace)
-                    possible_begins.append((begin, workertype, end))
+                    for i in range(workertype.max_concurrency):
+                        worker_id = f"{workertype.category}_{i}"
+                        is_cold = workertypes_end_dict[worker_id] == 0
+                        cold_start = workertype.cold_start_time * is_cold
+                        deps_wait = max([jobs_end_dict[dep] for dep in job.deps], default=0)
+                        begin = max(workertypes_end_dict[worker_id], deps_wait) + cold_start
+                        end = begin + (job.work / workertype.pace)
+                        possible_begins.append((begin, workertype, end, worker_id))
             if len(possible_begins) == 0:
                 raise ValueError(f"No suitable worker type found for job {job.id}")
-            begin, workertype, end = min(possible_begins, key=lambda x: x[0])
+            begin, workertype, end, worker_id = min(possible_begins, key=lambda x: x[0])
             placement = Placement(
                 job=job,
                 worker_type=workertype,
                 begin=begin,
                 end=end,
-                worker_id=f"{workertype.category}_0",
+                worker_id=worker_id,
             )
             self.add_placement(placement)
-            workertypes_end_dict[workertype.category] = end
+            workertypes_end_dict[worker_id] = end
             jobs_end_dict[job.id] = end
         return self
 
