@@ -2,11 +2,11 @@
 
 ## Statut
 - Phase en cours : 2 — Jour 2, les ouvriers
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : 8,5 h
-- Dernière session : 2026-11-30
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 10,5 h
+- Dernière session : 2026-12-01
 
 ## Prochaine action
-Exercice AWS Lambda (environ 45 min) : écrire `handler` dans `workers/repo_stats.py`, jusqu'à ce que `pytest tests/test_repo_stats.py` affiche `2 xpassed`.
+Exercice AWS Lambda, 3e famille (environ 45 min) : handler `diagram` (Graphviz, `.dot` → SVG). `/reprendre` prépare le squelette, le test et Graphviz dans l'image.
 
 ## Feuille de route
 
@@ -29,9 +29,11 @@ Exercice AWS Lambda (environ 45 min) : écrire `handler` dans `workers/repo_stat
 - [x] Schéma `trace.json` confirmé (docs/trace-schema.md) ; couverture ≥ 80 % activée dans le Makefile
 
 ### Jour 2 — Les ouvriers (Vincent)
-- [ ] Handlers `repo-stats`, `diagram`, `thumbnail`, `cv-pdf`, `chapter-scene`, `chapter`, `manifest`, `scene-catalog`, `scene-assets`
+- [x] Handlers de Vincent : `repo-stats` (API externe), `manifest` (assemblage S3)
+- [ ] Handler de Vincent : `diagram` (outil binaire) ; puis Claude écrit `thumbnail`, `cv-pdf`, `chapter-scene`, `chapter`, `scene-catalog`, `scene-assets`
 - [ ] Format de la description d'une scène et de `scene.json` fixé (docs/scenes.md)
-- [ ] Image Lambda unique (Dockerfile) testée avec l'émulateur Lambda, scannée par Trivy
+- [x] Image Lambda unique (Dockerfile) testée avec l'émulateur Lambda (`make image`)
+- [ ] Scan Trivy sans faille HIGH (`make image-scan` : 10 failles `rpm`/`sqlite-libs` de l'image de base AWS, pas de correctif publié)
 
 ### Jour 3 — Terraform depuis zéro (Vincent)
 - [ ] Backend S3 avec verrouillage ; ECR ; 3 Lambdas S/M/L (512 / 1769 / 3008 Mo)
@@ -86,6 +88,9 @@ Exercice AWS Lambda (environ 45 min) : écrire `handler` dans `workers/repo_stat
 - 2026-11-30 : à la demande de Vincent, nouveau fonctionnement (CLAUDE.md §2) : Vincent ne code que des exercices (un par concept), Claude fait le reste, corrections comprises ; `/relecture` et `/entretien` supprimées ; Dockerfile passé à Vincent (exercice Docker). Remplace le partage précédent.
 - 2026-11-30 : limite de 15 min par tâche et planning remis à zéro à chaque appel, écrits par Claude dans `workers.py`, avec leurs tests.
 - 2026-11-30 : HEFT sans politique d'insertion (une tâche se place après la dernière de son instance) ; à dire tel quel dans le README.
+- 2026-12-01 : « un handler de chaque type » = trois familles : API externe (`repo-stats`, fait), assemblage depuis S3 (`manifest`), outil binaire (`diagram`) ; Claude écrit les autres handlers. Entrée de `manifest` (clés attendues dans `expected`) fixée par Claude.
+- 2026-12-01 : `CMD` du Dockerfile corrigé par Claude (`manifest.handler` → `workers.repo_stats.handler`) ; `.dockerignore`, `scripts/smoke_image.sh`, cibles `make image` et `make image-scan` (Trivy lancé via Docker) écrits par Claude.
+- 2026-12-01 : scan Trivy rouge à cause de l'image de base AWS (10 failles HIGH, `dnf upgrade` sans effet faute de paquet corrigé) ; à relancer plus tard, sinon `.trivyignore` justifié dans le README.
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
@@ -94,3 +99,4 @@ Exercice AWS Lambda (environ 45 min) : écrire `handler` dans `workers/repo_stat
 - 2026-11-30 · 2 h · HEFT (rang ascendant, placement au plus tôt fini, concurrence par instance, λ coût) ; sur `robot`, 3300 contre 3800 en naïf (simulé, vitesses égales) · `make check` vert (12 tests, couverture 97 % ; sans test : choix début/fin à vitesses différentes, coût d'une tâche démarrant après 0, aucun worker compatible) · revoir le partage et le planning
 - 2026-11-30 · 0,5 h · concurrence du naïf et son test (Vincent) ; test Hypothesis, CLI `plan` et Gantt ASCII (Claude) ; sur `portfolio.json`, HEFT 10,8 s contre 15,3 s en naïf, gain 30 % (simulé, vitesses provisoires) · `make check` vert (19 tests, couverture 98 %) · tri de Kahn de mémoire (non fait)
 - 2026-11-30 · 0 h · limite de 15 min et double appel, nouveau fonctionnement, squelette et test de `repo-stats` (Claude) · `make check` vert (25 tests, 2 xfail attendus, couverture 99 %) · écrire le handler `repo-stats`
+- 2026-12-01 · environ 2 h · handlers `repo-stats` et `manifest` (pagination S3, SHA-256), Dockerfile de l'image Lambda · `make check` vert (29 tests, `make image` OK) ; Trivy rouge (image de base) · handler `diagram` (Graphviz)

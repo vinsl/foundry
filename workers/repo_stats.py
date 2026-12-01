@@ -18,8 +18,41 @@ Variables d'environnement :
     4. Retourner {"id": ..., "key": ...}.
 """
 
-from workers import aws  # noqa: F401  (à utiliser dans l'exercice)
+import json
+import os
+import urllib.request
+
+from workers import aws
+
+
+def _get(url, jeton):
+    """Appel GET à l'API GitHub avec le jeton d'accès."""
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {jeton}"})
+    with urllib.request.urlopen(req, timeout=10) as response:
+        return json.load(response)
 
 
 def handler(event: dict, context: object) -> dict:
-    raise NotImplementedError
+    run_id = event["run_id"]
+    repo = event["repo"]
+    id = event["id"]
+    github_token = aws.client("ssm").get_parameter(
+        Name=os.environ["GITHUB_TOKEN_PARAM"], WithDecryption=True
+    )["Parameter"]["Value"]
+    repo_data = _get(f"https://api.github.com/repos/{repo}", github_token)
+    languages_data = _get(f"https://api.github.com/repos/{repo}/languages", github_token)
+    aws.client("s3").put_object(
+        Bucket=os.environ["BRICKS_BUCKET"],
+        Key=f"bricks/{run_id}/{id}.json",
+        Body=json.dumps(
+            {
+                "id": id,
+                "repo": repo,
+                "stars": repo_data["stargazers_count"],
+                "pushed_at": repo_data["pushed_at"],
+                "languages": languages_data,
+            }
+        ),
+        ContentType="application/json",
+    )
+    return {"id": id, "key": f"bricks/{run_id}/{id}.json"}

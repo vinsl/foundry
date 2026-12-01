@@ -1,0 +1,22 @@
+# Le contexte de build n'envoie que ce qui sert à l'image (voir Dockerfile).
+.git
+.github
+.devcontainer
+.claude
+.venv
+.env
+.coverage
+.hypothesis
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.pyc
+*.tfstate*
+.terraform
+infra
+docs
+content
+site
+examples
+tests
+CLAUDE.local.md

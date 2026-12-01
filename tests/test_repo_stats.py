@@ -8,8 +8,6 @@ import pytest
 
 from workers import aws, repo_stats
 
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="exercice à écrire")
-
 EVENT = {"run_id": "run-1", "id": "repo-stats-robot", "repo": "owner/name"}
 RESPONSES = {
     "https://api.github.com/repos/owner/name": {"stargazers_count": 3, "pushed_at": "2025-06-30"},

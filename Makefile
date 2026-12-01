@@ -2,7 +2,7 @@
 # Couverture minimale exigée sur src/foundry (cahier des charges).
 COV_MIN ?= 80
 
-.PHONY: install lint fmt test check plan wheel tf-fmt tf-validate tf-plan whoami
+.PHONY: image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan whoami
 
 install:
 	pip install --user -e '.[dev]'
@@ -25,6 +25,13 @@ plan:
 
 wheel:
 	python -m build --wheel
+
+image:
+	scripts/smoke_image.sh
+
+image-scan:
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 \
+		image --severity HIGH,CRITICAL --exit-code 1 foundry-worker
 
 tf-fmt:
 	terraform -chdir=infra fmt -recursive
