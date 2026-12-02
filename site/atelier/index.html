@@ -1,0 +1,777 @@
+<!doctype html>
+<!-- Atelier de design, tour 6 (local seulement, jamais publié). `make atelier`. Écrit par Claude.
+     Fond sombre à particules, scène compacte éclairée qui se fond dans le noir, palette 70/15/5
+     (neutres / ivoire / ocre), robot de face, collègues robots d'autres modèles. Tours 4 et 5 : scratchpad. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atelier de design — Foundry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700&family=Onest:wght@400;600&family=Red+Hat+Mono:wght@400;600&display=swap" />
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<style>
+  :root { --accent:#D98A4E; --ivory:#E6E0D4; --muted:#8A8F98; --bg:#0B0C0E; --title:"Tektur"; --text:"Onest"; --mono:"Red Hat Mono"; }
+  html, body { overflow:hidden; height:100%; overscroll-behavior:none; }
+  body { margin:0; background:var(--bg); color:var(--ivory); font:15px/1.55 var(--text),sans-serif; }
+  h1,h2 { font-family:var(--title),sans-serif; line-height:1.1; margin:0; font-weight:700; }
+  .mono { font-family:var(--mono),monospace; }
+  #stage { position:fixed; inset:0; width:100vw; height:100vh; display:block; }
+
+  /* une diapositive par chapitre : un geste de défilement = un chapitre */
+  .slide { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .45s ease-in-out; }
+  .slide.on { opacity:1; }
+  .label { position:absolute; top:6vh; left:3.5vw; max-width:32vw; transform:translateY(8px); transition:transform .6s cubic-bezier(.2,.8,.3,1); }
+  .slide.on .label { transform:none; }
+  .label .num { font:600 .72em var(--mono),monospace; color:var(--accent); letter-spacing:.18em; }
+  .label h2 { font-size:1.7em; margin-top:.15em; }
+  .label .place { color:var(--muted); font-size:.9em; margin-top:.25em; }
+  .chips { position:absolute; left:3.5vw; bottom:5vh; display:flex; flex-wrap:wrap; gap:.35em; max-width:30vw; }
+  .chips span { font:.7em var(--mono),monospace; color:#6F747C; padding:.2em .55em; border:1px solid #24262B; border-radius:99px; }
+  .chips span.new { color:var(--ivory); border-color:rgba(217,138,78,.55); }
+
+  .hero { display:grid; place-items:center; text-align:center; }
+  .hero h1 { font-size:3.6em; letter-spacing:-.01em; }
+  .hero p { color:var(--muted); margin:.6em 0 0; }
+  .hero .cue { position:absolute; bottom:5vh; left:50%; width:12px; height:12px; border-right:2px solid #5E636B; border-bottom:2px solid #5E636B;
+    animation:cue 2.4s cubic-bezier(.45,0,.2,1) infinite; }
+  @keyframes cue { 0%,100% { transform:translateX(-50%) rotate(45deg); } 45% { transform:translateX(-50%) rotate(45deg) translate(5px,5px); } }
+
+  #rail { position:fixed; right:2vw; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:.8em; z-index:5; }
+  #rail a { display:flex; align-items:center; justify-content:flex-end; gap:.6em; text-decoration:none; color:#5E636B; font:.72em var(--mono),monospace; }
+  #rail a span { opacity:0; transform:translateX(6px); transition:all .3s ease-out; }
+  #rail a i { width:6px; height:6px; border-radius:50%; background:#33363C; transition:all .35s cubic-bezier(.2,.9,.3,1.3); }
+  #rail a.on { color:var(--ivory); } #rail a.on span, #rail a:hover span { opacity:1; transform:none; }
+  #rail a.on i { background:var(--accent); transform:scale(1.6); }
+
+  #tip { position:fixed; z-index:20; max-width:18em; pointer-events:none; padding:.7em .9em; border-radius:10px;
+    background:rgba(18,19,22,.92); border:1px solid #24262B; backdrop-filter:blur(6px);
+    opacity:0; transform:translateY(6px); transition:opacity .18s ease-out, transform .25s cubic-bezier(.2,.9,.3,1.2); }
+  #tip.on { opacity:1; transform:none; }
+  #tip b { font-family:var(--title),sans-serif; display:block; color:var(--accent); margin-bottom:.15em; }
+  #tip span { font-size:.92em; color:#C9C4BA; }
+  .tag { position:fixed; z-index:4; transform:translate(-50%,0); text-align:center; pointer-events:none; font:.68em var(--mono),monospace; color:var(--muted);
+    opacity:0; transition:opacity .4s; width:10em; line-height:1.35; }
+  .tag b { display:block; color:var(--accent); font-size:1.1em; font-weight:600; }
+  #status { position:fixed; right:.8em; bottom:.6em; z-index:30; font:11px monospace; color:#3F434A; }
+  @media (prefers-reduced-motion:reduce) { *,*::before { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="tip"><b></b><span></span></div>
+<nav id="rail"></nav>
+<div id="tags"></div>
+<div id="status"></div>
+
+<main>
+  <section class="slide hero" id="accueil" data-title="Accueil">
+    <div><h1>Vincent Lucas</h1><p>Junior DevOps &amp; Cloud Engineer</p>
+      <p class="mono" style="font-size:.8em">Un robot qui grandit, chapitre après chapitre.</p></div>
+    <div class="cue"></div>
+  </section>
+  <section class="slide" data-scene="formation" data-title="Le robot fait ses classes"><div class="label"><div class="num">NIV. 1 · 2021 – 2026</div>
+    <h2>Le robot fait ses classes</h2><div class="place">Prépa · Mines Saint-Étienne · UTS</div></div><div class="chips"></div></section>
+  <section class="slide" data-scene="rimuel" data-title="Le robot devient autonome"><div class="label"><div class="num">NIV. 3 · AVRIL – JUIN 2025</div>
+    <h2>Le robot devient autonome</h2><div class="place">Rimuel, Aix-en-Provence · stage de 12 semaines</div></div><div class="chips"></div></section>
+  <section class="slide" data-scene="recherche" data-title="Le robot rejoint une équipe"><div class="label"><div class="num">NIV. 4 · AOÛT 2025 – MAI 2026</div>
+    <h2>Le robot rejoint une équipe</h2><div class="place">University of Technology Sydney · Research Engineer</div></div><div class="chips"></div></section>
+  <section class="slide" data-scene="evolution" data-title="Sept niveaux"><div class="label"><div class="num">ÉVOLUTION</div><h2>Sept niveaux</h2>
+    <div class="place">Une pièce de plus à chaque chapitre.</div></div></section>
+</main>
+
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+class Spring {                                     // ressort amorti : f en Hz, z = amortissement
+  constructor(x = 0, f = 2, z = 0.6) { Object.assign(this, { x, v: 0, f, z, target: x }); }
+  step(dt) {
+    const w = 2 * Math.PI * this.f, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+    for (let i = 0; i < n; i++) { this.v += (w * w * (this.target - this.x) - 2 * this.z * w * this.v) * h; this.x += this.v * h; }
+    return this.x;
+  }
+}
+
+// ================================================================ palette 70 / 15 / 5 : neutres froids, ivoire, ocre
+const COL = { bg: "#0B0C0E", floor: "#202126", wall: "#18191D", ivory: "#E6E0D4", ivory2: "#C9C2B4", graphite: "#2B2D32", steel: "#50545C",
+  accent: "#D98A4E", glass: "#111317", ball: "#C4C76C" };
+const GREYS = ["#5B6068", "#464A52", "#6C7077", "#3E4249", "#575C66"];
+const canvas = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.25;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.autoClear = false;
+const ANISO = renderer.capabilities.getMaxAnisotropy();
+const cache = new Map();
+const mat = (color, rough = 0.6) => { const k = `s${color}${rough}`; if (!cache.has(k)) cache.set(k, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0 })); return cache.get(k); };
+const basic = (color) => { const k = `b${color}`; if (!cache.has(k)) cache.set(k, new THREE.MeshBasicMaterial({ color })); return cache.get(k); };
+const rb = (w, h, d, r = 0.06) => new RoundedBoxGeometry(w, h, d, 4, Math.min(r, Math.min(w, h, d) / 2 - 0.001));
+const cyl = (rt, rbot, h, n = 32) => new THREE.CylinderGeometry(rt, rbot, h, n);
+const sph = (r, n = 32) => new THREE.SphereGeometry(r, n, Math.round(n * 0.7));
+const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 20);
+const disc = (r) => new THREE.CircleGeometry(r, 40);
+const m = (geo, material, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, material); o.position.set(x, y, z); return o; };
+const rot = (o, x = 0, y = 0, z = 0) => { o.rotation.set(x, y, z); return o; };
+const grp = (x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); return g; };
+const shadows = (root) => { root.traverse((o) => { if (o.isMesh && !o.userData.noShadow) o.castShadow = true; }); return root; };
+const cssFont = (weight, px, fam) => `${weight} ${Math.round(px)}px "${fam}", sans-serif`;
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t;
+}
+function fitText(ctx, text, weight, px, fam, max) { do { ctx.font = cssFont(weight, px, fam); px -= 1; } while (ctx.measureText(text).width > max && px > 8); }
+const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+const fadeMap = (fn) => canvasTex(256, 256, (c, W, H) => {        // masque d'opacité : la scène se fond dans le fond
+  const img = c.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = Math.round(255 * fn(x / (W - 1), y / (H - 1))); const i = (y * W + x) * 4; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+  c.putImageData(img, 0, 0);
+}, false);
+const RADIAL = fadeMap((u, v) => 1 - smooth(0.25, 1, Math.hypot(u - 0.5, v - 0.5) * 2));
+const WALLFADE = fadeMap((u, v) => (1 - smooth(0.62, 1, Math.abs(u - 0.5) * 2)) * smooth(0, 0.6, v));   // v = 0 en haut
+
+// ================================================================ le robot de Vincent : de face, une grosse tête, un œil-objectif, des oreilles ocre
+// 0 tête, corps, deux bras, une roue-boule · 1 barre de capteurs 3D · 2 chenilles · 3 antenne et casque-micro
+// 4 écran de poitrine · 5 sac de serveurs et drones · 6 jambes, nœud papillon et baguette
+const PERKS = ["Une roue, deux bras", "Barre de capteurs 3D", "Chenilles", "Antenne et casque-micro", "Écran de poitrine", "Sac de serveurs et drones", "Jambes et baguette"];
+const SKILLS = ["Les bases", "Apprendre à voir", "L'autonomie", "Travailler en équipe", "Livrer à un client", "Gérer une flotte", "Orchestrer"];
+function buildRobot(stage) {
+  const IV = mat(COL.ivory, 0.5), IV2 = mat(COL.ivory2, 0.55), GR = mat(COL.graphite, 0.6), ST = mat(COL.steel, 0.5), AC = mat(COL.accent, 0.55), GL = mat(COL.glass, 0.35);
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const rig = { root, body, stage, drones: [] };
+  if (stage < 2) {                                   // une roue-boule
+    const wheel = grp(0, 0.2, 0); body.add(wheel); rig.wheel = wheel;
+    wheel.add(m(sph(0.2), GR), rot(m(new THREE.TorusGeometry(0.2, 0.022, 10, 40), ST), 0, Math.PI / 2, 0));
+    for (const s of [-1, 1]) body.add(m(rb(0.05, 0.28, 0.1, 0.025), IV2, s * 0.25, 0.3, 0));
+    body.add(rot(m(cyl(0.025, 0.025, 0.52, 12), ST, 0, 0.2, 0), 0, 0, Math.PI / 2));
+    rig.hip = 0.44;
+  } else if (stage < 6) {                            // chenilles
+    for (const s of [-1, 1]) {
+      body.add(m(rb(0.22, 0.3, 0.82, 0.14), GR, s * 0.36, 0.15, 0));
+      for (const z of [-0.26, 0, 0.26]) body.add(rot(m(cyl(0.085, 0.085, 0.03, 24), ST, s * 0.485, 0.15, z), 0, 0, Math.PI / 2));
+    }
+    body.add(m(rb(0.56, 0.1, 0.5, 0.04), ST, 0, 0.31, 0));
+    rig.hip = 0.34;
+  } else {                                           // jambes
+    for (const s of [-1, 1]) {
+      body.add(m(cap(0.075, 0.24), GR, s * 0.18, 0.6, 0), m(sph(0.075), ST, s * 0.18, 0.43, 0.01), m(cap(0.07, 0.2), GR, s * 0.18, 0.26, 0));
+      body.add(m(rb(0.2, 0.09, 0.3, 0.04), IV2, s * 0.18, 0.045, 0.05));
+    }
+    rig.hip = 0.8;
+  }
+  const hull = grp(0, rig.hip, 0); body.add(hull); rig.hull = hull;
+  const torso = grp(); hull.add(torso); rig.torso = torso;
+  torso.add(m(rb(0.72, 0.6, 0.56, 0.24), IV, 0, 0.3, 0));
+  if (stage >= 4) {                                  // écran de poitrine : une coche
+    torso.add(m(rb(0.44, 0.3, 0.05, 0.08), GL, 0, 0.3, 0.27));
+    const tex = canvasTex(256, 160, (c, W, H) => { c.fillStyle = COL.glass; c.fillRect(0, 0, W, H); c.strokeStyle = COL.ivory; c.lineWidth = 16; c.lineCap = c.lineJoin = "round"; c.beginPath(); c.moveTo(86, 84); c.lineTo(114, 110); c.lineTo(170, 52); c.stroke(); });
+    torso.add(m(new THREE.PlaneGeometry(0.36, 0.22), new THREE.MeshBasicMaterial({ map: tex, color: "#BDB7AC" }), 0, 0.3, 0.297));
+  } else torso.add(m(rb(0.4, 0.22, 0.04, 0.07), GR, 0, 0.27, 0.27));
+  if (stage >= 5) {                                  // sac de serveurs : plus large que le corps, on le voit de face
+    torso.add(m(rb(1.0, 0.66, 0.34, 0.12), GR, 0, 0.36, -0.42));
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) torso.add(m(rb(0.02, 0.06, 0.24, 0.01), i === 0 ? AC : ST, s * 0.505, 0.5 - i * 0.12, -0.42));
+  }
+  for (const s of [-1, 1]) {
+    const arm = grp(s * 0.42, 0.46, 0); torso.add(arm);
+    arm.add(m(sph(0.09), GR), m(cap(0.065, 0.18), GR, 0, -0.14, 0), m(sph(0.1), IV2, 0, -0.32, 0));
+    rig[s > 0 ? "armR" : "armL"] = arm;
+  }
+  if (stage >= 6) {
+    rig.armR.add(rot(m(cyl(0.012, 0.008, 0.6, 8), IV, 0, -0.58, 0.12), 0.45, 0, 0));               // baguette
+    for (const s of [-1, 1]) torso.add(rot(m(new THREE.ConeGeometry(0.07, 0.14, 4), AC, s * 0.07, 0.62, 0.25), 0, 0, -s * Math.PI / 2));   // nœud papillon
+  }
+  torso.add(m(cyl(0.1, 0.12, 0.1, 24), GR, 0, 0.64, 0));
+  const head = grp(0, 0.66, 0); head.scale.setScalar(1.16 - 0.035 * stage); torso.add(head); rig.head = head;
+  head.add(m(rb(0.96, 0.74, 0.8, 0.3), IV, 0, 0.37, 0));
+  const eye = grp(0, 0.4, 0.4); head.add(eye); rig.eye = eye;
+  eye.add(rot(m(cyl(0.2, 0.2, 0.05, 48), GL), Math.PI / 2), m(new THREE.TorusGeometry(0.2, 0.026, 12, 48), IV2));
+  const iris = grp(0, 0, 0.028); eye.add(iris); rig.iris = iris;
+  iris.add(m(disc(0.085), basic("#D9D2C4")));                                   // une pupille claire, douce
+  eye.add(m(disc(0.022), basic("#FFFFFF"), 0.085, 0.085, 0.034));
+  for (const x of [-0.06, 0, 0.06]) head.add(m(sph(0.016, 12), ST, x, 0.14, 0.4));
+  for (const s of [-1, 1]) head.add(rot(m(cyl(0.15, 0.15, 0.08, 32), AC, s * 0.5, 0.38, 0), 0, 0, Math.PI / 2));
+  if (stage >= 1) {                                  // barre de capteurs 3D, au-dessus de l'œil
+    head.add(m(rb(0.4, 0.09, 0.1, 0.04), GR, 0, 0.7, 0.3));
+    for (const x of [-0.11, 0.11]) head.add(rot(m(cyl(0.028, 0.028, 0.02, 20), GL, x, 0.7, 0.355), Math.PI / 2));
+  }
+  if (stage >= 3) {                                  // antenne sur l'oreille droite, casque et micro
+    const ant = grp(0.5, 0.52, 0); head.add(ant); rig.antenna = ant;
+    ant.add(m(cyl(0.014, 0.018, 0.42, 10), ST, 0, 0.21, 0), m(sph(0.05), AC, 0, 0.44, 0));
+    head.add(m(new THREE.TorusGeometry(0.52, 0.028, 10, 40, Math.PI), GR, 0, 0.4, 0));
+    head.add(rot(m(cap(0.016, 0.3), GR, -0.43, 0.2, 0.24), 0.2, 0.6, 1.2), m(sph(0.04), GR, -0.3, 0.13, 0.4));
+  }
+  for (let i = 0; i < (stage >= 6 ? 3 : stage >= 5 ? 2 : 0); i++) {   // petits drones de la flotte
+    const d = new THREE.Group(); d.add(m(rb(0.24, 0.09, 0.24, 0.045), IV2), rot(m(cyl(0.035, 0.035, 0.02, 20), GL, 0, -0.005, 0.12), Math.PI / 2));
+    for (const s of [-1, 1]) d.add(m(cyl(0.012, 0.012, 0.07, 8), ST, s * 0.14, 0.05, 0), m(cyl(0.1, 0.1, 0.008, 28), GR, s * 0.14, 0.09, 0));
+    root.add(d); rig.drones.push(d);
+  }
+  const s = 0.9 + 0.06 * stage; rig.scale = s; root.scale.setScalar(s);
+  shadows(root); return rig;
+}
+
+// Âme : regards (l'œil part avant la tête), clignement, respiration, salut, joie ; jeune = vif, final = posé.
+function robotBrain(rig, { looks = [], phase = 0 } = {}) {
+  const energy = 1.2 - 0.06 * rig.stage;
+  const S = { yaw: new Spring(0, 1.5 + 0.5 * energy, 0.72), pitch: new Spring(0, 1.7, 0.72), tilt: new Spring(0, 1.4, 0.5), torso: new Spring(0, 0.8, 0.9),
+    sway: new Spring(0, 0.7, 0.35), eyeX: new Spring(0, 8, 0.8), eyeY: new Spring(0, 8, 0.8), antX: new Spring(0, 2.4, 0.15), antZ: new Spring(0, 2.4, 0.15),
+    armR: new Spring(0, 1.4, 0.45), armL: new Spring(0, 1.2, 0.6), hop: new Spring(0, 3, 0.35), nod: new Spring(0, 3.2, 0.45), lid: new Spring(1, 4, 0.7) };
+  let look = null, nextLook = rand(0.3, 1.2), nextBlink = rand(1, 3), blinkT = -1, doubleBlink = false, nextSway = 0, prevYaw = 0, lastT = 0, gesture = null, nextGesture = rand(5, 8), mood = null, moodUntil = 0;
+  const v = new THREE.Vector3(), hp = new THREE.Vector3(), q = new THREE.Quaternion();
+  const feel = (kind, sec) => { mood = kind; moodUntil = lastT + sec; };
+  function aim(p) {
+    rig.head.getWorldPosition(hp); v.copy(p).sub(hp); rig.root.getWorldQuaternion(q); v.applyQuaternion(q.invert());
+    return [clamp(Math.atan2(v.x, v.z), -0.85, 0.85), clamp(-Math.atan2(v.y, Math.hypot(v.x, v.z)), -0.45, 0.35)];
+  }
+  return {
+    react(kind, ctx) {
+      if (kind === "hover") { look = () => ctx.camera.position; nextLook = lastT + 2.4; S.hop.v = 2.4; feel("happy", 1.6); }
+      if (kind === "cheer") { S.nod.v = -5; feel("happy", 1.2); if (!gesture) gesture = { t0: lastT, kind: "cheer" }; }
+    },
+    update(dt, t) {
+      lastT = t;
+      if (t > nextLook && looks.length) {
+        const total = looks.reduce((a, l) => a + l.w, 0); let r = Math.random() * total;
+        const pick = looks.find((l) => (r -= l.w) < 0) ?? looks[0];
+        look = pick.fn; nextLook = t + rand(...(pick.hold ?? [1.4, 3.6])) / energy;
+        if (Math.random() < 0.2 * energy) feel("curious", 1.2);
+      }
+      if (t > moodUntil) mood = null;
+      const [ty, tp] = look ? aim(look()) : [0, 0];
+      S.eyeX.target = clamp(ty * 0.12, -0.06, 0.06); S.eyeY.target = clamp(-tp * 0.1, -0.045, 0.045);
+      S.yaw.target = ty * 0.8; S.pitch.target = tp * 0.75; S.torso.target = ty * 0.25;
+      S.tilt.target = mood === "curious" ? 0.2 : 0;
+      S.lid.target = mood === "happy" ? 0.45 : 1;
+      if (Math.abs(S.yaw.target - prevYaw) > 0.45 && blinkT < 0) blinkT = 0;
+      prevYaw = S.yaw.target;
+      if (t > nextSway) { S.sway.target = (rig.stage < 2 ? rand(-0.07, 0.07) : rand(-0.03, 0.03)) * energy; nextSway = t + rand(1.2, 3); }
+      let aR = 0.05, aRz = 0.1;
+      if (rig.stage >= 6) { const beat = (t * 1.1 + phase) % 1, k = easeInOut(beat < 0.5 ? beat * 2 : 2 - beat * 2); aR = -1.3 - 0.35 * k; aRz = 0.3 + 0.2 * Math.sin(t * 1.1 * Math.PI); }
+      else if (t > nextGesture && !gesture) { gesture = { t0: t, kind: "wave" }; nextGesture = t + rand(9, 14); }
+      if (gesture) {
+        const k = t - gesture.t0, end = gesture.kind === "cheer" ? 0.9 : 1.4;
+        if (k < 0.2) aR = 0.3;
+        else if (k < end) { aR = gesture.kind === "cheer" ? -2.5 : -2.0; aRz = 0.35 + (gesture.kind === "wave" ? 0.3 * Math.sin(k * 13) : 0); }
+        else gesture = null;
+      }
+      S.armR.target = aR; S.armL.target = gesture?.kind === "cheer" ? -2.4 : 0.05;
+      for (const s of Object.values(S)) s.step(dt);
+      const br = Math.sin((t + phase) * 2 * Math.PI / 3.8);
+      rig.torso.scale.set(1 + br * 0.008, 1 + br * 0.014, 1 + br * 0.008);
+      rig.hull.position.y = rig.hip + br * 0.008 + Math.max(0, S.hop.x) * 0.14;
+      rig.hull.rotation.set(0, S.torso.x, S.sway.x);
+      if (rig.wheel) rig.wheel.rotation.z = -S.sway.x * 3;
+      rig.head.rotation.set(S.pitch.x + S.nod.x * 0.25, S.yaw.x - S.torso.x, S.tilt.x - S.sway.x * 0.5);
+      rig.iris.position.set(S.eyeX.x, S.eyeY.x, 0.028);
+      if (rig.antenna) { S.antX.target = -S.pitch.v * 0.12 - S.hop.v * 0.08; S.antZ.target = S.yaw.v * 0.1 - S.sway.v * 0.8; rig.antenna.rotation.set(S.antX.x, 0, S.antZ.x); }
+      rig.body.scale.set(1 - S.hop.x * 0.04, 1 + S.hop.x * 0.07, 1 - S.hop.x * 0.04);
+      rig.armR.rotation.set(S.armR.x, 0, aRz - S.sway.x * 0.5); rig.armL.rotation.set(S.armL.x + S.sway.v * 0.12, 0, -0.1 - S.sway.x * 0.5);
+      if (blinkT < 0 && t > nextBlink) { blinkT = 0; doubleBlink = Math.random() < 0.18; }
+      let open = 1;
+      if (blinkT >= 0) {
+        blinkT += dt; const d = 0.14; open = blinkT < d ? 1 - Math.sin(Math.PI * blinkT / d) * 0.9 : 1;
+        if (blinkT >= d) { blinkT = -1; nextBlink = t + (doubleBlink ? 0.09 : rand(2, 5.5)); doubleBlink = false; }
+      }
+      rig.eye.scale.set(1, open * S.lid.x, 1);
+      rig.drones.forEach((d, i) => {
+        const a = t * 0.7 + i * (2 * Math.PI / rig.drones.length);
+        d.position.set(Math.cos(a) * 1.0, 2.35 + Math.sin(t * 1.9 + i) * 0.07, Math.sin(a) * 0.6 - 0.1); d.rotation.set(0.1 * Math.sin(a), -a, 0.1 * Math.cos(a));
+      });
+    },
+  };
+}
+
+// ================================================================ les collègues : des robots, d'autres modèles, en gris
+function buildBot(kind, tint, scale = 1) {
+  const T = mat(tint, 0.55), GR = mat(COL.graphite, 0.6), ST = mat(COL.steel, 0.5), GL = mat(COL.glass, 0.35), LI = basic("#9DB0B8");
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const rig = { root, body, kind, eyes: [], arms: [] };
+  const armAt = (parent, x, y, len, r, hand) => {
+    for (const s of [-1, 1]) { const a = grp(s * x, y, 0); parent.add(a); a.add(m(cap(r, len), GR, 0, -len / 2 - r, 0), m(hand(), T, 0, -len - 2 * r, 0)); rig.arms.push(a); }
+  };
+  if (kind === "tall") {                              // grand et fin, tête ronde à visière fendue
+    for (const s of [-1, 1]) body.add(m(cyl(0.045, 0.045, 0.72, 12), GR, s * 0.12, 0.38, 0), m(cyl(0.09, 0.1, 0.04, 24), ST, s * 0.12, 0.02, 0.02));
+    body.add(m(rb(0.38, 0.12, 0.26, 0.05), ST, 0, 0.76, 0));
+    const torso = grp(0, 0.8, 0); body.add(torso); rig.torso = torso;
+    torso.add(m(cap(0.2, 0.36), T, 0, 0.36, 0));
+    armAt(torso, 0.27, 0.6, 0.4, 0.04, () => sph(0.06));
+    const head = grp(0, 0.86, 0); torso.add(head); rig.head = head;
+    head.add(m(cyl(0.05, 0.05, 0.1, 12), GR, 0, 0.05, 0), m(sph(0.24), T, 0, 0.26, 0), m(rb(0.36, 0.08, 0.1, 0.035), GL, 0, 0.28, 0.19));
+    const e = m(new THREE.PlaneGeometry(0.26, 0.022), LI, 0, 0.28, 0.242); head.add(e); rig.eyes.push(e);
+  } else if (kind === "tv") {                         // tête-écran sur un pied à colonne
+    body.add(m(cyl(0.3, 0.34, 0.12, 32), GR, 0, 0.06, 0), m(cyl(0.09, 0.11, 0.32, 20), ST, 0, 0.28, 0));
+    const torso = grp(0, 0.42, 0); body.add(torso); rig.torso = torso;
+    torso.add(m(rb(0.6, 0.48, 0.42, 0.1), T, 0, 0.24, 0));
+    armAt(torso, 0.36, 0.4, 0.26, 0.055, () => rb(0.13, 0.11, 0.11, 0.04));
+    const head = grp(0, 0.5, 0); torso.add(head); rig.head = head;
+    head.add(m(cyl(0.06, 0.06, 0.08, 12), GR, 0, 0.04, 0), m(rb(0.74, 0.52, 0.54, 0.1), T, 0, 0.32, 0), m(rb(0.6, 0.38, 0.04, 0.07), GL, 0, 0.32, 0.27));
+    for (const x of [-0.12, 0.12]) { const e = m(new THREE.PlaneGeometry(0.1, 0.035), LI, x, 0.34, 0.293); head.add(e); rig.eyes.push(e); }
+    for (const s of [-1, 1]) head.add(rot(m(cyl(0.01, 0.01, 0.18, 8), ST, s * 0.2, 0.66, 0), 0, 0, -s * 0.35));
+  } else if (kind === "orb") {                        // sphère qui flotte, anneau ivoire
+    const torso = grp(0, 1.0, 0); body.add(torso); rig.torso = torso; rig.float = true;
+    const head = grp(); torso.add(head); rig.head = head;
+    head.add(m(sph(0.32), T), rot(m(new THREE.TorusGeometry(0.335, 0.025, 10, 48), mat(COL.ivory2, 0.55)), Math.PI / 2), rot(m(cyl(0.1, 0.1, 0.04, 32), GL, 0, 0.04, 0.3), Math.PI / 2));
+    const e = m(disc(0.035), LI, 0, 0.04, 0.322); head.add(e); rig.eyes.push(e);
+    for (const s of [-1, 1]) { const a = grp(s * 0.36, -0.02, 0); torso.add(a); a.add(rot(m(cap(0.035, 0.12), GR, s * 0.04, -0.06, 0), 0, 0, s * 0.4)); rig.arms.push(a); }
+  } else {                                            // trapu, bandeau sombre, grosses mains
+    for (const s of [-1, 1]) body.add(m(cyl(0.09, 0.1, 0.3, 16), GR, s * 0.2, 0.17, 0), m(rb(0.22, 0.08, 0.3, 0.035), ST, s * 0.2, 0.04, 0.03));
+    const torso = grp(0, 0.32, 0); body.add(torso); rig.torso = torso;
+    torso.add(m(rb(0.92, 0.74, 0.64, 0.24), T, 0, 0.38, 0));
+    armAt(torso, 0.54, 0.56, 0.26, 0.075, () => sph(0.12));
+    const head = grp(0, 0.56, 0); torso.add(head); rig.head = head;
+    head.add(m(rb(0.66, 0.2, 0.06, 0.08), GL, 0, 0, 0.31));
+    for (const x of [-0.15, 0.15]) { const e = m(disc(0.04), LI, x, 0, 0.342); head.add(e); rig.eyes.push(e); }
+  }
+  root.scale.setScalar(scale);
+  shadows(root); return rig;
+}
+function botBrain(rig, { looks = [], work = false, phase = 0 } = {}) {
+  const S = { yaw: new Spring(0, 1.2, 0.85), pitch: new Spring(0, 1.3, 0.85), arm: new Spring(0, 1.3, 0.6), nod: new Spring(0, 2.6, 0.4) };
+  let look = null, nextLook = rand(0.3, 2), nextBlink = rand(1, 4), blinkT = -1;
+  const busy = { on: true, until: rand(2, 4) }, v = new THREE.Vector3(), p = new THREE.Vector3(), q = new THREE.Quaternion();
+  return {
+    react() { S.nod.v = -3; },
+    update(dt, t) {
+      if (t > nextLook && looks.length) {
+        const total = looks.reduce((a, l) => a + l.w, 0); let r = Math.random() * total;
+        const pick = looks.find((l) => (r -= l.w) < 0) ?? looks[0]; look = pick.fn; nextLook = t + rand(...(pick.hold ?? [1.5, 4]));
+      }
+      if (look) { rig.head.getWorldPosition(p); v.copy(look()).sub(p); rig.root.getWorldQuaternion(q); v.applyQuaternion(q.invert());
+        S.yaw.target = clamp(Math.atan2(v.x, v.z), -1, 1); S.pitch.target = clamp(-Math.atan2(v.y, Math.hypot(v.x, v.z)), -0.35, 0.35); }
+      if (work) { if (t > busy.until) { busy.on = !busy.on; busy.until = t + (busy.on ? rand(2, 4) : rand(1, 2)); } S.arm.target = busy.on ? -0.8 : 0; }
+      for (const s of Object.values(S)) s.step(dt);
+      const br = Math.sin((t + phase) * 2 * Math.PI / 4.2);
+      if (rig.float) { rig.torso.position.y = 1.0 + Math.sin((t + phase) * 1.6) * 0.06; rig.torso.rotation.z = Math.sin((t + phase) * 0.9) * 0.06; }
+      else { rig.torso.scale.set(1 + br * 0.008, 1 + br * 0.012, 1 + br * 0.008); rig.torso.rotation.y = S.yaw.x * 0.25; }
+      rig.head.rotation.set(S.pitch.x + S.nod.x * 0.2, S.yaw.x * (rig.float ? 1 : 0.7), 0, "YXZ");
+      rig.arms.forEach((a, i) => { const w = work && busy.on ? 0.15 * Math.sin(t * 6 + i * 2 + phase) : 0; a.rotation.x = rig.float ? Math.sin(t * 2 + i) * 0.2 : S.arm.x + w; });
+      if (blinkT < 0 && t > nextBlink) blinkT = 0;
+      let open = 1;
+      if (blinkT >= 0) { blinkT += dt; open = blinkT < 0.13 ? 1 - Math.sin(Math.PI * blinkT / 0.13) * 0.9 : 1; if (blinkT >= 0.13) { blinkT = -1; nextBlink = t + rand(2, 6); } }
+      rig.eyes.forEach((e) => (e.scale.y = open));
+    },
+  };
+}
+
+// ================================================================ projets
+// Rimuel : le robot ramasseur. Il choisit la balle la plus proche, braque en roulant (lent tant qu'il n'est pas
+// aligné), freine à l'approche et avale la balle par l'avant ; chaque roue tourne selon la vitesse de son côté.
+function buildRover(area = { x: 0.85, z: 0.55 }) {
+  const g = new THREE.Group(), car = new THREE.Group(), chassis = new THREE.Group(); g.add(car); car.add(chassis);
+  const IV = mat(COL.ivory, 0.5), GR = mat(COL.graphite, 0.6), ST = mat(COL.steel, 0.5), GL = mat(COL.glass, 0.35);
+  chassis.add(m(rb(0.78, 0.34, 1.0, 0.12), IV, 0, 0.36, 0), m(rb(0.6, 0.08, 0.6, 0.04), GR, 0, 0.56, -0.12));
+  chassis.add(m(rb(0.5, 0.12, 0.08, 0.05), GL, 0, 0.27, 0.49));                     // bouche d'aspiration
+  const mast = grp(0, 0.6, 0.22); chassis.add(mast); mast.add(m(cyl(0.025, 0.025, 0.3, 12), ST, 0, 0.15, 0));
+  const camHead = grp(0, 0.32, 0); mast.add(camHead); camHead.add(m(rb(0.22, 0.12, 0.14, 0.04), GR), rot(m(cyl(0.035, 0.035, 0.02, 20), GL, 0, 0, 0.075), Math.PI / 2));
+  const wheels = [];
+  for (const s of [-1, 1]) for (const z of [-0.3, 0.3]) {
+    const w = grp(s * 0.43, 0.17, z); car.add(w); w.userData.side = s;
+    w.add(rot(m(cyl(0.17, 0.17, 0.1, 32), GR), 0, 0, Math.PI / 2), rot(m(cyl(0.08, 0.08, 0.11, 20), ST), 0, 0, Math.PI / 2), m(rb(0.112, 0.2, 0.035, 0.01), ST));
+    wheels.push(w);
+  }
+  const ballMat = mat(COL.ball, 0.8), balls = [];
+  for (let i = 0; i < 3; i++) { const b = m(sph(0.11, 24), ballMat); g.add(b); balls.push({ mesh: b, state: "gone", x: 0, y: 0, z: 0, vy: 0, sq: new Spring(0, 5, 0.3) }); }
+  const R = { x: 0, z: 0, h: Math.PI / 2, v: 0, w: 0, target: null, wait: 0.6, pitch: new Spring(0, 2.2, 0.35), roll: new Spring(0, 2, 0.4), pan: new Spring(0, 1.6, 0.7) };
+  const spawn = () => balls.forEach((b, i) => {
+    let x, z, n = 0; do { x = rand(-area.x, area.x); z = rand(-area.z, area.z); n++; } while (n < 50 && (Math.hypot(x - R.x, z - R.z) < 0.9 || balls.some((o) => o !== b && o.state !== "gone" && Math.hypot(o.x - x, o.z - z) < 0.4)));
+    Object.assign(b, { state: "drop", x, z, y: 1.6 + i * 0.35, vy: 0 });
+  });
+  const mouth = new THREE.Vector3();
+  shadows(g);
+  g.userData.actor = { focus: car,
+    update(dt, t, ctx) {
+      if (!balls.some((b) => b.state !== "gone") && (R.wait -= dt) < 0) { spawn(); R.wait = 1.2; }
+      const idle = balls.filter((b) => b.state === "idle");
+      const near = idle.find((b) => b !== R.target && Math.hypot(b.x - R.x, b.z - R.z) < 0.75);   // jamais rouler sur une balle : il la prend
+      if (near) R.target = near;
+      if (!R.target && idle.length) R.target = idle.reduce((a, b) => (Math.hypot(b.x - R.x, b.z - R.z) < Math.hypot(a.x - R.x, a.z - R.z) ? b : a));
+      let vT = 0, wT = 0;
+      if (R.target) {
+        const dx = R.target.x - R.x, dz = R.target.z - R.z, dh = wrapAngle(Math.atan2(dx, dz) - R.h), dist = Math.hypot(dx, dz) - 0.56;
+        wT = clamp(dh * 3, -2.4, 2.4);
+        vT = clamp(dist * 1.6, 0, 1.0) * Math.max(0, Math.cos(dh)) ** 3;
+        if (dist < 0.04 && Math.abs(dh) < 0.3) { R.target.state = "intake"; R.target.t0 = t; R.target.from = R.target.mesh.position.clone(); R.target = null; ctx.emit?.("scored"); }
+      }
+      const prevV = R.v; R.v += (vT - R.v) * Math.min(1, dt * 4); R.w += (wT - R.w) * Math.min(1, dt * 6);
+      R.h += R.w * dt; R.x = clamp(R.x + Math.sin(R.h) * R.v * dt, -area.x - 0.3, area.x + 0.3); R.z = clamp(R.z + Math.cos(R.h) * R.v * dt, -area.z - 0.3, area.z + 0.3);
+      R.pitch.target = clamp(-(R.v - prevV) / Math.max(dt, 1e-3) * 0.03, -0.06, 0.06); R.roll.target = clamp(-R.w * R.v * 0.06, -0.05, 0.05);
+      R.pitch.step(dt); R.roll.step(dt);
+      car.position.set(R.x, 0, R.z); car.rotation.y = R.h; chassis.rotation.set(R.pitch.x, 0, R.roll.x);
+      for (const w of wheels) w.rotation.x += (R.v - w.userData.side * R.w * 0.43) * dt / 0.17;
+      R.pan.target = R.target ? clamp(wrapAngle(Math.atan2(R.target.x - R.x, R.target.z - R.z) - R.h), -1, 1) : Math.sin(t * 0.8) * 0.5;
+      camHead.rotation.y = R.pan.step(dt);
+      for (const b of balls) {
+        if (b.state === "drop") {
+          b.vy -= 9.8 * dt; b.y += b.vy * dt;
+          if (b.y < 0.11) { b.y = 0.11; if (Math.abs(b.vy) > 0.7) { b.sq.v = Math.min(8, Math.abs(b.vy) * 1.6); b.vy = -b.vy * 0.42; } else { b.vy = 0; b.state = "idle"; } }
+          b.mesh.visible = true; b.mesh.position.set(b.x, b.y, b.z);
+        } else if (b.state === "intake") {                // la balle roule dans la bouche, à l'avant
+          const k = Math.min(1, (t - b.t0) / 0.3);
+          mouth.set(0, 0.22, 0.42).applyEuler(car.rotation).add(car.position);
+          b.mesh.position.lerpVectors(b.from, mouth, easeInOut(k)); b.mesh.scale.setScalar(1 - 0.5 * k);
+          if (k >= 1) { b.state = "gone"; b.mesh.visible = false; b.mesh.scale.setScalar(1); }
+          continue;
+        } else if (b.state === "gone") { b.mesh.visible = false; continue; }
+        const s = b.sq.step(dt); b.mesh.scale.set(1 + s * 0.05, 1 - s * 0.08, 1 + s * 0.05);
+      }
+    },
+    reset() { balls.forEach((b) => { b.state = "gone"; b.mesh.visible = false; }); R.target = null; R.wait = 0.8; car.position.set(R.x, 0, R.z); },
+    poses: [-1, 1].flatMap((sx) => [-1, 1].map((sz) => () => { car.position.set(sx * (area.x + 0.3), 0, sz * (area.z + 0.3)); balls.forEach((b) => { b.mesh.visible = true; b.mesh.position.set(-sx * area.x, 1.6, 0); }); })),
+  };
+  return g;
+}
+function rack() {                                   // UTS : la tour de calcul du pipeline
+  const g = new THREE.Group(), lines = [];
+  g.add(m(rb(0.9, 1.9, 0.8, 0.08), mat(COL.graphite, 0.55), 0, 0.95, 0));
+  for (let r = 0; r < 7; r++) {
+    g.add(m(rb(0.76, 0.18, 0.03, 0.02), mat(COL.steel, 0.5), 0, 0.3 + r * 0.23, 0.405));
+    const l = m(new THREE.PlaneGeometry(0.22, 0.02), new THREE.MeshBasicMaterial({ color: "#3A332E" }), 0.2, 0.3 + r * 0.23, 0.422); l.userData.noShadow = true; g.add(l); lines.push(l);
+  }
+  shadows(g);
+  const on = new THREE.Color(COL.accent).multiplyScalar(0.75), off = new THREE.Color("#3A332E");
+  g.userData.actor = { update(dt, t) { lines.forEach((l, i) => l.material.color.lerpColors(off, on, 0.5 + 0.5 * Math.sin(t * 2.2 - i * 0.7))); } };
+  return g;
+}
+function books() {                                 // Formation : la pile de cours, coiffée d'un mortier
+  const g = new THREE.Group(), cols = [COL.steel, COL.ivory2, "#3E4249", COL.accent, "#5B6068"];
+  cols.forEach((c, i) => g.add(rot(m(rb(0.86 - i * 0.04, 0.15, 0.6, 0.03), mat(c, 0.7), rand(-0.04, 0.04), 0.075 + i * 0.16, 0), 0, rand(-0.18, 0.18))));
+  const capG = grp(0, 0.92, 0); g.add(capG);
+  capG.add(m(cyl(0.19, 0.21, 0.13, 32), mat(COL.graphite)), rot(m(rb(0.6, 0.03, 0.6, 0.01), mat(COL.graphite), 0, 0.08, 0), 0, 0.5));
+  const tassel = grp(0.2, 0.09, 0.2); capG.add(tassel); tassel.add(m(cyl(0.012, 0.012, 0.24, 8), mat(COL.accent), 0, -0.12, 0));
+  shadows(g);
+  const sw = new Spring(0, 1.3, 0.12);
+  g.userData.actor = { update(dt) { if (Math.random() < dt * 0.3) sw.v += rand(-1.5, 1.5); tassel.rotation.z = sw.step(dt) * 0.4; } };
+  return g;
+}
+function desk(kind) {
+  const g = new THREE.Group();
+  g.add(m(rb(2.0, 0.08, 0.8, 0.03), mat(COL.graphite, 0.5), 0, 0.92, 0));
+  for (const s of [-1, 1]) g.add(m(rb(0.06, 0.88, 0.7, 0.02), mat(COL.steel, 0.5), s * 0.9, 0.44, 0));
+  if (kind === "labo") {                             // alimentation de labo et carte électronique
+    g.add(m(rb(0.56, 0.32, 0.38, 0.05), mat(COL.steel, 0.5), -0.5, 1.12, 0));
+    for (const x of [-0.64, -0.5, -0.36]) g.add(rot(m(cyl(0.035, 0.035, 0.04, 20), mat(COL.ivory2), x, 1.1, 0.2), Math.PI / 2));
+    g.add(m(rb(0.46, 0.035, 0.32, 0.015), mat("#3F4A44", 0.6), 0.35, 0.975, 0.05));
+    for (const [x, z] of [[0.24, 0], [0.42, 0.1], [0.48, -0.05]]) g.add(m(rb(0.09, 0.035, 0.09, 0.01), mat(COL.glass), x, 1.01, z));
+  } else {                                           // deux écrans
+    for (const x of [-0.45, 0.45]) {
+      g.add(m(rb(0.76, 0.46, 0.04, 0.03), mat(COL.graphite, 0.5), x, 1.36, -0.15), m(rb(0.05, 0.2, 0.05, 0.02), mat(COL.steel), x, 1.04, -0.15));
+      const scr = m(new THREE.PlaneGeometry(0.68, 0.38), new THREE.MeshBasicMaterial({ map: canvasTex(512, 288, (c, W, H) => { c.fillStyle = "#16191D"; c.fillRect(0, 0, W, H); c.fillStyle = "#3C444C";
+        for (let i = 0; i < 8; i++) c.fillRect(28 + (i % 3) * 18, 28 + i * 30, rand(110, 360), 9); }) }), x, 1.36, -0.128);
+      scr.userData.noShadow = true; g.add(scr);
+    }
+  }
+  return shadows(g);
+}
+
+// ================================================================ cadres au mur, textures nettes (2048 px)
+function frame(w, h, draw) {
+  const g = new THREE.Group(); g.add(m(rb(w + 0.1, h + 0.1, 0.05, 0.025), mat(COL.graphite, 0.5)));
+  const paper = m(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ roughness: 0.85 }), 0, 0, 0.027);
+  paper.material.map = canvasTex(2048, Math.round(2048 * h / w), (c, W, H) => draw(c, W, H, (t2) => { paper.material.map = t2; paper.material.needsUpdate = true; }));
+  g.add(paper); return shadows(g);
+}
+const diagram = (src, caption) => (c, W, H, update) => {
+  c.fillStyle = COL.ivory; c.fillRect(0, 0, W, H);
+  const draw = (img) => update(canvasTex(W, H, (x) => {
+    x.fillStyle = COL.ivory; x.fillRect(0, 0, W, H); x.fillStyle = "#6E6A62"; x.font = cssFont(600, 46, "Red Hat Mono"); x.fillText(caption.toUpperCase(), 70, 100);
+    if (img) { const k = Math.min((W - 140) / img.width, (H - 200) / img.height); x.drawImage(img, (W - img.width * k) / 2, 140 + (H - 200 - img.height * k) / 2, img.width * k, img.height * k); }
+    else x.fillText("(make site)", 70, H / 2 + 40);
+  }));
+  const img = new Image(); img.onload = () => draw(img); img.onerror = () => draw(null); img.src = src;
+};
+const diploma = (school, years) => (c, W, H) => {
+  c.fillStyle = COL.ivory; c.fillRect(0, 0, W, H); c.strokeStyle = "#BDB5A6"; c.lineWidth = 6; c.strokeRect(60, 60, W - 120, H - 120);
+  c.fillStyle = "#2B2D32"; c.textAlign = "center"; fitText(c, school, 700, 112, "Tektur", W - 260); c.fillText(school, W / 2, H * 0.47);
+  c.fillStyle = "#55524C"; c.font = cssFont(400, 70, "Red Hat Mono"); c.fillText(years, W / 2, H * 0.65);
+  c.beginPath(); c.arc(W - 210, H - 190, 56, 0, 7); c.fillStyle = COL.accent; c.fill();
+};
+const board = (rows) => (c, W, H) => {
+  c.fillStyle = "#16181C"; c.fillRect(0, 0, W, H); c.fillStyle = COL.accent; c.font = cssFont(600, 56, "Red Hat Mono"); c.fillText("EN CHIFFRES", 110, 170);
+  const step = (H - 260) / rows.length;
+  rows.forEach(([label, value], i) => { const y = 320 + i * step; c.fillStyle = "#7E838B"; c.font = cssFont(400, 62, "Red Hat Mono"); c.fillText(label, 110, y);
+    c.fillStyle = COL.ivory; fitText(c, value, 700, 132, "Tektur", W - 220); c.fillText(value, 110, y + 132); });
+};
+
+// ================================================================ le plateau : un sol et un pan de mur qui se fondent dans le noir, un jeu de lumière
+function stageSet(scene, { floor = [15, 10], center = [0, 3.2], wall = [12.5, 5.6] } = {}) {
+  const f = m(new THREE.PlaneGeometry(...floor), new THREE.MeshStandardMaterial({ color: COL.floor, roughness: 0.9, alphaMap: RADIAL, transparent: true, depthWrite: false }), center[0], 0, center[1]);
+  f.rotation.x = -Math.PI / 2; f.receiveShadow = true; scene.add(f);
+  if (wall) { const w = m(new THREE.PlaneGeometry(...wall), new THREE.MeshStandardMaterial({ color: COL.wall, roughness: 0.95, alphaMap: WALLFADE, transparent: true, depthWrite: false }), 0, wall[1] / 2, 0); w.receiveShadow = true; scene.add(w); }
+  scene.add(new THREE.HemisphereLight("#8790A0", "#0B0C0E", 0.7));
+  const key = new THREE.SpotLight("#FFF1E4", 900, 45, 0.5, 0.9, 2); key.position.set(3, 13, 11); key.target.position.set(0, 0.6, center[1]);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02; key.shadow.camera.near = 6; key.shadow.camera.far = 40;
+  scene.add(key, key.target);
+  if (wall) { const ws = new THREE.SpotLight("#EDE4D8", 520, 30, 0.62, 1, 2); ws.position.set(-1, 10, 9); ws.target.position.set(0, 3.6, 0); scene.add(ws, ws.target); }
+  const rim = new THREE.DirectionalLight("#A9BCD8", 1.6); rim.position.set(-5, 6, -7); scene.add(rim);
+  const fill = new THREE.DirectionalLight("#FFDDBE", 0.5); fill.position.set(-8, 3, 10); scene.add(fill);
+}
+
+// ================================================================ les chapitres (faits vérifiés uniquement)
+const STACK = { formation: ["Maths", "Physique", "Génie logiciel"], capteur: ["ROS", "Gazebo"], robot: ["Linux", "Raspberry Pi", "ESP32", "YOLOv5"], recherche: ["Python", "scikit-learn"] };
+const SCENES = {
+  formation: {
+    stage: 0, stack: STACK.formation, fresh: STACK.formation, project: "books",
+    wall: { poster1: [2.5, 1.7, diploma("Prépa aux Lazaristes", "2021 – 2023"), [-3.1, 3.35]], poster2: [2.5, 1.7, diploma("Mines Saint-Étienne · ISMIN", "2023 – 2026"), [0, 3.35]],
+      poster3: [2.5, 1.7, diploma("University of Technology Sydney", "2025 – 2026"), [3.1, 3.35]] },
+    crew: { at: [2.6, 0, 3.1], bots: [{ kind: "tall", x: 0, z: 0.4, ry: -0.5, tint: GREYS[0], s: 0.85 }, { kind: "orb", x: 1.0, z: -0.3, ry: -0.6, tint: GREYS[2] }, { kind: "tv", x: 1.9, z: 0.5, ry: -0.8, tint: GREYS[1], s: 0.95 }] },
+    tips: {
+      poster1: ["Classe préparatoire", "Aux Lazaristes, à partir de 2021."], poster2: ["Mines Saint-Étienne", "Intégrée en 2023, cycle ISMIN."], poster3: ["UTS, Sydney", "Master Software Engineering."],
+      vincent: ["Niveau 1 : une roue, deux bras", "Il tient à peine en équilibre, mais il apprend."], colleague: ["Les camarades", "Promotion ISMIN."],
+      project: ["Le mortier", "Double master, août à novembre 2026."],
+    },
+  },
+  rimuel: {
+    stage: 2, stack: [...STACK.formation, ...STACK.capteur, ...STACK.robot], fresh: STACK.robot, desk: "labo", project: "rover",
+    wall: { poster2: [4.8, 1.1, diagram("../public/data/bricks/diagram-robot.svg", "Architecture"), [-2.4, 3.5]], board: [3.0, 2.0, board([["Détection YOLOv5", "> 90 %"], ["Calculateurs", "RPi 5 + ESP32"]]), [3.2, 3.5]] },
+    crew: { at: [2.4, 0, 2.7], bots: [{ kind: "stout", x: 0, z: 0, ry: 0.9, tint: GREYS[1], s: 1.15, work: true }] },
+    tips: {
+      poster2: ["Architecture", "Schéma généré par l'ouvrier diagram à la construction du site."],
+      board: ["En chiffres", "Détection YOLOv5 entraînée sur Roboflow : plus de 90 %."],
+      vincent: ["Niveau 3 : chenilles", "Administration système d'un robot, autonomie, détection d'objets."],
+      colleague: ["Le maître de stage", "Il a conçu l'architecture du firmware ; je l'ai corrigée et étendue."],
+      bench: ["L'établi", "ESP32 et Raspberry Pi 5 sous Linux."], project: ["Le robot ramasseur", "Il repère les balles avec YOLOv5 et va les chercher."],
+    },
+  },
+  recherche: {
+    stage: 3, stack: [...STACK.formation, ...STACK.capteur, ...STACK.robot, ...STACK.recherche], fresh: STACK.recherche, desk: "bureau", project: "rack",
+    wall: { poster2: [4.8, 1.1, diagram("../public/data/bricks/diagram-recherche.svg", "Pipeline"), [-2.4, 3.5]], board: [3.0, 2.1, board([["Équipe", "6 personnes"], ["Mesures réelles", "28 697"], ["Métriques", "39"]]), [3.2, 3.5]] },
+    crew: { at: [1.8, 0, 2.8], bots: [
+      { kind: "orb", x: 0.05, z: 1.3, ry: -0.3, tint: GREYS[2] }, { kind: "tall", x: 0.6, z: -0.4, ry: 0.7, tint: GREYS[0], s: 0.85, work: true },
+      { kind: "tv", x: 1.3, z: 0.7, ry: -0.5, tint: GREYS[1], s: 0.95 }, { kind: "stout", x: 2.3, z: -0.1, ry: -0.6, tint: GREYS[3], s: 0.9 },
+      { kind: "tall", x: 2.6, z: 1.2, ry: -0.9, tint: GREYS[4], s: 0.8 } ] },
+    tips: {
+      poster2: ["Pipeline", "Schéma généré par l'ouvrier diagram à la construction du site."],
+      board: ["En chiffres", "Prévision du méthane en mine, sur des mesures réelles."],
+      vincent: ["Niveau 4 : antenne et casque-micro", "Diriger une équipe internationale, présenter une recherche ML."],
+      colleague: ["L'équipe", "Équipe internationale de 6 : cinq collègues et moi."], bench: ["Le poste de travail", "Analyses et présentations d'avancement."],
+      project: ["Le pipeline", "scikit-learn, 39 métriques, 28 697 mesures réelles. Article en évaluation."],
+    },
+  },
+};
+const LAYOUT = { camera: [0, 3.5, 15], target: [0, 1.9, 2.2], items: { vincent: [-0.2, 0, 4.3], bench: [3.4, 0, 1.3], project: [-3.0, 0, 3.7] } };
+const ALLOWED = new Set(["bench × colleague"]);
+
+function buildScene(id) {
+  const C = SCENES[id], P = LAYOUT.items, scene = new THREE.Scene();
+  stageSet(scene);
+  const el = { project: C.project === "rover" ? buildRover() : C.project === "rack" ? rack() : books() }, at = {};
+  for (const [name, [w, h, draw, [x, y]]] of Object.entries(C.wall)) { el[name] = frame(w, h, draw); at[name] = [x, y, 0.04]; }
+  if (C.desk) el.bench = desk(C.desk);
+  const vRig = buildRobot(C.stage); vRig.root.scale.multiplyScalar(1.25); el.vincent = vRig.root; el.vincent.rotation.y = -0.18;
+  const crew = new THREE.Group(), bots = C.crew.bots.map((o) => { const r = buildBot(o.kind, o.tint, o.s ?? 1); r.root.position.set(o.x, 0, o.z); r.root.rotation.y = o.ry; crew.add(r.root); return { rig: r, o }; });
+  el.colleague = crew; at.colleague = C.crew.at;
+  const ctx = {}, where = (name, dy = 1.2) => { const p = new THREE.Vector3(); el[name].getWorldPosition(p); p.y += dy; return p; };
+  const projectPoint = () => { const p = new THREE.Vector3(); (el.project.userData.actor?.focus ?? el.project).getWorldPosition(p); p.y += 0.4; return p; };
+  const headOf = (r) => () => { const p = new THREE.Vector3(); r.head.getWorldPosition(p); p.y += 0.2; return p; };
+  const vBrain = robotBrain(vRig, { looks: [{ fn: projectPoint, w: 3, hold: [2, 4] }, { fn: () => ctx.camera.position, w: 1.4, hold: [1.2, 2.4] }, { fn: () => where("colleague", 1.4), w: 1.2 }, ...(el.board ? [{ fn: () => where("board", 0), w: 0.6 }] : [])] });
+  const brains = bots.map(({ rig, o }, i) => botBrain(rig, { work: o.work, phase: i * 1.3, looks: [
+    ...(el.bench ? [{ fn: () => where("bench", 1.0), w: o.work ? 5 : 1, hold: [2.5, 5] }] : []),
+    ...bots.filter((b) => b.rig !== rig).map((b) => ({ fn: headOf(b.rig), w: 1.4 })), { fn: () => where("vincent", 1.4), w: 1 }, { fn: projectPoint, w: 0.6 }] }));
+  el.vincent.userData.actor = { update: (dt, t) => vBrain.update(dt, t), brain: vBrain };
+  crew.userData.actor = { update: (dt, t) => brains.forEach((b) => b.update(dt, t)), brain: { react: () => brains.forEach((b) => b.react()) } };
+  const order = ["poster1", "poster2", "poster3", "board", "bench", "colleague", "project", "vincent"].filter((n) => el[n]);
+  const actors = order.map((name, i) => {
+    const o = el[name], a = o.userData.actor ?? {}, pos = at[name] ?? P[name];
+    o.position.set(...pos); scene.add(o);
+    Object.assign(a, { name, obj: o, wall: name.startsWith("poster") || name === "board", appear: 0.1 + i * 0.1, home: o.position.clone(), base: o.scale.x,
+      squash: new Spring(0, 3.2, 0.4), hover: new Spring(1, 3, 0.45), tip: C.tips[name] });
+    o.traverse((c) => (c.userData.owner = a)); return a;
+  });
+  ctx.emit = (kind) => { if (kind === "scored") { vBrain.react("cheer", ctx); brains.forEach((b) => b.react()); } };
+  return { scene, actors, ctx, camera: LAYOUT.camera, target: LAYOUT.target, stack: C.stack, fresh: C.fresh };
+}
+
+function buildEvolution() {                         // les sept niveaux en file, sur de petits socles
+  const scene = new THREE.Scene();
+  stageSet(scene, { floor: [22, 9], center: [0, 0.4], wall: null });
+  const ctx = {}, actors = [], spacing = 2.25;
+  for (let i = 0; i < 7; i++) {
+    const x = (i - 3) * spacing, rig = buildRobot(i), plinth = m(cyl(0.85, 0.9, 0.16, 48), mat(COL.graphite, 0.55), x, 0.08, 0);
+    plinth.receiveShadow = plinth.castShadow = true; scene.add(plinth);
+    rig.root.position.set(x, 0.16, 0); rig.root.rotation.y = -x * 0.03; scene.add(rig.root);
+    const brain = robotBrain(rig, { phase: i, looks: [{ fn: () => ctx.camera.position, w: 2 }, { fn: () => new THREE.Vector3(x - spacing, 1.4, 0), w: 1 }, { fn: () => new THREE.Vector3(x + spacing, 1.4, 0), w: 1 }] });
+    actors.push({ name: `n${i}`, obj: rig.root, appear: 0.15 + i * 0.14, home: rig.root.position.clone(), base: rig.root.scale.x, brain,
+      squash: new Spring(0, 3.2, 0.4), hover: new Spring(1, 3, 0.45), tip: [`Niveau ${i + 1} · ${SKILLS[i]}`, `Gagné : ${PERKS[i]}.`], update: (dt, t) => brain.update(dt, t) });
+    rig.root.traverse((c) => (c.userData.owner = actors[i]));
+  }
+  return { scene, actors, ctx, camera: [0, 2.9, 16.5], target: [0, 1.4, 0] };
+}
+
+// ================================================================ le fond : particules sur plusieurs profondeurs, halo doux derrière la scène
+function buildBackground() {
+  const scene = new THREE.Scene(), dot = canvasTex(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.4, "rgba(255,255,255,.5)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+  const layer = (n, size, opacity, [sx, z0, z1]) => {
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), c = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      pos.set([rand(-sx, sx), rand(-8, 22), rand(z0, z1)], i * 3);
+      c.set(Math.random() < 0.06 ? COL.accent : Math.random() < 0.5 ? "#8E96A3" : "#5E6672").multiplyScalar(rand(0.5, 1)); col.set([c.r, c.g, c.b], i * 3);
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size, map: dot, vertexColors: true, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+    scene.add(pts); return pts;
+  };
+  const layers = [layer(2200, 0.09, 0.9, [42, -45, 6]), layer(500, 0.16, 0.7, [24, -14, 9]), layer(70, 0.9, 0.06, [26, -20, 10])];
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), new THREE.MeshBasicMaterial({ map: canvasTex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, "rgba(110,102,96,.32)"); g.addColorStop(0.5, "rgba(50,50,56,.1)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.position.set(0, 2.5, -6); scene.add(halo);
+  return { scene, update(t) { layers.forEach((l, i) => { l.rotation.y = t * (0.006 + i * 0.004); l.position.y = Math.sin(t * 0.07 + i) * 0.4; }); } };
+}
+
+// ================================================================ rendu : le fond en direct, la scène dans une texture puis fondue par-dessus
+const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 120);
+const clock = new THREE.Clock(), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const par = new Spring(0, 0.5, 0.9);
+let pointerX = 0, pointerY = 0, current = null, start = 0, hovered = null;
+await Promise.all(["700 40px Tektur", "400 40px 'Red Hat Mono'", "600 40px 'Red Hat Mono'"].map((f) => document.fonts.load(f)));
+const bg = buildBackground();
+const worlds = { ...Object.fromEntries(Object.keys(SCENES).map((id) => [id, buildScene(id)])), evolution: buildEvolution() };
+for (const w of Object.values(worlds)) { w.base = new THREE.Vector3(...w.camera); w.look = new THREE.Vector3(...w.target); w.ctx.camera = camera; }
+const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
+const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quadScene = new THREE.Scene();
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: rt.texture, transparent: true, depthTest: false, depthWrite: false, opacity: 0 }));
+quadScene.add(quad);
+const size = new THREE.Vector2();
+function resize() {
+  const w = innerWidth, h = innerHeight, aspect = w / h, design = 16 / 9, hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(16)) * design);
+  camera.aspect = aspect; camera.fov = aspect < design ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / aspect)) : 32;
+  camera.updateProjectionMatrix(); renderer.setSize(w, h, false); renderer.getDrawingBufferSize(size); rt.setSize(size.x, size.y);
+}
+resize(); addEventListener("resize", resize);
+for (const w of Object.values(worlds)) { camera.position.copy(w.base); camera.lookAt(w.look); renderer.compile(w.scene, camera); }
+
+// entrée : les objets au sol tombent doucement et s'écrasent à peine ; les cadres glissent en place
+function entry(a, dt, t) {
+  const k = t - a.appear, o = a.obj;
+  if (k < 0) { o.visible = false; a.landed = false; return; }
+  o.visible = true;
+  if (a.wall) { const p = Math.min(1, k / 0.6); o.position.y = a.home.y - 0.25 * (1 - easeOut(p)); }
+  else { const fall = 0.38; if (k < fall) o.position.y = a.home.y + 1.0 * (1 - (k / fall) ** 2); else { if (!a.landed) { a.landed = true; a.squash.v = -3; } o.position.y = a.home.y; } }
+  const s = a.squash.step(dt), h = a.hover.step(dt) * a.base;
+  o.scale.set(h * (1 - s * 0.35), h * (1 + s * 0.8), h * (1 - s * 0.35));
+}
+let wanted = null, fade = 0, fadeTarget = 0;
+function show(id) { const next = worlds[id] ?? null; if (next === wanted) return; wanted = next; fadeTarget = 0; }
+function swapIfReady() {
+  if (wanted !== current && fade <= 0.001) {
+    current = wanted; start = clock.getElapsedTime();
+    current?.actors.forEach((a) => { a.landed = false; a.squash.x = a.squash.v = 0; a.reset?.(); });
+  }
+  if (wanted === current && current) fadeTarget = 1;
+}
+
+// ================================================================ défilement : un geste = un chapitre, seuil bas
+const slides = [...document.querySelectorAll(".slide")], rail = document.getElementById("rail");
+slides.forEach((s) => (s.id ||= s.dataset.scene));
+for (const s of slides) { const w = worlds[s.dataset.scene], chips = s.querySelector(".chips"); if (w?.stack && chips) chips.innerHTML = w.stack.map((x) => `<span class="${w.fresh.includes(x) ? "new" : ""}">${x}</span>`).join(""); }
+rail.innerHTML = slides.map((s) => `<a href="#${s.id}"><span>${s.dataset.title}</span><i></i></a>`).join("");
+let idx = -1, lockUntil = 0, lastWheel = 0, acc = 0, armed = true;
+function go(i) {
+  i = clamp(i, 0, slides.length - 1); if (i === idx) return; idx = i;
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  [...rail.children].forEach((a, k) => a.classList.toggle("on", k === i));
+  history.replaceState(null, "", `#${slides[i].id}`);
+  show(slides[i].dataset.scene ?? null); lockUntil = performance.now() + 650;
+}
+addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const now = performance.now();
+  if (now - lastWheel > 180) { acc = 0; armed = true; }    // un nouveau geste commence
+  lastWheel = now;
+  if (now < lockUntil) { armed = false; return; }        // l'inertie du pavé tactile ne compte pas
+  if (!armed) return;
+  acc += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  if (Math.abs(acc) >= 12) { armed = false; go(idx + Math.sign(acc)); }
+}, { passive: false });
+let touchY = null;
+addEventListener("touchstart", (e) => (touchY = e.touches[0].clientY), { passive: true });
+addEventListener("touchend", (e) => { if (touchY === null) return; const dy = touchY - e.changedTouches[0].clientY; if (Math.abs(dy) > 30) go(idx + Math.sign(dy)); touchY = null; });
+addEventListener("keydown", (e) => {
+  const k = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 }[e.key];
+  if (k) { e.preventDefault(); go(idx + k); } else if (e.key === "Home") go(0); else if (e.key === "End") go(slides.length - 1);
+});
+rail.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); go([...rail.children].indexOf(a)); } });
+
+const tags = document.getElementById("tags");
+tags.innerHTML = PERKS.map((p, i) => `<div class="tag"><b>NIV. ${i + 1}</b>${p}</div>`).join("");
+
+// survol : bulle d'information, le robot regarde le visiteur
+const tip = document.getElementById("tip"), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+addEventListener("pointermove", (e) => {
+  pointerX = e.clientX / innerWidth - 0.5; pointerY = e.clientY / innerHeight - 0.5;
+  if (!current || fade < 0.9) return;
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(current.actors.filter((a) => a.tip && a.obj.visible).map((a) => a.obj), true).find((h) => h.object.userData.owner);
+  const a = hit?.object.userData.owner ?? null;
+  if (a !== hovered) {
+    if (hovered) hovered.hover.target = 1;
+    hovered = a;
+    if (a) { a.hover.target = 1.03; a.brain?.react("hover", current.ctx); tip.querySelector("b").textContent = a.tip[0]; tip.querySelector("span").textContent = a.tip[1]; }
+    tip.classList.toggle("on", !!a); document.body.style.cursor = a ? "pointer" : "";
+  }
+  tip.style.left = `${Math.min(innerWidth - 290, e.clientX + 16)}px`; tip.style.top = `${e.clientY + 18}px`;
+});
+
+let last = 0, frames = 0, fpsAt = 0, fps = 0;
+const v3 = new THREE.Vector3(), HOME = { base: new THREE.Vector3(0, 3.5, 15), look: new THREE.Vector3(0, 1.9, 2.2) };
+function loop() {
+  requestAnimationFrame(loop);
+  const now = clock.getElapsedTime(), raw = now - last, dt = Math.min(1 / 30, raw); last = now;
+  swapIfReady();
+  fade = clamp(fade + Math.sign(fadeTarget - fade) * Math.min(raw, 0.1) / 0.35, 0, 1);
+  const view = current ?? HOME;
+  par.target = reduced ? 0 : pointerX; par.step(dt);
+  camera.position.set(view.base.x + par.x * 1.2 + Math.sin(now * 0.17) * 0.15, view.base.y + Math.sin(now * 0.13) * 0.08 - pointerY * 0.3, view.base.z); camera.lookAt(view.look);
+  renderer.setRenderTarget(null); renderer.setClearColor(COL.bg, 1); renderer.clear();
+  bg.update(reduced ? 0 : now); renderer.render(bg.scene, camera);
+  const evo = current === worlds.evolution;
+  tags.childNodes.forEach((tag, i) => (tag.style.opacity = evo && current.actors[i].obj.visible ? fade : 0));
+  if (current) {
+    const t = reduced ? 60 : now - start;
+    for (const a of current.actors) { entry(a, dt, t); a.update?.(dt, t, current.ctx, a); }
+    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(current.scene, camera);
+    renderer.setRenderTarget(null); quad.material.opacity = easeInOut(fade); renderer.render(quadScene, quadCam);
+    if (evo) tags.childNodes.forEach((tag, i) => { v3.copy(current.actors[i].home).setY(-0.35).project(camera); tag.style.left = `${(v3.x + 1) / 2 * innerWidth}px`; tag.style.top = `${(1 - v3.y) / 2 * innerHeight}px`; });
+  }
+  frames++; if (now - fpsAt > 1) { fps = frames / (now - fpsAt); frames = 0; fpsAt = now; window.fps = fps; status(); }
+}
+
+// ================================================================ contrôle des chevauchements (format 16:9)
+function check(w) {
+  const cam = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 120); cam.position.copy(w.base); cam.lookAt(w.look); cam.updateMatrixWorld(true);
+  const rects = {};
+  for (const a of w.actors) {
+    a.obj.visible = true; a.obj.position.copy(a.home); a.obj.scale.setScalar(a.base * 1.03);
+    for (const pose of a.poses ?? [() => {}]) {
+      pose(); w.scene.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(a.obj), r = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < 8; i++) { const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam);
+        r[0] = Math.min(r[0], p.x); r[1] = Math.min(r[1], p.y); r[2] = Math.max(r[2], p.x); r[3] = Math.max(r[3], p.y); }
+      const q = rects[a.name]; rects[a.name] = q ? [Math.min(q[0], r[0]), Math.min(q[1], r[1]), Math.max(q[2], r[2]), Math.max(q[3], r[3])] : r;
+    }
+  }
+  rects.titre = [-1, 0.7, -0.35, 1]; rects.technos = [-1, -1, -0.4, -0.78];   // zones du texte HTML
+  const names = Object.keys(rects), problems = [];
+  names.forEach((n, i) => {
+    const a = rects[n];
+    if (!["titre", "technos"].includes(n) && (a[0] < -0.98 || a[2] > 0.9 || a[1] < -0.98 || a[3] > 0.95)) problems.push(`${n} hors cadre ${a.map((x) => x.toFixed(2)).join("/")}`);
+    for (const n2 of names.slice(i + 1)) { const b = rects[n2], pair = `${n} × ${n2}`;
+      if (!ALLOWED.has(pair) && a[0] < b[2] + 0.004 && b[0] < a[2] + 0.004 && a[1] < b[3] + 0.004 && b[1] < a[3] + 0.004) problems.push(pair); }
+  });
+  return problems;
+}
+window.overlaps = Object.fromEntries(Object.keys(SCENES).map((id) => [id, check(worlds[id])]));
+Object.values(worlds).forEach((w) => w.actors.forEach((a) => a.reset?.()));
+function status() {
+  const bad = Object.entries(window.overlaps).filter(([, p]) => p.length);
+  document.getElementById("status").textContent = `tour 6 · ${Math.round(fps)} i/s · chevauchements : ${bad.length ? bad.map(([id, p]) => `${id} (${p.join(", ")})`).join(" ; ") : "aucun"}`;
+}
+go(Math.max(0, slides.findIndex((s) => `#${s.id}` === location.hash)));
+window.ready = true;
+loop();
+</script>
+</body>
+</html>

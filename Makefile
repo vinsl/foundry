@@ -2,7 +2,7 @@
 # Couverture minimale exigée sur src/foundry (cahier des charges).
 COV_MIN ?= 80
 
-.PHONY: construire image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan tf-state-check image-push lambdas-check oidc-check infra-scan lambdas-update build-check site whoami
+.PHONY: construire image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan tf-state-check image-push lambdas-check oidc-check infra-scan lambdas-update build-check site atelier whoami
 
 install:
 	pip install --user -e '.[dev]'
@@ -66,6 +66,10 @@ build-check:
 site:
 	rm -rf dist && python -m build --wheel
 	cd site && npm ci && npm run build && npm test
+
+atelier:
+	@echo "Atelier : http://localhost:4400/atelier/ (briques : make construire puis make site)"
+	python -m http.server 4400 -d site
 
 tf-plan:
 	terraform -chdir=infra plan

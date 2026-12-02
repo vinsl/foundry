@@ -6,7 +6,7 @@
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Site publié. Relire puis pousser le chapitre `formation` ; réécrire les textes `draft: true` ; design.
+Juger l'atelier tour 6 (`make atelier`) : renvoyer code, « garder », « changer » (docs/design/protocole.md). Puis pousser `formation`, réécrire les textes `draft: true`.
 
 ## Feuille de route
 
@@ -80,6 +80,9 @@ Site publié. Relire puis pousser le chapitre `formation` ; réécrire les texte
 - 2026-12-02 : wheel sous Pyodide (Node) : scène planifiée avec panne en 17 ms.
 
 ## Décisions
+- 2026-12-02 : atelier tour 6, sur retours de Vincent (style du tour 5 rejeté) : fond sombre à particules, scène compacte éclairée qui se fond dans le noir, palette 70/15/5 (neutres, ivoire, ocre), matières satinées sans contour, robot de face (grosse tête, œil-objectif, oreilles ocre), collègues = robots gris d'autres modèles, ramasseur de balles piloté (braquage, freinage, aspiration). Réalisation de Claude.
+- 2026-12-02 : atelier tour 5, sur retours de Vincent : 3 robots originaux au choix (R1 bidon, R2 enclume, R3 poche de coulée), vus de profil, une pièce bien visible par niveau ; rendu mat à 3 tons et trait d'encre (plus de reflets ni de lueurs) ; collègues = personnes (6 à UTS) ; décor réduit à l'essentiel, textures 2048 px ; défilement : un geste = un chapitre, seuil bas. Réalisation de Claude.
+- 2026-12-02 : design figé par Vincent (atelier, tour 4) : L1 (lumière chaude tamisée), Tektur + Onest, 15 px, robot V4 à visière, ocre #D98A4E, disposition S1 galerie. Pas de projecteurs ni de bloom ; défilement libre, une scène fixe avec fondu au noir entre chapitres ; une identité visuelle par chapitre ; robot qui gagne un équipement par niveau (7 niveaux). Choix de Vincent, réalisation de Claude.
 - 2026-11-27 : à la demande de Vincent, les tâches répétitives des chapitres `capteur`, `recherche`, `ecole`, `flotte` et `chef-d-orchestre` de `examples/portfolio.json` sont rédigées par Claude et copiées par Vincent (à mentionner honnêtement dans le README) ; `robot` et les tâches globales sont de Vincent.
 - 2026-11-27 : `work` des tâches exprimé en millisecondes (estimations provisoires, remplacées par les mesures).
 - 2026-11-27 : les scènes des chapitres sont la vitrine, à ne pas bâcler ; une tâche `chapter-scene` par chapitre les compose, le site les anime (ADR 0001, docs/scenes.md).
@@ -142,3 +145,4 @@ Site publié. Relire puis pousser le chapitre `formation` ; réécrire les texte
 - 2026-12-02 · environ 1 h · `Schedule.replan` (Vincent) ; orchestrateur, audit et mise en public, première construction réelle (Claude) · `make check` vert (58 tests, couverture 99 %), `make construire` 36/36 · exercice `build.yml`
 - 2026-12-02 · 0 h · `build.yml`, scans et scripts de CI (Claude), verrou retiré par Vincent · `make check` vert (58 tests, couverture 99 %), syntaxe `build.yml` OK, jamais exécuté sur GitHub · variable `AWS_ROLE_ARN`, push, `make build-check`
 - 2026-12-02 · 0 h · jour 5 et phase 6 (Claude) · `make check` vert, `make site` et scène testée dans Chromium ; pas encore publié · activer Pages et pousser
+- 2026-12-02 · 0 h (Vincent) · atelier de design tours 5 et 6 par Claude (protocole, `make atelier`, fond à particules, robot de face, collègues robots, ramasseur piloté) · `make check` vert (71 tests, couverture 98 %) · retours de Vincent sur le tour 6
