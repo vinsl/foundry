@@ -1,0 +1,633 @@
+{
+ "companies": [
+  {
+   "name": "AWS",
+   "color": "#FF9900",
+   "sector": "cloud"
+  },
+  {
+   "name": "Microsoft",
+   "color": "#0078D4",
+   "sector": "cloud"
+  },
+  {
+   "name": "Google",
+   "color": "#4285F4",
+   "sector": "cloud"
+  },
+  {
+   "name": "OVHcloud",
+   "color": "#123F6D",
+   "sector": "cloud"
+  },
+  {
+   "name": "Scaleway",
+   "color": "#4F0599",
+   "sector": "cloud"
+  },
+  {
+   "name": "Outscale",
+   "color": "#00A3E0",
+   "sector": "cloud"
+  },
+  {
+   "name": "Cloudflare",
+   "color": "#F38020",
+   "sector": "cloud"
+  },
+  {
+   "name": "DigitalOcean",
+   "color": "#0080FF",
+   "sector": "cloud"
+  },
+  {
+   "name": "Akamai",
+   "color": "#0096D6",
+   "sector": "cloud"
+  },
+  {
+   "name": "IBM",
+   "color": "#0F62FE",
+   "sector": "cloud"
+  },
+  {
+   "name": "Oracle",
+   "color": "#C74634",
+   "sector": "cloud"
+  },
+  {
+   "name": "GitHub",
+   "color": "#24292F",
+   "sector": "logiciel"
+  },
+  {
+   "name": "GitLab",
+   "color": "#FC6D26",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Datadog",
+   "color": "#632CA6",
+   "sector": "logiciel"
+  },
+  {
+   "name": "HashiCorp",
+   "color": "#000000",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Docker",
+   "color": "#2496ED",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Red Hat",
+   "color": "#EE0000",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Canonical",
+   "color": "#E95420",
+   "sector": "logiciel"
+  },
+  {
+   "name": "MongoDB",
+   "color": "#00ED64",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Elastic",
+   "color": "#005571",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Grafana Labs",
+   "color": "#F46800",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Atlassian",
+   "color": "#0052CC",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Salesforce",
+   "color": "#00A1E0",
+   "sector": "logiciel"
+  },
+  {
+   "name": "SAP",
+   "color": "#008FD3",
+   "sector": "logiciel"
+  },
+  {
+   "name": "VMware",
+   "color": "#607078",
+   "sector": "logiciel"
+  },
+  {
+   "name": "JetBrains",
+   "color": "#000000",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Mistral AI",
+   "color": "#FA520F",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Hugging Face",
+   "color": "#FFD21E",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Anthropic",
+   "color": "#D97757",
+   "sector": "logiciel"
+  },
+  {
+   "name": "OpenAI",
+   "color": "#10A37F",
+   "sector": "logiciel"
+  },
+  {
+   "name": "Thales",
+   "color": "#242A75",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Airbus",
+   "color": "#00205B",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Airbus Helicopters",
+   "color": "#00205B",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Safran",
+   "color": "#00529B",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Dassault Aviation",
+   "color": "#0B2D5C",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Dassault Systèmes",
+   "color": "#005386",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "MBDA",
+   "color": "#00387B",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Naval Group",
+   "color": "#003C7E",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Nexter",
+   "color": "#4D5B2A",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "ArianeGroup",
+   "color": "#00205B",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "CNES",
+   "color": "#1E3A8A",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Latécoère",
+   "color": "#E30613",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Daher",
+   "color": "#003A70",
+   "sector": "défense et aéronautique"
+  },
+  {
+   "name": "Capgemini",
+   "color": "#0070AD",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Sopra Steria",
+   "color": "#CF022B",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Atos",
+   "color": "#0066A1",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Alten",
+   "color": "#005AA9",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Akkodis",
+   "color": "#001F33",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "CGI",
+   "color": "#E31937",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Accenture",
+   "color": "#A100FF",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Devoteam",
+   "color": "#F8485E",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Inetum",
+   "color": "#00AA9B",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Expleo",
+   "color": "#7D2EA0",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "SII",
+   "color": "#E2001A",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Astek",
+   "color": "#E6007E",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Wavestone",
+   "color": "#451DC7",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Octo Technology",
+   "color": "#00D2DD",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Theodo",
+   "color": "#4BD6B2",
+   "sector": "ESN et conseil"
+  },
+  {
+   "name": "Orange",
+   "color": "#FF7900",
+   "sector": "télécom"
+  },
+  {
+   "name": "SFR",
+   "color": "#E2001A",
+   "sector": "télécom"
+  },
+  {
+   "name": "Bouygues Telecom",
+   "color": "#009DCC",
+   "sector": "télécom"
+  },
+  {
+   "name": "Free",
+   "color": "#CD1E25",
+   "sector": "télécom"
+  },
+  {
+   "name": "Nokia",
+   "color": "#005AFF",
+   "sector": "télécom"
+  },
+  {
+   "name": "Ericsson",
+   "color": "#0082F0",
+   "sector": "télécom"
+  },
+  {
+   "name": "Cisco",
+   "color": "#1BA0D7",
+   "sector": "télécom"
+  },
+  {
+   "name": "STMicroelectronics",
+   "color": "#03234B",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "NXP",
+   "color": "#F9B500",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Infineon",
+   "color": "#00857D",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Arm",
+   "color": "#0091BD",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Intel",
+   "color": "#0071C5",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "AMD",
+   "color": "#ED1C24",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "NVIDIA",
+   "color": "#76B900",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Qualcomm",
+   "color": "#3253DC",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Texas Instruments",
+   "color": "#CC0000",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Gemalto",
+   "color": "#6639B7",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Raspberry Pi",
+   "color": "#C51A4A",
+   "sector": "semi-conducteurs et électronique"
+  },
+  {
+   "name": "Pellenc",
+   "color": "#E30613",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Schneider Electric",
+   "color": "#3DCD58",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Siemens",
+   "color": "#009999",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Bosch",
+   "color": "#EA0016",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Alstom",
+   "color": "#DC3223",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "EDF",
+   "color": "#FF5800",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Engie",
+   "color": "#00AAFF",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "TotalEnergies",
+   "color": "#ED0000",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "CEA",
+   "color": "#E50019",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "ITER",
+   "color": "#005AA0",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "CMA CGM",
+   "color": "#002B7F",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Air Liquide",
+   "color": "#00529C",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Saint-Gobain",
+   "color": "#17428C",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Michelin",
+   "color": "#27509B",
+   "sector": "industrie et énergie"
+  },
+  {
+   "name": "Renault",
+   "color": "#FFCC33",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Stellantis",
+   "color": "#243782",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "SNCF",
+   "color": "#E05206",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Valeo",
+   "color": "#82E600",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Forvia",
+   "color": "#1D1AE8",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Exotec",
+   "color": "#FFCD00",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Aldebaran",
+   "color": "#00A3DA",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Naïo Technologies",
+   "color": "#7AB51D",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Parrot",
+   "color": "#000000",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Tesla",
+   "color": "#CC0000",
+   "sector": "mobilité et robotique"
+  },
+  {
+   "name": "Doctolib",
+   "color": "#107ACA",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "BlaBlaCar",
+   "color": "#054752",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Deezer",
+   "color": "#A238FF",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Criteo",
+   "color": "#FF8F1C",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Back Market",
+   "color": "#000000",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Ubisoft",
+   "color": "#006EF5",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Contentsquare",
+   "color": "#000000",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Qonto",
+   "color": "#6B5BFF",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Alan",
+   "color": "#5C59F3",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Ledger",
+   "color": "#000000",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Société Générale",
+   "color": "#E9041E",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "BNP Paribas",
+   "color": "#00915A",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Crédit Agricole",
+   "color": "#007D8F",
+   "sector": "numérique et services"
+  },
+  {
+   "name": "Amadeus",
+   "color": "#000835",
+   "sector": "numérique et services"
+  }
+ ],
+ "default_color": "#6B7280",
+ "default_decor": "default",
+ "roles": [
+  {
+   "decor": "serveurs",
+   "keywords": [
+    "devops",
+    "sre",
+    "cloud",
+    "infra",
+    "platform",
+    "plateforme",
+    "kubernetes",
+    "aws",
+    "système",
+    "systeme",
+    "réseau",
+    "reseau"
+   ]
+  },
+  {
+   "decor": "labo",
+   "keywords": [
+    "embarqué",
+    "embarque",
+    "embedded",
+    "firmware",
+    "électronique",
+    "electronique",
+    "fpga",
+    "iot"
+   ]
+  },
+  {
+   "decor": "data",
+   "keywords": [
+    "data",
+    "données",
+    "donnees",
+    "machine learning",
+    "ml",
+    "ia",
+    "ai",
+    "vision"
+   ]
+  },
+  {
+   "decor": "atelier",
+   "keywords": [
+    "robot",
+    "robotique",
+    "robotics",
+    "mécatronique",
+    "mecatronique",
+    "ros",
+    "automatisme"
+   ]
+  }
+ ]
+}

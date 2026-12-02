@@ -1,0 +1,370 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+%==============================================================================
+%  CV - Vincent Lucas -- version GÉNÉRIQUE -- Junior DevOps / Cloud Engineer
+%  Base : "Jake's Resume" (Jake Gutierrez, licence MIT), adapté A4 / ATS
+%  Compilation : pdfLaTeX uniquement (Overleaf : Menu > Compiler > pdfLaTeX)
+%
+%  ORGANISATION DU FICHIER
+%    1. RÉGLAGES      -> taille, marges, espacements, photo, couleurs, police
+%    2. MOTEUR        -> packages et macros (ne pas toucher en usage normal)
+%    3. EN-TÊTE       -> nom, titre, contact, nationalité / permis
+%    4. LIENS         -> tous les dépôts GitHub au même endroit
+%    5. CONTENU       -> une macro par section (\SectionProfile, ...)
+%    6. ASSEMBLAGE    -> l'ordre des sections = l'ordre des lignes
+%
+%  POUR TENIR SUR UNE PAGE, dans cet ordre :
+%    a) \cvFontSize (pas de 0.1pt)   b) \cvItemGap / \cvEntryGap
+%    c) \cvSectionBefore             d) marges (ne pas descendre sous 1.0cm)
+%==============================================================================
+
+\documentclass[a4paper]{article}
+
+%------------------------------------------------------------------------------
+% 1. RÉGLAGES  (tout ce qui se modifie souvent est ici)
+%------------------------------------------------------------------------------
+
+% --- Taille du texte et interligne -------------------------------------------
+\newcommand{\cvFontSize}{9.8pt}      % 9pt = dense, 10pt = aéré
+\newcommand{\cvLineSpread}{1.0}      % 0.95 à 1.1
+
+% --- Marges (A4) -------------------------------------------------------------
+\newcommand{\cvMarginX}{1.25cm}      % gauche = droite
+\newcommand{\cvMarginTop}{1.0cm}
+\newcommand{\cvMarginBottom}{1.0cm}
+
+% --- Espacements verticaux ---------------------------------------------------
+\newcommand{\cvSectionBefore}{8pt}   % espace au-dessus d'un titre de section
+\newcommand{\cvSectionAfter}{4pt}    % espace sous le filet du titre
+\newcommand{\cvEntryGap}{4.5pt}      % espace entre deux expériences / projets
+\newcommand{\cvItemGap}{1pt}         % espace entre deux puces
+
+% --- Photo -------------------------------------------------------------------
+% \cvphototrue  : Suisse, PME, cabinets de conseil (lecture humaine)
+% \cvphotofalse : grands groupes / portails ATS (Workday...), organisations
+%                 internationales, entreprises anglo-saxonnes
+% Si le fichier image est introuvable, le CV compile quand même, sans photo.
+\newif\ifcvphoto
+\cvphotofalse
+\newcommand{\cvPhotoFile}{photo.jpg}
+\newcommand{\cvPhotoWidth}{2.45cm}
+
+% --- Couleurs (codes HTML) ---------------------------------------------------
+\newcommand{\cvAccentHex}{16264F}    % nom, titres de section, filets
+\newcommand{\cvLinkHex}{1D4E89}      % liens cliquables
+\newcommand{\cvMutedHex}{555555}     % séparateurs
+
+% --- Police : décommenter UN seul bloc ---------------------------------------
+% A) Helvetica (défaut) : sans-serif, lue sans erreur par tous les ATS
+%\usepackage{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+% B) Source Sans Pro : la police de ton ancien CV (disponible sur Overleaf)
+% \usepackage[default]{sourcesanspro}
+% C) Charter : serif sobre, style "finance / conseil"
+ \usepackage{charter}
+% D) Latin Modern : l'aspect d'origine du Jake's Resume
+% \usepackage{lmodern}
+
+%------------------------------------------------------------------------------
+% 2. MOTEUR  (packages et macros)
+%------------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[fontsize=\cvFontSize]{fontsize}
+\linespread{\cvLineSpread}
+
+\usepackage[a4paper, left=\cvMarginX, right=\cvMarginX,
+            top=\cvMarginTop, bottom=\cvMarginBottom]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{cvaccent}{HTML}{\cvAccentHex}
+\definecolor{cvlink}{HTML}{\cvLinkHex}
+\definecolor{cvmuted}{HTML}{\cvMutedHex}
+
+% --- Compatibilité ATS --------------------------------------------------------
+% Chaque glyphe du PDF est associé à son caractère Unicode : le texte extrait
+% par un parseur est identique au texte affiché (accents compris).
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Les ligatures fi/fl/ff sont désactivées : sinon "Certified" ou "firewall"
+% peuvent être extraits avec un caractère spécial et rater un filtre mot-clé.
+\DisableLigatures[f]{encoding = *, family = *}
+\pdfglyphtounicode{fi}{0066 0069}
+\pdfglyphtounicode{fl}{0066 006C}
+\pdfglyphtounicode{ff}{0066 0066}
+% L'apostrophe typographique est extraite comme une apostrophe droite (master's)
+\pdfglyphtounicode{quoteright}{0027}
+
+% --- Mise en page générale ----------------------------------------------------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedbottom
+\raggedright
+\emergencystretch=1em
+
+% --- Titres de section --------------------------------------------------------
+\titleformat{\section}{\color{cvaccent}\large\bfseries}{}{0pt}{}
+            [{\vspace{1.5pt}\titlerule[0.7pt]}]
+\titlespacing*{\section}{0pt}{\cvSectionBefore}{\cvSectionAfter}
+\newcommand{\cvsection}[1]{\section*{#1}}
+
+% --- Briques de base ----------------------------------------------------------
+% Séparateur vertical discret
+\newcommand{\cvsep}{\hspace{0.45em}{\color{cvmuted}\textbar}\hspace{0.45em}}
+
+% Lien cliquable : \cvlink{https://...}{texte affiché}
+\newcommand{\cvlink}[2]{\href{#1}{\textcolor{cvlink}{#2}}}
+
+% Dépôt GitHub : \cvrepo{utilisateur/depot} affiche github.com/utilisateur/depot
+% (l'URL reste visible à l'impression et dans le texte extrait par un ATS)
+\newcommand{\cvrepo}[1]{\cvlink{https://github.com/#1}{github.com/#1}}
+
+% Espace entre deux entrées (ne s'additionne pas à l'espace sous un titre)
+\newcommand{\cvgap}{\par\addpenalty{-100}\addvspace{\cvEntryGap}}
+
+% --- Expérience / formation ---------------------------------------------------
+% \cventry{Poste ou diplôme}{Dates}{Organisation (+ lien éventuel)}{Lieu}
+%   ligne 1 : Poste en gras ............................ Dates
+%   ligne 2 : Organisation en italique ................. Lieu
+\newcommand{\cventry}[4]{%
+  \cvgap
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabular*}\par\nobreak
+}
+
+% --- Entrée sur une seule ligne ------------------------------------------------
+% \cvheadline{Texte en gras à gauche}{Texte à droite}   (certification, prix...)
+\newcommand{\cvheadline}[2]{%
+  \cvgap
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+  \end{tabular*}\par\nobreak
+}
+
+% --- Projet -------------------------------------------------------------------
+% \cvproject{Titre du projet}{utilisateur/depot}
+\newcommand{\cvproject}[2]{\cvheadline{#1}{\cvrepo{#2}}}
+
+% --- Liste à puces ------------------------------------------------------------
+\newenvironment{cvitems}{%
+  \begin{itemize}[leftmargin=1.15em, labelsep=0.5em, label=\textbullet,
+                  topsep=1.5pt, partopsep=0pt, parsep=0pt, itemsep=\cvItemGap]
+}{\end{itemize}}
+
+% --- Ligne "Catégorie : éléments" (compétences, langues, certifications) ------
+\newlength{\cvLabelWidth}
+\setlength{\cvLabelWidth}{3.55cm}
+\newcommand{\cvline}[2]{%
+  {\hangindent=\cvLabelWidth \hangafter=1
+   \makebox[\cvLabelWidth][l]{\textbf{#1}}#2\par}\vspace{\cvItemGap}}
+
+% --- En-tête ------------------------------------------------------------------
+\newlength{\cvHeaderTextWidth}
+\newif\ifcvphotofound
+\newcommand{\cvheader}{%
+  \cvphotofoundfalse
+  \ifcvphoto\IfFileExists{\cvPhotoFile}{\cvphotofoundtrue}{}\fi
+  \ifcvphotofound
+    \setlength{\cvHeaderTextWidth}{\dimexpr\linewidth-\cvPhotoWidth-0.5cm\relax}%
+  \else
+    \setlength{\cvHeaderTextWidth}{\linewidth}%
+  \fi
+  \begin{minipage}[c]{\cvHeaderTextWidth}
+    \raggedright
+    {\fontsize{23}{25}\selectfont\bfseries\color{cvaccent}\cvName\par}
+    \vspace{4pt}
+    {\large\color{cvaccent}\cvTitle\par}
+    \vspace{5pt}
+    \cvContactLine\par
+    \vspace{2pt}
+    \cvPersonalLine\par
+  \end{minipage}%
+  \ifcvphotofound
+    \hfill
+    \begin{minipage}[c]{\cvPhotoWidth}
+      \includegraphics[width=\linewidth]{\cvPhotoFile}
+    \end{minipage}%
+  \fi
+  \par
+}
+
+%------------------------------------------------------------------------------
+% 3. EN-TÊTE  (version générique : famille Junior DevOps / Cloud Engineer)
+%------------------------------------------------------------------------------
+\newcommand{\cvName}{Vincent Lucas}
+
+\newcommand{\cvTitle}{Junior DevOps \& Cloud Engineer \cvsep
+  AWS · Terraform · Kubernetes · CI/CD · Linux · Python}
+
+\newcommand{\cvContactLine}{%
+  \cvlink{mailto:vincentselucas@gmail.com}{vincentselucas@gmail.com}\cvsep
+  \cvrepo{vinsl}\cvsep
+  \cvlink{https://www.linkedin.com/in/vincent-lucas-483b29295/}{LinkedIn}}
+
+\newcommand{\cvPersonalLine}{%
+  French citizen (EU)\cvsep
+  Open to relocation\cvsep
+  Available from December 2026}
+
+\hypersetup{
+  pdftitle    = {Vincent Lucas - CV - Junior DevOps & Cloud Engineer},
+  pdfauthor   = {Vincent Lucas},
+  pdfsubject  = {Curriculum Vitae},
+  pdfkeywords = {DevOps, Cloud Engineer, Platform Engineer, AWS, Terraform, OpenTofu, Ansible, Puppet, Kubernetes, Helm, Docker, CI/CD, GitHub Actions, DevSecOps, OIDC, IoT Core, Lambda, CloudWatch, Linux, Python, Bash}
+}
+
+\newcommand{\repoFleet}{vinsl/robot-fleet-console}
+\newcommand{\repoClassTool}{vinsl/class-allocation-tool}
+\newcommand{\repoRobot}{vinsl/autonomous-ball-collector-robot}
+\newcommand{\repoSupportDesk}{vinsl/aws-high-availability-web-platform}
+\newcommand{\repoCicd}{vinsl/aws-cicd-platform}
+\newcommand{\repoBatchFarm}{vinsl/HTCondor-Batch-Farm}
+
+\newcommand{\cvmajors}[1]{{\hangindent=1.15em \hangafter=1 #1\par}}
+
+\newcommand{\SectionProfile}{%
+\cvsection{Profile}
+Junior DevOps and Cloud Engineer with two master's degrees, from Mines
+Saint-Étienne in Computer Science and from UTS Sydney in Software Engineering.
+I build infrastructure from code, with AWS platforms in Terraform,
+Kubernetes deployments packaged with Helm, CI/CD pipelines with blocking
+security gates and Linux fleets managed by Ansible and Puppet. I have run
+software in production for non-technical users and worked daily in English
+in an international team.
+\par}
+
+\newcommand{\SectionExperience}{%
+\cvsection{Professional Experience}
+
+\cventry{Freelance Software Engineer}{May 2026 -- Jul 2026}
+        {Lycée Condorcet Sydney, International French School\cvsep
+         \textup{\cvrepo{\repoClassTool}}}
+        {Sydney, Australia}
+\begin{cvitems}
+  \item Replaced a manual process with a Flask app that builds balanced
+        classes for 1,300 students at 98\% of criteria.
+  \item Deployed it on the school's Linux server with logs and guides, saving
+        around 50 teacher hours per year.
+\end{cvitems}
+
+\cventry{Research Engineer}{Aug 2025 -- May 2026}
+        {University of Technology Sydney (UTS)}
+        {Sydney, Australia}
+\begin{cvitems}
+  \item Built an automated Python and Scikit-learn pipeline scoring 3 models
+        on 39 metrics for gas warning systems.
+  \item Coordinated a 6-person international team and authored the
+        resulting research paper, which is now under peer review.
+\end{cvitems}
+
+\cventry{Robotics Engineer Intern}{Apr 2025 -- Jun 2025}
+        {Rimuel\cvsep \textup{\cvrepo{\repoRobot}}}
+        {Aix-en-Provence, France}
+\begin{cvitems}
+  \item Set up a headless Raspberry Pi 5 on Linux, scripted in Bash, driving
+        an ESP32 over a serial G-code protocol.
+  \item Hardened the C++ firmware with a safe-stop error matrix and deployed
+        on-device YOLO detection at 93\% accuracy.
+\end{cvitems}
+}
+
+\newcommand{\SectionProjects}{%
+\cvsection{Selected Projects}
+
+\cvproject{Robot Fleet Console on AWS (open source)}{\repoFleet}
+\begin{cvitems}
+  \item Scoped and architected alone in one week a cloud console that
+        supervises and teleoperates up to 10 robots, with all code written
+        by AI agents (Claude Code) from my specs, 69 design decisions and
+        around 3,400 automated tests.
+  \item Removed every long-lived AWS key with SSO, OIDC for CI and X.509
+        certificates per robot on IoT Core, and blocked merges on
+        Gitleaks, Semgrep, Trivy and Checkov scans, reaching 87\% on Security
+        Hub CIS v5.0.0.
+  \item Shipped merge to production in 8~min with 100\% Terraform,
+        37 CloudWatch alarms and a 71-threat STRIDE model.
+\end{cvitems}
+
+\cvproject{CI/CD Pipeline to AWS with Security Gates}{\repoCicd}
+\begin{cvitems}
+  \item Gated every pull request in GitHub Actions with tests, linting, IaC
+        and secret scans, then deployed to AWS through OIDC.
+  \item Automated Docker builds, Trivy scans, ECR pushes and ECS Fargate
+        rollouts, each one validated by ALB health checks.
+\end{cvitems}
+
+\cvproject{Highly Available Web Platform on AWS and Kubernetes}
+          {\repoSupportDesk}
+\begin{cvitems}
+  \item Provisioned ECS Fargate behind an ALB with a private RDS MySQL in
+        modular Terraform, with only the ALB exposed.
+  \item Packaged the service as a Helm chart and validated self-healing,
+        rolling updates and rollback on a multi-node cluster.
+\end{cvitems}
+
+\cvproject{Linux Batch Farm as Code (Puppet, Ansible, OpenTofu)}
+          {\repoBatchFarm}
+\begin{cvitems}
+  \item Rebuilt an HTCondor pool on AWS from scratch in 15~min, and a worker
+        added in code ran jobs in 4~min~18~s.
+  \item Wrote a Python health check so faulty nodes refuse jobs until Puppet
+        repairs them, tested with rspec-puppet and Pytest.
+\end{cvitems}
+}
+
+\newcommand{\SectionSkills}{%
+\cvsection{Skills \& Languages}
+\cvline{Cloud \& IaC}{AWS (VPC, IAM, ECS, RDS, Lambda, IoT Core, CloudWatch),
+        Terraform/OpenTofu, Ansible, Puppet}
+\cvline{Containers \& CI/CD}{Docker, Kubernetes, Helm, GitHub Actions, OIDC,
+        Trivy, Checkov, Gitleaks, Semgrep, Git}
+\cvline{Systems \& Code}{Linux, systemd, Bash, Python (Flask, Pytest), C++,
+        Claude Code}
+\cvline{Languages}{French (native), English (C1, TOEFL iBT 103/120), Italian (B2),
+        German (A1)}
+}
+
+\newcommand{\SectionEducation}{%
+\cvsection{Education \& Certifications}
+
+\cventry{Master of Engineering, Software Engineering}{Aug 2025 -- Aug 2026}
+        {University of Technology Sydney (UTS)\cvsep
+         GPA 5.88 / 7.00 (Distinction)}
+        {Sydney, Australia}
+\cvmajors{Majors in software engineering, cloud computing with AWS Academy
+        and a machine learning research project}
+
+\cventry{Master of Engineering, Computer Science (Diplôme d'ingénieur)}
+        {Sep 2023 -- Aug 2025}
+        {École des Mines de Saint-Étienne, ISMIN}
+        {Gardanne, France}
+\cvmajors{Majors in software development, operating systems and networks,
+        embedded systems and machine learning}
+
+\cvheadline{AWS Certified Solutions Architect, Associate (SAA-C03)}
+           {In preparation}
+}
+
+\newcommand{\SectionLanguages}{%
+\cvsection{Languages}
+French (native)\cvsep English (C1, TOEFL iBT 103/120, daily working
+language in Sydney)\cvsep Italian (B2)\cvsep German (A1)
+\par}
+
+\begin{document}
+\cvheader
+\SectionProfile
+\SectionExperience
+\SectionProjects
+\SectionSkills
+\SectionEducation
+\end{document}

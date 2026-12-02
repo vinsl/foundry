@@ -1,12 +1,12 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 2 — Jour 2, les ouvriers
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 10,5 h
-- Dernière session : 2026-12-01
+- Phase en cours : 3 — Jour 3, Terraform depuis zéro
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 11,5 h
+- Dernière session : 2026-12-02
 
 ## Prochaine action
-Exercice AWS Lambda, 3e famille (environ 45 min) : handler `diagram` (Graphviz, `.dot` → SVG). `/reprendre` prépare le squelette, le test et Graphviz dans l'image.
+Jour 3, exercice Terraform : `infra/` (état distant S3 avec verrouillage d'abord). `/reprendre` prépare le terrain ; Vincent retire le verrou sur `infra/`.
 
 ## Feuille de route
 
@@ -30,10 +30,12 @@ Exercice AWS Lambda, 3e famille (environ 45 min) : handler `diagram` (Graphviz, 
 
 ### Jour 2 — Les ouvriers (Vincent)
 - [x] Handlers de Vincent : `repo-stats` (API externe), `manifest` (assemblage S3)
-- [ ] Handler de Vincent : `diagram` (outil binaire) ; puis Claude écrit `thumbnail`, `cv-pdf`, `chapter-scene`, `chapter`, `scene-catalog`, `scene-assets`
-- [ ] Format de la description d'une scène et de `scene.json` fixé (docs/scenes.md)
+- [x] Handler de Vincent : `diagram` (outil binaire)
+- [x] Claude : `thumbnail`, `chapter-scene`, `chapter`, `scene-catalog`, `scene-assets`, aiguilleur `workers/dispatch.py`
+- [x] Claude : `cv-pdf` (source `cv/cv.tex`, pdfLaTeX dans l'image)
+- [x] Format de la description d'une scène et de `scene.json` fixé (docs/scenes.md)
 - [x] Image Lambda unique (Dockerfile) testée avec l'émulateur Lambda (`make image`)
-- [ ] Scan Trivy sans faille HIGH (`make image-scan` : 10 failles `rpm`/`sqlite-libs` de l'image de base AWS, pas de correctif publié)
+- [x] Scan Trivy sans faille HIGH
 
 ### Jour 3 — Terraform depuis zéro (Vincent)
 - [ ] Backend S3 avec verrouillage ; ECR ; 3 Lambdas S/M/L (512 / 1769 / 3008 Mo)
@@ -70,6 +72,7 @@ Exercice AWS Lambda, 3e famille (environ 45 min) : handler `diagram` (Graphviz, 
 
 ## Chiffres mesurés
 (gain HEFT vs naïf, durées, coût par construction — vraies valeurs uniquement)
+- 2026-12-02, en local (pas sur Lambda) : compilation du CV 1,0 s ; image Lambda 1,49 Go.
 
 ## Décisions
 - 2026-11-27 : à la demande de Vincent, les tâches répétitives des chapitres `capteur`, `recherche`, `ecole`, `flotte` et `chef-d-orchestre` de `examples/portfolio.json` sont rédigées par Claude et copiées par Vincent (à mentionner honnêtement dans le README) ; `robot` et les tâches globales sont de Vincent.
@@ -91,6 +94,13 @@ Exercice AWS Lambda, 3e famille (environ 45 min) : handler `diagram` (Graphviz, 
 - 2026-12-01 : « un handler de chaque type » = trois familles : API externe (`repo-stats`, fait), assemblage depuis S3 (`manifest`), outil binaire (`diagram`) ; Claude écrit les autres handlers. Entrée de `manifest` (clés attendues dans `expected`) fixée par Claude.
 - 2026-12-01 : `CMD` du Dockerfile corrigé par Claude (`manifest.handler` → `workers.repo_stats.handler`) ; `.dockerignore`, `scripts/smoke_image.sh`, cibles `make image` et `make image-scan` (Trivy lancé via Docker) écrits par Claude.
 - 2026-12-01 : scan Trivy rouge à cause de l'image de base AWS (10 failles HIGH, `dnf upgrade` sans effet faute de paquet corrigé) ; à relancer plus tard, sinon `.trivyignore` justifié dans le README.
+- 2026-12-02 : Graphviz ajouté par Claude (image Lambda, devcontainer, `ci.yml`), squelette et test de `diagram` aussi ; scan Trivy vert après mise à jour ciblée avec `--releasever=latest` (remplace la note du 2026-12-01).
+- 2026-12-02 : `diagram` écrit par Vincent ; import de `subprocess` et lecture du résultat corrigés par Claude.
+- 2026-12-02 : les 3 Lambdas S/M/L ont le même handler `workers.dispatch.handler`, qui aiguille selon `event["type"]` ; chaque handler renvoie `{id, key}`.
+- 2026-12-02 : pour Terraform (jour 3), les Lambdas ont besoin de lire `sources/*` et `bricks/*`, lister le bucket et écrire `bricks/*`.
+- 2026-12-02 : catalogue d'entreprises (`workers/data/scenes.json`) rédigé par Claude, couleurs approximatives de mémoire, sans logos.
+- 2026-12-02 : CV dans `cv/cv.tex` (fourni par Vincent), mentions suisses retirées et police à 9,8 pt par Claude ; compilé par pdfLaTeX de TeX Live dans l'image unique (pas de Tectonic) ; PDF refusé s'il contient un numéro de téléphone. Image : environ 1,5 Go.
+- 2026-12-02 : tout le graphique (scènes, descriptions `content/scenes/`, dessin) est à Claude et attend la fin ; d'abord le process et un design MVP.
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
@@ -100,3 +110,4 @@ Exercice AWS Lambda, 3e famille (environ 45 min) : handler `diagram` (Graphviz, 
 - 2026-11-30 · 0,5 h · concurrence du naïf et son test (Vincent) ; test Hypothesis, CLI `plan` et Gantt ASCII (Claude) ; sur `portfolio.json`, HEFT 10,8 s contre 15,3 s en naïf, gain 30 % (simulé, vitesses provisoires) · `make check` vert (19 tests, couverture 98 %) · tri de Kahn de mémoire (non fait)
 - 2026-11-30 · 0 h · limite de 15 min et double appel, nouveau fonctionnement, squelette et test de `repo-stats` (Claude) · `make check` vert (25 tests, 2 xfail attendus, couverture 99 %) · écrire le handler `repo-stats`
 - 2026-12-01 · environ 2 h · handlers `repo-stats` et `manifest` (pagination S3, SHA-256), Dockerfile de l'image Lambda · `make check` vert (29 tests, `make image` OK) ; Trivy rouge (image de base) · handler `diagram` (Graphviz)
+- 2026-12-02 · environ 1 h · handler `diagram` (Vincent) ; autres handlers, aiguilleur, `cv-pdf`, CV et scan Trivy (Claude) · `make check` vert (46 tests, couverture 99 %), `make image` et Trivy verts · Terraform : état distant

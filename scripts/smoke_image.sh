@@ -5,7 +5,7 @@
 set -euo pipefail
 
 IMAGE="${IMAGE:-foundry-worker}"
-HANDLER="${HANDLER:-workers.repo_stats.handler}"
+HANDLER="${HANDLER:-workers.dispatch.handler}"
 PORT="${PORT:-9000}"
 
 docker build -t "$IMAGE" .
