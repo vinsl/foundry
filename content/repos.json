@@ -1,0 +1,6 @@
+{
+  "robot": "vinsl/autonomous-ball-collector-robot",
+  "ecole": "vinsl/class-allocation-tool",
+  "flotte": "vinsl/robot-fleet-console",
+  "chef-d-orchestre": "vinsl/foundry"
+}

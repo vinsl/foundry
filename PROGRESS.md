@@ -6,7 +6,7 @@
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Jour 4, exercice orchestrateur (plan → invocations → mesures → relances → `trace.json`). Infra du jour 3 appliquée et testée (`destroy` compris).
+Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`). Avant une vraie trace : rendre `vinsl/foundry` public (sinon `repo-stats-chef-d-orchestre` échoue en 404).
 
 ## Feuille de route
 
@@ -43,7 +43,7 @@ Jour 4, exercice orchestrateur (plan → invocations → mesures → relances �
 - [x] `terraform apply` propre, `terraform destroy` testé une fois
 
 ### Jour 4 — Orchestrateur et CI de construction (Vincent)
-- [ ] Orchestrateur : plan → invocations → mesures → relances → `trace.json`
+- [x] Orchestrateur : plan → invocations → mesures → relances → `trace.json`
 - [ ] `build.yml` : tests, scans (Checkov, Trivy, Gitleaks), image → ECR, apply, construction, publication des briques
 - [ ] Un push sur `main` produit une vraie trace
 
@@ -72,6 +72,7 @@ Jour 4, exercice orchestrateur (plan → invocations → mesures → relances �
 
 ## Chiffres mesurés
 (gain HEFT vs naïf, durées, coût par construction — vraies valeurs uniquement)
+- 2026-12-02, essai non publiable (un seul, instances déjà chaudes, lancé du codespace, dépôt de remplacement pour un `repo-stats`) : 36 tâches en 4,0 s contre 7,0 s en naïf calculé ; 0,00038 $ contre 0,00035 $.
 - 2026-12-02, en local (pas sur Lambda) : compilation du CV 1,0 s ; image Lambda 1,49 Go.
 
 ## Décisions
@@ -109,6 +110,11 @@ Jour 4, exercice orchestrateur (plan → invocations → mesures → relances �
 - 2026-12-02 : la CI ne lance pas `terraform apply` (il lui faudrait des droits IAM larges) : elle pousse l’image et met à jour le code des fonctions ; l’infra s’applique en local. Écart avec le cahier des charges §6. Jeton GitHub créé à la main en SSM, hors de l’état Terraform.
 
 - 2026-12-02 : `oidc.tf` et `alarm.tf` écrits par Vincent ; politique du rôle CI fournie par Claude.
+
+- 2026-12-02 : `Schedule.replan` écrit par Vincent ; démarrage à froid après panne et ordre par rang HEFT corrigés par Claude. L’orchestrateur est à Claude (hors exercices, CLAUDE.md §2).
+
+- 2026-12-02 : orchestrateur (`orchestrator/`) écrit par Claude. Les workers de la trace sont des emplacements logiques (AWS choisit l’instance) ; `start_s` = réception de la réponse moins la durée mesurée par Lambda. La durée réelle inclut la latence réseau, pas le naïf calculé (comparaison défavorable à HEFT).
+- 2026-12-02 : `content/repos.json`, `content/diagrams/` et `content/scenes/` rédigés par Claude, provisoires, à relire par Vincent ; aucune image dans `content/sources/`, les tâches `thumbnail` produisent un index vide.
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)

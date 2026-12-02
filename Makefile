@@ -2,7 +2,7 @@
 # Couverture minimale exigée sur src/foundry (cahier des charges).
 COV_MIN ?= 80
 
-.PHONY: image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan tf-state-check image-push lambdas-check oidc-check whoami
+.PHONY: construire image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan tf-state-check image-push lambdas-check oidc-check whoami
 
 install:
 	pip install --user -e '.[dev]'
@@ -22,6 +22,9 @@ check: lint test
 
 plan:
 	python -m foundry plan examples/portfolio.json
+
+construire:
+	python -m orchestrator
 
 wheel:
 	python -m build --wheel

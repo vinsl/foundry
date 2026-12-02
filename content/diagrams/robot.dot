@@ -1,0 +1,1 @@
+digraph { rankdir=LR; "Caméra" -> "Raspberry Pi 5 (YOLOv5)" -> "ESP32 (G-Code)" -> "Moteurs" }
