@@ -1,0 +1,68 @@
+# Construction réelle à chaque push sur main (écrit par Claude).
+name: build
+on:
+  push:
+    branches: [main] # le rôle AWS refuse toute autre référence
+
+permissions:
+  contents: read
+
+# Une seule construction à la fois, sans annuler celle en cours.
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-west-3
+
+jobs:
+  verifier: # sans aucun accès AWS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historique complet, pour Gitleaks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y graphviz
+      - run: pip install -e '.[dev]'
+      - run: make check
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Checkov
+        run: make infra-scan
+      - name: Trivy
+        run: docker build -t foundry-worker . && make image-scan
+
+  construire:
+    needs: verifier
+    runs-on: ubuntu-latest
+    # Pas de `environment:` : il changerait le `sub` du jeton OIDC.
+    permissions:
+      contents: read
+      id-token: write # jeton OIDC, pour ce seul job
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[orchestrator]'
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Image vers ECR
+        run: make image-push
+      - name: Lambdas sur la nouvelle image
+        run: make lambdas-update
+      - name: Construction
+        run: make construire
+      - name: Publication de la trace et des briques
+        if: ${{ !cancelled() }} # la trace d'une construction ratée reste utile
+        uses: actions/upload-artifact@v4
+        with:
+          name: construction
+          path: build/run
+          if-no-files-found: ignore

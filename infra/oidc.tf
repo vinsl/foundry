@@ -1,14 +1,3 @@
-# TODO : fournisseur OIDC "https://token.actions.githubusercontent.com", audience "sts.amazonaws.com"
-# TODO : rôle "foundry-ci", assumable par sts:AssumeRoleWithWebIdentity, avec deux conditions
-#        StringEquals :
-#          aud = sts.amazonaws.com
-#          sub = repo:vinsl@84448605/foundry@1474159420:ref:refs/heads/main
-#        (sujet « immuable » de GitHub : les identifiants font partie du nom)
-# TODO : politique en ligne, moindre privilège :
-#   - invoquer les 3 fonctions ; mettre à jour leur code ; lire leur configuration
-#   - écrire sources/* ; lire sources/* et bricks/* ; lister le bucket des briques
-#   - ECR : jeton d'authentification (ressource "*") ; pousser et lire dans le seul dépôt foundry-worker
-# TODO : output avec l'ARN du rôle (il servira à build.yml)
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://token.actions.githubusercontent.com"
   client_id_list = ["sts.amazonaws.com"]

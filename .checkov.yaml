@@ -1,0 +1,22 @@
+# Écarts assumés (écrit par Claude) : coût < 1 $/mois, rien de public, compte à un seul utilisateur.
+framework:
+  - terraform
+skip-check:
+  - CKV_AWS_18      # journaux d'accès S3 : un bucket de plus pour rien
+  - CKV_AWS_21      # versionnement : briques reconstructibles ; état versionné (bootstrap, non reconnu)
+  - CKV_AWS_50      # X-Ray : les durées viennent des lignes REPORT
+  - CKV_AWS_51      # tag ECR `latest` réécrit à chaque push, Lambda épinglée par digest
+  - CKV_AWS_115     # concurrence réservée : l'orchestrateur la borne à 3 par type
+  - CKV_AWS_116     # DLQ : invocations synchrones seulement
+  - CKV_AWS_117     # VPC : hors périmètre
+  - CKV_AWS_136     # KMS géré par le client : payant, chiffrement AWS suffisant
+  - CKV_AWS_144     # réplication inter-régions
+  - CKV_AWS_145     # KMS géré par le client
+  - CKV_AWS_158     # KMS géré par le client
+  - CKV_AWS_173     # KMS géré par le client ; aucune valeur secrète dans les variables
+  - CKV_AWS_272     # signature de code : images, pas d'archives
+  - CKV_AWS_300     # envois multiparts abandonnés : objets minuscules
+  - CKV_AWS_338     # journaux gardés 14 jours
+  - CKV2_AWS_6      # faux positif : blocage public déclaré sur les deux buckets
+  - CKV2_AWS_61     # cycle de vie du bucket d'état
+  - CKV2_AWS_62     # notifications S3 inutiles

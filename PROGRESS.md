@@ -6,7 +6,7 @@
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`), dépôt public.
+Créer la variable de dépôt `AWS_ROLE_ARN`, `git push`, `make build-check` ; puis exercice : vitesses apprises (jour 5).
 
 ## Feuille de route
 
@@ -119,6 +119,9 @@ Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`), 
 
 - 2026-12-02 : avant publication, historique réécrit (ancien `.claude/commands/entretien.md` retiré, adresse des commits remplacée par l’adresse noreply GitHub) ; anciennes exécutions Actions supprimées ; dépôt `vinsl/foundry` rendu public.
 
+- 2026-12-02 : scripts `scan_infra`, `update_lambdas`, `check_build` et `.checkov.yaml` (écarts Checkov justifiés) écrits par Claude. Publication des briques au jour 4 = artefact Actions ; Pages en phase 6.
+- 2026-12-02 : `build.yml` écrit par Claude à la demande de Vincent (verrou retiré par Vincent) ; ce n’est pas un exercice fait par Vincent. ARN du rôle CI dans la variable de dépôt `AWS_ROLE_ARN`.
+
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
 - 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
@@ -130,3 +133,4 @@ Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`), 
 - 2026-12-02 · environ 1 h · handler `diagram` (Vincent) ; autres handlers, aiguilleur, `cv-pdf`, CV et scan Trivy (Claude) · `make check` vert (46 tests, couverture 99 %), `make image` et Trivy verts · Terraform : état distant
 - 2026-12-02 · environ 3 h · Terraform jour 3 : état distant, ECR, bucket, 3 Lambdas, rôles, OIDC, jeton SSM, alarmes, `destroy` puis reconstruction · `make check` vert (46 tests, couverture 99 %), `tf-state-check`, `lambdas-check` et `oidc-check` OK · orchestrateur (jour 4)
 - 2026-12-02 · environ 1 h · `Schedule.replan` (Vincent) ; orchestrateur, audit et mise en public, première construction réelle (Claude) · `make check` vert (58 tests, couverture 99 %), `make construire` 36/36 · exercice `build.yml`
+- 2026-12-02 · 0 h · `build.yml`, scans et scripts de CI (Claude), verrou retiré par Vincent · `make check` vert (58 tests, couverture 99 %), syntaxe `build.yml` OK, jamais exécuté sur GitHub · variable `AWS_ROLE_ARN`, push, `make build-check`
