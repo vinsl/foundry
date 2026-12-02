@@ -15,8 +15,9 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from foundry.__main__ import FLEET
+from foundry.fleet import FLEET
 from foundry.jobs import Job, Jobs
+from foundry.learn import learn
 from orchestrator import core, events
 
 BUCKET = "foundry-bricks-vinsl"
@@ -42,9 +43,12 @@ def main() -> None:
     parser.add_argument("--jobs", default="examples/portfolio.json")
     parser.add_argument("--content", type=Path, default=Path("content"))
     parser.add_argument("--out", type=Path, default=Path("build/run"))
+    parser.add_argument("--traces", type=Path, default=Path("content/traces"))
     args = parser.parse_args()
 
-    jobs = Jobs.from_json(args.jobs)
+    traces = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(args.traces.glob("*.json"))]
+    jobs, fleet = learn(Jobs.from_json(args.jobs), FLEET, traces)
+    print("vitesses :", {w.category: round(w.pace, 2) for w in fleet}, f"({len(traces)} traces)")
     # 15 min d'attente et aucune relance cachée : les relances sont comptées par l'orchestrateur
     config = Config(read_timeout=910, retries={"total_max_attempts": 1}, max_pool_connections=16)
     lambdas = boto3.client("lambda", region_name=REGION, config=config)
@@ -76,7 +80,7 @@ def main() -> None:
         return core.Result(key=payload["key"], **report)
 
     started = time.monotonic()
-    records = core.run(jobs, FLEET, invoke, lambda: time.monotonic() - started)
+    records = core.run(jobs, fleet, invoke, lambda: time.monotonic() - started)
 
     repository = os.environ.get("GITHUB_REPOSITORY")
     github_run = os.environ.get("GITHUB_RUN_ID")  # absent hors d'Actions (codespace compris)
@@ -90,7 +94,7 @@ def main() -> None:
     ).stdout.strip()
     trace = core.trace(
         jobs,
-        FLEET,
+        fleet,
         records,
         run_id=run_id,
         commit=commit,

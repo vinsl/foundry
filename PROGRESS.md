@@ -1,12 +1,12 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 4 — Jour 4, orchestrateur et CI de construction
+- Phase en cours : 5 — Jour 5, apprentissage, scène, mesures
 - Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 15,5 h
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Créer la variable de dépôt `AWS_ROLE_ARN`, `git push`, `make build-check` ; puis exercice : vitesses apprises (jour 5).
+Jour 5, exercice : vitesses apprises des traces précédentes.
 
 ## Feuille de route
 
@@ -44,8 +44,8 @@ Créer la variable de dépôt `AWS_ROLE_ARN`, `git push`, `make build-check` ; p
 
 ### Jour 4 — Orchestrateur et CI de construction (Vincent)
 - [x] Orchestrateur : plan → invocations → mesures → relances → `trace.json`
-- [ ] `build.yml` : tests, scans (Checkov, Trivy, Gitleaks), image → ECR, apply, construction, publication des briques
-- [ ] Un push sur `main` produit une vraie trace
+- [x] `build.yml` : tests, scans (Checkov, Trivy, Gitleaks), image → ECR, apply, construction, publication des briques
+- [x] Un push sur `main` produit une vraie trace
 
 ### Jour 5 — Apprentissage, scène, mesures (Vincent)
 - [ ] Vitesses apprises des traces précédentes
@@ -75,6 +75,7 @@ Créer la variable de dépôt `AWS_ROLE_ARN`, `git push`, `make build-check` ; p
 - 2026-12-02, première construction complète sur le dépôt public (commit 4fa5dbe, lancée du codespace, un seul essai) : 36 tâches réussies en 10,7 s contre 11,2 s en naïf calculé (gain 5 %) ; 0,00100 $ contre 0,00098 $ ; 9 démarrages à froid, initialisation 0,21 s au plus.
 - 2026-12-02, essai non publiable (un seul, instances déjà chaudes, lancé du codespace, dépôt de remplacement pour un `repo-stats`) : 36 tâches en 4,0 s contre 7,0 s en naïf calculé ; 0,00038 $ contre 0,00035 $.
 - 2026-12-02, en local (pas sur Lambda) : compilation du CV 1,0 s ; image Lambda 1,49 Go.
+- 2026-12-02, première construction par GitHub Actions (commit 28ea260, exécution 46956643753) : 6,2 s contre 7,3 s en naïf calculé (gain 15 %) ; 0,00064 $ contre 0,00062 $.
 
 ## Décisions
 - 2026-11-27 : à la demande de Vincent, les tâches répétitives des chapitres `capteur`, `recherche`, `ecole`, `flotte` et `chef-d-orchestre` de `examples/portfolio.json` sont rédigées par Claude et copiées par Vincent (à mentionner honnêtement dans le README) ; `robot` et les tâches globales sont de Vincent.

@@ -8,11 +8,11 @@ from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 
+from foundry.fleet import USD_PER_GB_SECOND
 from foundry.jobs import MEMORY, Job, Jobs
 from foundry.workers import Placement, Schedule, WorkerType
 
 MAX_RETRIES = 2
-USD_PER_GB_SECOND = 0.0000166667
 
 
 @dataclass

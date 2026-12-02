@@ -1,28 +1,14 @@
 """CLI : `python -m foundry plan <jobs.json>` (écrit par Claude)."""
 
 import argparse
+import json
+from pathlib import Path
 
+from foundry.fleet import FLEET, USD_PER_GB_SECOND
 from foundry.gantt import render
-from foundry.jobs import MEMORY, Jobs
-from foundry.workers import Schedule, WorkerType
-
-USD_PER_GB_SECOND = 0.0000166667
-
-# Valeurs PROVISOIRES, à remplacer par les mesures (jour 5).
-# `work` est en ms sur la référence M (1769 Mo = 1 vCPU) ; en dessous, la part de CPU est
-# proportionnelle à la mémoire ; au-dessus, une tâche mono-thread ne va pas plus vite.
-# `price` = mémoire en Go : le coût est proportionnel aux Go-secondes.
-# Concurrence 3 : concurrence réservée par fonction (cahier des charges).
-FLEET = [
-    WorkerType(
-        category=category,
-        pace=min(1.0, memory / MEMORY["M"]),
-        price=memory / 1024,
-        max_concurrency=3,
-        cold_start_time=500,
-    )
-    for category, memory in MEMORY.items()
-]
+from foundry.jobs import Jobs
+from foundry.learn import learn
+from foundry.workers import Schedule
 
 
 def cost_usd(schedule: Schedule) -> float:
@@ -31,14 +17,18 @@ def cost_usd(schedule: Schedule) -> float:
     return gb_ms / 1000 * USD_PER_GB_SECOND
 
 
-def plan(path: str, lambda_ratio: float) -> str:
-    jobs = Jobs.from_json(path)
-    naive = Schedule().schedule_maker(jobs, FLEET)
-    heft = Schedule().heft_schedule_maker(jobs, FLEET, lambda_ratio=lambda_ratio)
+def plan(path: str, lambda_ratio: float, trace_paths: list[str] | None = None) -> str:
+    jobs, fleet, source = Jobs.from_json(path), FLEET, "vitesses provisoires"
+    if trace_paths:
+        traces = [json.loads(Path(p).read_text(encoding="utf-8")) for p in trace_paths]
+        jobs, fleet = learn(jobs, fleet, traces)
+        source = f"vitesses apprises de {len(traces)} trace(s)"
+    naive = Schedule().schedule_maker(jobs, fleet)
+    heft = Schedule().heft_schedule_maker(jobs, fleet, lambda_ratio=lambda_ratio)
     gain = 1 - heft.makespan() / naive.makespan() if naive.makespan() else 0.0
     return "\n".join(
         [
-            f"{len(jobs.jobs)} tâches · simulation, vitesses provisoires",
+            f"{len(jobs.jobs)} tâches · simulation, {source}",
             "",
             render(heft),
             "",
@@ -57,8 +47,9 @@ def main(argv: list[str] | None = None) -> None:
     plan_parser.add_argument(
         "--lambda", dest="lambda_ratio", type=float, default=0.0, help="poids du coût (0 = temps)"
     )
+    plan_parser.add_argument("--traces", nargs="+", help="trace.json de constructions réelles")
     args = parser.parse_args(argv)
-    print(plan(args.jobs, args.lambda_ratio))
+    print(plan(args.jobs, args.lambda_ratio, args.traces))
 
 
 if __name__ == "__main__":

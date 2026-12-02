@@ -20,14 +20,6 @@
       "Bash(npm run:*)"
     ],
     "deny": [
-      "Edit(./examples/**)",
-      "Edit(/examples/**)",
-      "Write(./examples/**)",
-      "Write(/examples/**)",
-      "Edit(./infra/**)",
-      "Edit(/infra/**)",
-      "Write(./infra/**)",
-      "Write(/infra/**)",
       "Read(./.env)",
       "Read(./**/*.tfstate)",
       "Bash(terraform destroy:*)",

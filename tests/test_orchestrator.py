@@ -3,7 +3,7 @@
 import itertools
 from pathlib import Path
 
-from foundry.__main__ import FLEET
+from foundry.fleet import FLEET
 from foundry.jobs import Job, Jobs
 from orchestrator import core
 from orchestrator.__main__ import parse_report
