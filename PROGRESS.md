@@ -2,11 +2,11 @@
 
 ## Statut
 - Phase en cours : 4 — Jour 4, orchestrateur et CI de construction
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 14,5 h
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 15,5 h
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`). Avant une vraie trace : rendre `vinsl/foundry` public (sinon `repo-stats-chef-d-orchestre` échoue en 404).
+Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`), dépôt public.
 
 ## Feuille de route
 
@@ -72,6 +72,7 @@ Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`). 
 
 ## Chiffres mesurés
 (gain HEFT vs naïf, durées, coût par construction — vraies valeurs uniquement)
+- 2026-12-02, première construction complète sur le dépôt public (commit 4fa5dbe, lancée du codespace, un seul essai) : 36 tâches réussies en 10,7 s contre 11,2 s en naïf calculé (gain 5 %) ; 0,00100 $ contre 0,00098 $ ; 9 démarrages à froid, initialisation 0,21 s au plus.
 - 2026-12-02, essai non publiable (un seul, instances déjà chaudes, lancé du codespace, dépôt de remplacement pour un `repo-stats`) : 36 tâches en 4,0 s contre 7,0 s en naïf calculé ; 0,00038 $ contre 0,00035 $.
 - 2026-12-02, en local (pas sur Lambda) : compilation du CV 1,0 s ; image Lambda 1,49 Go.
 
@@ -116,6 +117,8 @@ Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`). 
 - 2026-12-02 : orchestrateur (`orchestrator/`) écrit par Claude. Les workers de la trace sont des emplacements logiques (AWS choisit l’instance) ; `start_s` = réception de la réponse moins la durée mesurée par Lambda. La durée réelle inclut la latence réseau, pas le naïf calculé (comparaison défavorable à HEFT).
 - 2026-12-02 : `content/repos.json`, `content/diagrams/` et `content/scenes/` rédigés par Claude, provisoires, à relire par Vincent ; aucune image dans `content/sources/`, les tâches `thumbnail` produisent un index vide.
 
+- 2026-12-02 : avant publication, historique réécrit (ancien `.claude/commands/entretien.md` retiré, adresse des commits remplacée par l’adresse noreply GitHub) ; anciennes exécutions Actions supprimées ; dépôt `vinsl/foundry` rendu public.
+
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
 - 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
@@ -126,3 +129,4 @@ Jour 4, exercice `build.yml` (Vincent). Orchestrateur fait (`make construire`). 
 - 2026-12-01 · environ 2 h · handlers `repo-stats` et `manifest` (pagination S3, SHA-256), Dockerfile de l'image Lambda · `make check` vert (29 tests, `make image` OK) ; Trivy rouge (image de base) · handler `diagram` (Graphviz)
 - 2026-12-02 · environ 1 h · handler `diagram` (Vincent) ; autres handlers, aiguilleur, `cv-pdf`, CV et scan Trivy (Claude) · `make check` vert (46 tests, couverture 99 %), `make image` et Trivy verts · Terraform : état distant
 - 2026-12-02 · environ 3 h · Terraform jour 3 : état distant, ECR, bucket, 3 Lambdas, rôles, OIDC, jeton SSM, alarmes, `destroy` puis reconstruction · `make check` vert (46 tests, couverture 99 %), `tf-state-check`, `lambdas-check` et `oidc-check` OK · orchestrateur (jour 4)
+- 2026-12-02 · environ 1 h · `Schedule.replan` (Vincent) ; orchestrateur, audit et mise en public, première construction réelle (Claude) · `make check` vert (58 tests, couverture 99 %), `make construire` 36/36 · exercice `build.yml`
