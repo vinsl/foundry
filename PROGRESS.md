@@ -1,12 +1,12 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 6 terminée en local ; reste la publication, puis la phase 7 (design, Vincent)
+- Phase en cours : 7 — design (Vincent) ; site MVP publié
 - Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 15,5 h
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Activer Pages (Settings > Pages > Source : GitHub Actions), `git push`, vérifier https://vinsl.github.io/foundry/ ; réécrire les textes `draft: true` ; puis design.
+Site publié. Relire puis pousser le chapitre `formation` ; réécrire les textes `draft: true` ; design.
 
 ## Feuille de route
 
@@ -127,6 +127,7 @@ Activer Pages (Settings > Pages > Source : GitHub Actions), `git push`, vérifie
 
 - 2026-12-02 : à la demande de Vincent, fin des exercices : vitesses apprises, `scene_jobs`, flotte, site MVP, déploiement Pages, README et ADR 0003 écrits par Claude. Bonus Kubernetes coupé. Phase 7 (design) à Vincent.
 - 2026-12-02 : textes des chapitres = brouillons de Claude tirés des faits (`draft: true`). `trace.json`, briques et CV publiés avec le site ; adresse mail du CV public dans le `mailto:`.
+- 2026-12-02 : chapitre `formation` (double master) ajouté en tête, brouillon de Claude, sans brique (il faudrait des tâches dans `examples/portfolio.json`).
 
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
