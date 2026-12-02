@@ -1,12 +1,12 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 3 — Jour 3, Terraform depuis zéro
-- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 11,5 h
+- Phase en cours : 4 — Jour 4, orchestrateur et CI de construction
+- Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 14,5 h
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Jour 3, exercice Terraform : `infra/` (état distant S3 avec verrouillage d'abord). `/reprendre` prépare le terrain ; Vincent retire le verrou sur `infra/`.
+Jour 4, exercice orchestrateur (plan → invocations → mesures → relances → `trace.json`). Infra du jour 3 appliquée et testée (`destroy` compris).
 
 ## Feuille de route
 
@@ -38,9 +38,9 @@ Jour 3, exercice Terraform : `infra/` (état distant S3 avec verrouillage d'abor
 - [x] Scan Trivy sans faille HIGH
 
 ### Jour 3 — Terraform depuis zéro (Vincent)
-- [ ] Backend S3 avec verrouillage ; ECR ; 3 Lambdas S/M/L (512 / 1769 / 3008 Mo)
-- [ ] Rôles IAM moindre privilège ; fournisseur OIDC GitHub ; SSM (jeton GitHub) ; bucket S3 privé ; alarme CloudWatch
-- [ ] `terraform apply` propre, `terraform destroy` testé une fois
+- [x] Backend S3 avec verrouillage ; ECR ; 3 Lambdas S/M/L (512 / 1769 / 3008 Mo)
+- [x] Rôles IAM moindre privilège ; fournisseur OIDC GitHub ; SSM (jeton GitHub) ; bucket S3 privé ; alarme CloudWatch
+- [x] `terraform apply` propre, `terraform destroy` testé une fois
 
 ### Jour 4 — Orchestrateur et CI de construction (Vincent)
 - [ ] Orchestrateur : plan → invocations → mesures → relances → `trace.json`
@@ -102,6 +102,14 @@ Jour 3, exercice Terraform : `infra/` (état distant S3 avec verrouillage d'abor
 - 2026-12-02 : CV dans `cv/cv.tex` (fourni par Vincent), mentions suisses retirées et police à 9,8 pt par Claude ; compilé par pdfLaTeX de TeX Live dans l'image unique (pas de Tectonic) ; PDF refusé s'il contient un numéro de téléphone. Image : environ 1,5 Go.
 - 2026-12-02 : tout le graphique (scènes, descriptions `content/scenes/`, dessin) est à Claude et attend la fin ; d'abord le process et un design MVP.
 
+- 2026-12-02 : `infra/bootstrap` et `infra/backend.tf` écrits par Vincent ; références au bucket et version du provider corrigées sur indications de Claude. Scripts de validation et squelettes par Claude.
+
+- 2026-12-02 : `ecr.tf`, `s3.tf`, `iam.tf`, `lambda.tf` écrits par Vincent avec une aide importante de Claude (code de `lambda.tf`, `s3.tf` et statements IAM fournis).
+
+- 2026-12-02 : la CI ne lance pas `terraform apply` (il lui faudrait des droits IAM larges) : elle pousse l’image et met à jour le code des fonctions ; l’infra s’applique en local. Écart avec le cahier des charges §6. Jeton GitHub créé à la main en SSM, hors de l’état Terraform.
+
+- 2026-12-02 : `oidc.tf` et `alarm.tf` écrits par Vincent ; politique du rôle CI fournie par Claude.
+
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
 - 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
@@ -111,3 +119,4 @@ Jour 3, exercice Terraform : `infra/` (état distant S3 avec verrouillage d'abor
 - 2026-11-30 · 0 h · limite de 15 min et double appel, nouveau fonctionnement, squelette et test de `repo-stats` (Claude) · `make check` vert (25 tests, 2 xfail attendus, couverture 99 %) · écrire le handler `repo-stats`
 - 2026-12-01 · environ 2 h · handlers `repo-stats` et `manifest` (pagination S3, SHA-256), Dockerfile de l'image Lambda · `make check` vert (29 tests, `make image` OK) ; Trivy rouge (image de base) · handler `diagram` (Graphviz)
 - 2026-12-02 · environ 1 h · handler `diagram` (Vincent) ; autres handlers, aiguilleur, `cv-pdf`, CV et scan Trivy (Claude) · `make check` vert (46 tests, couverture 99 %), `make image` et Trivy verts · Terraform : état distant
+- 2026-12-02 · environ 3 h · Terraform jour 3 : état distant, ECR, bucket, 3 Lambdas, rôles, OIDC, jeton SSM, alarmes, `destroy` puis reconstruction · `make check` vert (46 tests, couverture 99 %), `tf-state-check`, `lambdas-check` et `oidc-check` OK · orchestrateur (jour 4)
