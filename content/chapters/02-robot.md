@@ -9,5 +9,8 @@ links:
   - { label: "Dépôt GitHub", url: "https://github.com/vinsl/autonomous-ball-collector-robot" }
 bricks: [repo-stats-robot, diagram-robot, thumbnail-robot, chapter-robot]
 confidential: false
+draft: true  # brouillon de Claude à partir de tes faits : réécris puis supprime cette ligne
 ---
-<!-- À écrire par Vincent : firmware ESP32 fiabilisé (matrice d'erreurs, arrêt sûr, commandes G-Code), Raspberry Pi 5 sous Linux, détection YOLOv5 entraînée sur Roboflow (> 90 %). Ne pas écrire « optimisé le firmware ». -->
+Chez Rimuel, j'ai travaillé sur un robot ramasseur de balles. L'architecture du firmware ESP32 venait de mon maître de stage ; je l'ai corrigée et étendue : matrice d'erreurs, arrêt sûr, commandes G-Code.
+
+Le robot embarque un Raspberry Pi 5 sous Linux et une détection YOLOv5 entraînée sur Roboflow (plus de 90 %).

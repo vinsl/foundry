@@ -12,5 +12,8 @@ links:
   - { label: "Plateforme haute disponibilité", url: "https://github.com/vinsl/aws-high-availability-web-platform" }
 bricks: [repo-stats-flotte, diagram-flotte, thumbnail-flotte, chapter-flotte]
 confidential: false
+draft: true  # brouillon de Claude à partir de tes faits : réécris puis supprime cette ligne
 ---
-<!-- À écrire par Vincent. Honnêteté : Fleet Console a été conçue et pilotée par toi (architecture, décisions, sécurité, tests de charge), code écrit par IA ; les projets HTCondor et AWS ont été construits en apprentissage guidé. -->
+Des projets personnels pour apprendre l'infrastructure : une ferme de calcul HTCondor et des plateformes AWS, construites en apprentissage guidé par une IA.
+
+Robot Fleet Console : j'ai fait le cadrage, l'architecture, les décisions, la sécurité et les tests ; le code a été écrit entièrement par une IA.

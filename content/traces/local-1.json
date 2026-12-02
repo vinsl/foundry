@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-02T20-12-55Z",
+  "commit": "82f0b11",
+  "ci_url": "",
+  "started_at": "2026-12-02T20:12:55Z",
+  "workers": [
+    {
+      "id": "L_0",
+      "type": "L",
+      "memory_mb": 3008
+    },
+    {
+      "id": "L_1",
+      "type": "L",
+      "memory_mb": 3008
+    },
+    {
+      "id": "L_2",
+      "type": "L",
+      "memory_mb": 3008
+    },
+    {
+      "id": "M_0",
+      "type": "M",
+      "memory_mb": 1769
+    },
+    {
+      "id": "M_1",
+      "type": "M",
+      "memory_mb": 1769
+    },
+    {
+      "id": "M_2",
+      "type": "M",
+      "memory_mb": 1769
+    },
+    {
+      "id": "S_0",
+      "type": "S",
+      "memory_mb": 512
+    },
+    {
+      "id": "S_1",
+      "type": "S",
+      "memory_mb": 512
+    },
+    {
+      "id": "S_2",
+      "type": "S",
+      "memory_mb": 512
+    }
+  ],
+  "jobs": [
+    {
+      "id": "cv-pdf",
+      "chapter": "global",
+      "type": "cv-pdf",
+      "deps": [],
+      "worker": "L_0",
+      "cold_start_s": 0.0,
+      "start_s": 0.934,
+      "end_s": 6.583,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-capteur",
+      "chapter": "capteur",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 0.938,
+      "end_s": 1.022,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-ecole",
+      "chapter": "ecole",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 0.966,
+      "end_s": 1.089,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-capteur",
+      "chapter": "capteur",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 0.967,
+      "end_s": 1.627,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-robot",
+      "chapter": "robot",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 0.971,
+      "end_s": 1.046,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "S_0",
+      "cold_start_s": 0.0,
+      "start_s": 0.972,
+      "end_s": 2.129,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-flotte",
+      "chapter": "flotte",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 1.024,
+      "end_s": 2.006,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.059,
+      "end_s": 1.127,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-recherche",
+      "chapter": "recherche",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 1.093,
+      "end_s": 1.155,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-robot",
+      "chapter": "robot",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 1.181,
+      "end_s": 2.096,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-flotte",
+      "chapter": "flotte",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_1",
+      "cold_start_s": 0.109,
+      "start_s": 1.21,
+      "end_s": 1.738,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-robot",
+      "chapter": "robot",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_1",
+      "cold_start_s": 0.131,
+      "start_s": 1.231,
+      "end_s": 3.058,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-ecole",
+      "chapter": "ecole",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.115,
+      "start_s": 1.257,
+      "end_s": 2.551,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-ecole",
+      "chapter": "ecole",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.658,
+      "end_s": 2.152,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-flotte",
+      "chapter": "flotte",
+      "type": "diagram",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.131,
+      "end_s": 2.513,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-catalog",
+      "chapter": "global",
+      "type": "scene-catalog",
+      "deps": [],
+      "worker": "S_0",
+      "cold_start_s": 0.0,
+      "start_s": 2.166,
+      "end_s": 2.278,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-capteur",
+      "chapter": "capteur",
+      "type": "chapter-scene",
+      "deps": [
+        "diagram-capteur",
+        "thumbnail-capteur"
+      ],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.176,
+      "end_s": 2.351,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-flotte",
+      "chapter": "flotte",
+      "type": "chapter-scene",
+      "deps": [
+        "repo-stats-flotte",
+        "diagram-flotte",
+        "thumbnail-flotte"
+      ],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 2.539,
+      "end_s": 2.752,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-labo",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.541,
+      "end_s": 2.612,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "diagram",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.583,
+      "end_s": 3.137,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-atelier",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.643,
+      "end_s": 2.69,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-default",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.714,
+      "end_s": 2.784,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-flotte",
+      "chapter": "flotte",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-flotte"
+      ],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 2.779,
+      "end_s": 2.895,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-recherche",
+      "chapter": "recherche",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 3.09,
+      "end_s": 3.481,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-data",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 3.162,
+      "end_s": 3.234,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "chapter-scene",
+      "deps": [
+        "repo-stats-chef-d-orchestre",
+        "diagram-chef-d-orchestre",
+        "thumbnail-chef-d-orchestre"
+      ],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 3.166,
+      "end_s": 3.34,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-serveurs",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 3.265,
+      "end_s": 3.337,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-chef-d-orchestre"
+      ],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 3.368,
+      "end_s": 3.487,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-robot",
+      "chapter": "robot",
+      "type": "chapter-scene",
+      "deps": [
+        "diagram-robot",
+        "thumbnail-robot",
+        "repo-stats-robot"
+      ],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 3.506,
+      "end_s": 3.726,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-recherche",
+      "chapter": "recherche",
+      "type": "chapter-scene",
+      "deps": [
+        "diagram-recherche",
+        "thumbnail-recherche"
+      ],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 3.509,
+      "end_s": 3.688,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-ecole",
+      "chapter": "ecole",
+      "type": "chapter-scene",
+      "deps": [
+        "repo-stats-ecole",
+        "diagram-ecole",
+        "thumbnail-ecole"
+      ],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 3.711,
+      "end_s": 3.995,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-robot",
+      "chapter": "robot",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-robot"
+      ],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 3.751,
+      "end_s": 3.913,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-recherche",
+      "chapter": "recherche",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-recherche"
+      ],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 3.939,
+      "end_s": 4.094,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-ecole",
+      "chapter": "ecole",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-ecole"
+      ],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 4.019,
+      "end_s": 4.171,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-capteur",
+      "chapter": "capteur",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-capteur"
+      ],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 4.022,
+      "end_s": 4.215,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "manifest",
+      "chapter": "global",
+      "type": "manifest",
+      "deps": [
+        "chapter-robot",
+        "chapter-capteur",
+        "chapter-recherche",
+        "chapter-ecole",
+        "chapter-flotte",
+        "chapter-chef-d-orchestre",
+        "scene-catalog",
+        "cv-pdf",
+        "scene-assets-labo",
+        "scene-assets-data",
+        "scene-assets-atelier",
+        "scene-assets-serveurs",
+        "scene-assets-default"
+      ],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 6.613,
+      "end_s": 7.677,
+      "status": "ok",
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "makespan_s": 7.677,
+    "cost_usd": 0.00062226,
+    "naive_makespan_s": 10.112,
+    "naive_cost_usd": 0.00062086
+  }
+}

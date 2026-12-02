@@ -1,0 +1,12 @@
+/* MVP volontairement nu : le design (phase 7) remplace ce fichier. */
+:root { --accent: #6b7280; font-family: system-ui, sans-serif; line-height: 1.5; }
+main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+section { margin-bottom: 4rem; }
+img { max-width: 100%; height: auto; }
+.proof { color: #6b7280; font-size: 0.85rem; }
+.lane { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2px; }
+.lane > b { width: 3rem; font-size: 0.8rem; }
+.track { position: relative; flex: 1; height: 1.4rem; background: #f3f4f6; }
+.bar { position: absolute; top: 0; bottom: 0; background: var(--accent); color: #fff; font-size: 0.7rem;
+  overflow: hidden; white-space: nowrap; min-width: 2px; border-right: 1px solid #fff; }
+label { display: block; margin-bottom: 0.5rem; }

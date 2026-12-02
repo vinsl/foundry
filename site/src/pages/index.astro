@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import MakingOf from "../components/MakingOf.astro";
+import Scene from "../components/Scene.astro";
+import build from "../generated/build.json";
+
+const { trace, bricks } = build;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const chapters = (await getCollection("chapters")).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(chapters.map(async (c) => ({ ...c.data, ...(await render(c)) })));
+const job = (id) => trace?.jobs.find((j) => j.id === id);
+---
+<Base title="Vincent Lucas — Foundry">
+  <h1>Vincent Lucas</h1>
+  <p>Junior DevOps &amp; Cloud Engineer.
+    {bricks["cv.pdf"] && <a href={`${base}/data/bricks/cv.pdf`}>CV (PDF)</a>}
+  </p>
+  {rendered.map(({ slug, title, robot, period, place, links, draft, Content }) => {
+    const diagram = job(`diagram-${slug}`);
+    return (
+      <section id={slug}>
+        <h2>{title}</h2>
+        <p>{place} · {period}<br /><em>{robot}</em></p>
+        {draft && <p class="proof">Texte provisoire.</p>}
+        <Content />
+        {bricks[`diagram-${slug}.svg`] && <img src={`${base}/data/bricks/diagram-${slug}.svg`} alt={`Schéma : ${title}`} />}
+        {diagram && (
+          <p class="proof">
+            Schéma généré par l'ouvrier {diagram.worker} en {(diagram.end_s - diagram.start_s).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} s.
+          </p>
+        )}
+        {links.length > 0 && <ul>{links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+      </section>
+    );
+  })}
+  <section id="revelation">
+    <h2>Tout ce que vous venez de lire a été construit par mon équipe</h2>
+    <MakingOf trace={trace} />
+  </section>
+  <section id="suite">
+    <h2>À vous d'écrire la suite</h2>
+    <Scene />
+  </section>
+</Base>

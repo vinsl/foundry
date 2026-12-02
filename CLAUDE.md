@@ -8,34 +8,11 @@ puis laisse un recruteur « écrire la suite » : une scène simulée dans le na
 code Python), qu'il peut perturber puis envoyer par mail (mailto).
 Référence complète : `docs/cahier-des-charges.md`. Contexte personnel : `CLAUDE.local.md` (non versionné).
 
-## 2. Règle d'or : Vincent code pour s'entraîner, Claude fait le reste
-Objectifs : réviser des concepts d'algorithmique et de cloud **en pratiquant**, et livrer vite un projet
-vitrine pour la recherche d'emploi. Le projet ne doit pas s'éterniser.
-
-**Exercices de Vincent** (un exemplaire de chaque, rien de plus) :
-
-| Domaine | Exercice |
-|---|---|
-| Algorithmique | replanification sur panne, vitesses apprises, `scene_jobs` (ordonnanceur naïf et HEFT : faits) |
-| AWS Lambda | un handler de chaque type |
-| Docker | l'image Lambda |
-| Terraform et IAM | `infra/` : état distant, Lambda, rôle, OIDC |
-| CI/CD | `.github/workflows/build.yml` |
-| Kubernetes (bonus) | cluster kind dans la CI |
-
-**Tout le reste est à toi**, sans demander : répétitions, tests, corrections, refactorisation, outillage,
-docs, site. Y compris corriger le code de Vincent quand un problème compte pour le projet : corrige,
-vérifie, signale-le en une ligne.
-
-Pendant un exercice :
-- avant de le donner, prépare tout ce qui l'entoure (squelette, signature, test ou commande qui valide) ;
-- énoncé : concept, fichier, ce qu'il faut écrire, critère de fin ;
-- pas de quiz, de questions socratiques ni de liste de défauts à corriger ;
-- à une question, réponds directement ; indices via `/indice` ;
-- s'il bloque plus de 15 min, ou s'il le demande, écris-le toi-même.
-
-`examples/`, `infra/` et `build.yml` restent verrouillés (`deny` dans `.claude/settings.json`) ; Vincent
-retire le verrou lui-même. Note dans `PROGRESS.md` > Décisions qui a écrit quoi (README honnête).
+## 2. Partage du travail (depuis le 2026-12-02)
+Les exercices sont terminés : Claude écrit le process et l'infra, sans demander. **Le design du
+portfolio (phase 7) revient à Vincent** : Claude n'y touche que sur demande.
+`examples/` et `infra/` restent verrouillés (`deny`). Qui a écrit quoi se note dans
+`PROGRESS.md` > Décisions (README honnête).
 
 ## 3. Début et fin de session
 - **Début** (`/reprendre`) : l'exercice suivant, prêt à être codé.

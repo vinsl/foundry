@@ -1,7 +1,9 @@
-# site/ — portfolio (phases 6 et 7, faites par Claude)
+# site/ — portfolio
 
-Vide tant que le jour 5 n'est pas coché dans `PROGRESS.md`.
+MVP (phase 6, écrit par Claude) : fonctionnel et volontairement nu. Le design (phase 7) revient à Vincent.
 
-- Phase 6 (MVP) : Astro avec une collection Markdown qui lit `../content/chapters/*.md`, un making-of qui rejoue `trace.json`, la scène recruteur fonctionnelle (Pyodide + wheel `foundry`, `mailto:`). Déployé sur GitHub Pages par `.github/workflows/pages.yml`.
-- Phase 7 (design) : direction artistique « robot qui grandit », animations, responsive, accessibilité.
-- Plus tard : S3 + CloudFront.
+- `make site` à la racine : wheel, build Astro dans `site/dist`, test Pyodide.
+- En local : `make construire` (ou l'artefact de la CI dans `build/run`), `make site`, puis `cd site && npm run dev`.
+- Textes : `../content/chapters/*.md`. Styles : `src/styles/main.css`. Page : `src/pages/index.astro`.
+- `src/components/MakingOf.astro` rejoue `trace.json` ; `Scene.astro` et `src/scripts/` pilotent la scène.
+- Les briques `scene.json` (docs/scenes.md) sont publiées dans `data/bricks/` mais pas encore dessinées.

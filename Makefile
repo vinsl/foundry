@@ -2,7 +2,7 @@
 # Couverture minimale exigée sur src/foundry (cahier des charges).
 COV_MIN ?= 80
 
-.PHONY: construire image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan tf-state-check image-push lambdas-check oidc-check infra-scan lambdas-update build-check whoami
+.PHONY: construire image image-scan install lint fmt test check plan wheel tf-fmt tf-validate tf-plan tf-state-check image-push lambdas-check oidc-check infra-scan lambdas-update build-check site whoami
 
 install:
 	pip install --user -e '.[dev]'
@@ -62,6 +62,10 @@ lambdas-update:
 
 build-check:
 	scripts/check_build.sh
+
+site:
+	rm -rf dist && python -m build --wheel
+	cd site && npm ci && npm run build && npm test
 
 tf-plan:
 	terraform -chdir=infra plan

@@ -8,5 +8,8 @@ place: "Pellenc, Pertuis (stage ISMIN 1re année, service R&T)"
 links: []
 bricks: [diagram-capteur, thumbnail-capteur, chapter-capteur]
 confidential: true   # rapport sous note de confidentialité : citer le sujet seulement, aucun chiffre ni détail
+draft: true  # brouillon de Claude à partir de tes faits : réécris puis supprime cette ligne
 ---
-<!-- À écrire par Vincent (5 à 8 lignes) : le sujet (vision 3D TOF pour la robotique agricole), ce que tu as fait (veille, tests labo et extérieur, ROS/Gazebo encadré), ce que le robot y a appris. Pas de chiffre ni de détail technique confidentiel. -->
+Stage de 4 semaines au service R&T de Pellenc, sur la vision 3D par temps de vol (TOF) pour la robotique agricole : veille, essais en laboratoire et en extérieur, et prise en main encadrée de ROS et Gazebo.
+
+Le détail du travail est couvert par une note de confidentialité.

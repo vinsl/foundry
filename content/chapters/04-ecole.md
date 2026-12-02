@@ -10,5 +10,8 @@ links:
   - { label: "Brochure", url: "https://vinsl.github.io/class-allocation-tool" }
 bricks: [repo-stats-ecole, diagram-ecole, thumbnail-ecole, chapter-ecole]
 confidential: false
+draft: true  # brouillon de Claude à partir de tes faits : réécris puis supprime cette ligne
 ---
-<!-- À écrire par Vincent : 1 300 élèves répartis, 98 % des critères satisfaits, environ 50 heures d'enseignants économisées par an, déploiement sur le serveur Linux de l'école. -->
+En freelance pour le lycée Condorcet de Sydney : un outil de répartition des classes pour 1 300 élèves, 98 % des critères satisfaits et environ 50 heures d'enseignants économisées par an, déployé sur le serveur Linux de l'école.
+
+Le code appartient à l'établissement ; le dépôt public est une étude de cas.

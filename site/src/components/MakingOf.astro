@@ -1,0 +1,45 @@
+---
+// Replay brut de la dernière construction réelle (trace.json).
+const { trace } = Astro.props;
+const total = trace?.totals.makespan_s || 1;
+const pct = (s) => `${(100 * s) / total}%`;
+const fr = (n, digits = 1) => n.toLocaleString("fr-FR", { maximumFractionDigits: digits });
+---
+{trace ? (
+  <div>
+    <p>
+      Construction du {new Date(trace.started_at).toLocaleDateString("fr-FR", { dateStyle: "long" })},
+      commit <code>{trace.commit}</code> : {trace.jobs.length} tâches en {fr(trace.totals.makespan_s)} s
+      pour {fr(trace.totals.cost_usd, 6)} $.
+      {trace.totals.naive_makespan_s && <>Plan naïf calculé sur les mêmes durées : {fr(trace.totals.naive_makespan_s)} s.</>}
+    </p>
+    <p>
+      {trace.ci_url && <a href={trace.ci_url}>Voir l'exécution CI</a>}
+      <a href={`${import.meta.env.BASE_URL}/data/trace.json`}>trace.json</a>
+    </p>
+    <button type="button" id="replay">Rejouer</button>
+    <div id="timeline">
+      {trace.workers.map((worker) => (
+        <div class="lane">
+          <b>{worker.id}</b>
+          <div class="track">
+            {trace.jobs.filter((job) => job.worker === worker.id).map((job) => (
+              <span class="bar" title={`${job.id} : ${fr(job.end_s - job.start_s, 2)} s`}
+                style={`left:${pct(job.start_s)};width:${pct(job.end_s - job.start_s)}`}
+                data-start={job.start_s}>{job.id}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+) : <p>Aucune construction disponible dans cette version.</p>}
+<script>
+  // rejoue à la vitesse réelle : chaque barre apparaît à son instant de début
+  document.getElementById("replay")?.addEventListener("click", () => {
+    for (const bar of document.querySelectorAll<HTMLElement>("#timeline .bar")) {
+      bar.style.visibility = "hidden";
+      setTimeout(() => (bar.style.visibility = "visible"), Number(bar.dataset.start) * 1000);
+    }
+  });
+</script>

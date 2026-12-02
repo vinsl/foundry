@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-02T20-13-17Z",
+  "commit": "82f0b11",
+  "ci_url": "",
+  "started_at": "2026-12-02T20:13:17Z",
+  "workers": [
+    {
+      "id": "L_0",
+      "type": "L",
+      "memory_mb": 3008
+    },
+    {
+      "id": "L_1",
+      "type": "L",
+      "memory_mb": 3008
+    },
+    {
+      "id": "L_2",
+      "type": "L",
+      "memory_mb": 3008
+    },
+    {
+      "id": "M_0",
+      "type": "M",
+      "memory_mb": 1769
+    },
+    {
+      "id": "M_1",
+      "type": "M",
+      "memory_mb": 1769
+    },
+    {
+      "id": "M_2",
+      "type": "M",
+      "memory_mb": 1769
+    },
+    {
+      "id": "S_0",
+      "type": "S",
+      "memory_mb": 512
+    },
+    {
+      "id": "S_1",
+      "type": "S",
+      "memory_mb": 512
+    },
+    {
+      "id": "S_2",
+      "type": "S",
+      "memory_mb": 512
+    }
+  ],
+  "jobs": [
+    {
+      "id": "diagram-recherche",
+      "chapter": "recherche",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 0.8,
+      "end_s": 1.285,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 0.906,
+      "end_s": 1.834,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-ecole",
+      "chapter": "ecole",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 0.908,
+      "end_s": 1.77,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-flotte",
+      "chapter": "flotte",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 0.909,
+      "end_s": 1.988,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-ecole",
+      "chapter": "ecole",
+      "type": "diagram",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 0.91,
+      "end_s": 1.371,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "cv-pdf",
+      "chapter": "global",
+      "type": "cv-pdf",
+      "deps": [],
+      "worker": "L_0",
+      "cold_start_s": 0.0,
+      "start_s": 0.912,
+      "end_s": 1.87,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-flotte",
+      "chapter": "flotte",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 0.914,
+      "end_s": 1.431,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_0",
+      "cold_start_s": 0.0,
+      "start_s": 0.918,
+      "end_s": 1.303,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "repo-stats-robot",
+      "chapter": "robot",
+      "type": "repo-stats",
+      "deps": [],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 0.92,
+      "end_s": 1.757,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-catalog",
+      "chapter": "global",
+      "type": "scene-catalog",
+      "deps": [],
+      "worker": "S_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.32,
+      "end_s": 1.387,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-capteur",
+      "chapter": "capteur",
+      "type": "diagram",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.397,
+      "end_s": 1.599,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "diagram-robot",
+      "chapter": "robot",
+      "type": "diagram",
+      "deps": [],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 1.458,
+      "end_s": 1.965,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-flotte",
+      "chapter": "flotte",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.624,
+      "end_s": 1.681,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.709,
+      "end_s": 1.763,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-robot",
+      "chapter": "robot",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 1.788,
+      "end_s": 1.852,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-capteur",
+      "chapter": "capteur",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.79,
+      "end_s": 1.848,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-ecole",
+      "chapter": "ecole",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 1.857,
+      "end_s": 1.906,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "chapter-scene",
+      "deps": [
+        "repo-stats-chef-d-orchestre",
+        "diagram-chef-d-orchestre",
+        "thumbnail-chef-d-orchestre"
+      ],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 1.878,
+      "end_s": 2.058,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-capteur",
+      "chapter": "capteur",
+      "type": "chapter-scene",
+      "deps": [
+        "diagram-capteur",
+        "thumbnail-capteur"
+      ],
+      "worker": "S_0",
+      "cold_start_s": 0.0,
+      "start_s": 1.883,
+      "end_s": 2.028,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "thumbnail-recherche",
+      "chapter": "recherche",
+      "type": "thumbnail",
+      "deps": [],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 1.93,
+      "end_s": 1.999,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-ecole",
+      "chapter": "ecole",
+      "type": "chapter-scene",
+      "deps": [
+        "repo-stats-ecole",
+        "diagram-ecole",
+        "thumbnail-ecole"
+      ],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 1.932,
+      "end_s": 2.103,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-flotte",
+      "chapter": "flotte",
+      "type": "chapter-scene",
+      "deps": [
+        "repo-stats-flotte",
+        "diagram-flotte",
+        "thumbnail-flotte"
+      ],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.009,
+      "end_s": 2.159,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-recherche",
+      "chapter": "recherche",
+      "type": "chapter-scene",
+      "deps": [
+        "diagram-recherche",
+        "thumbnail-recherche"
+      ],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.025,
+      "end_s": 2.132,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-scene-robot",
+      "chapter": "robot",
+      "type": "chapter-scene",
+      "deps": [
+        "diagram-robot",
+        "thumbnail-robot",
+        "repo-stats-robot"
+      ],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.029,
+      "end_s": 2.19,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-chef-d-orchestre",
+      "chapter": "chef-d-orchestre",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-chef-d-orchestre"
+      ],
+      "worker": "S_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.084,
+      "end_s": 2.25,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-recherche",
+      "chapter": "recherche",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-recherche"
+      ],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.158,
+      "end_s": 2.282,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-capteur",
+      "chapter": "capteur",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-capteur"
+      ],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.182,
+      "end_s": 2.294,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-flotte",
+      "chapter": "flotte",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-flotte"
+      ],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 2.185,
+      "end_s": 2.311,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-ecole",
+      "chapter": "ecole",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-ecole"
+      ],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.211,
+      "end_s": 2.349,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "chapter-robot",
+      "chapter": "robot",
+      "type": "chapter",
+      "deps": [
+        "chapter-scene-robot"
+      ],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.215,
+      "end_s": 2.33,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-default",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.309,
+      "end_s": 2.383,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-serveurs",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "L_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.316,
+      "end_s": 2.371,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-atelier",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "M_0",
+      "cold_start_s": 0.0,
+      "start_s": 2.334,
+      "end_s": 2.391,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-data",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "M_2",
+      "cold_start_s": 0.0,
+      "start_s": 2.367,
+      "end_s": 2.437,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "scene-assets-labo",
+      "chapter": "global",
+      "type": "scene-assets",
+      "deps": [],
+      "worker": "M_1",
+      "cold_start_s": 0.0,
+      "start_s": 2.373,
+      "end_s": 2.443,
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "id": "manifest",
+      "chapter": "global",
+      "type": "manifest",
+      "deps": [
+        "chapter-robot",
+        "chapter-capteur",
+        "chapter-recherche",
+        "chapter-ecole",
+        "chapter-flotte",
+        "chapter-chef-d-orchestre",
+        "scene-catalog",
+        "cv-pdf",
+        "scene-assets-labo",
+        "scene-assets-data",
+        "scene-assets-atelier",
+        "scene-assets-serveurs",
+        "scene-assets-default"
+      ],
+      "worker": "L_0",
+      "cold_start_s": 0.0,
+      "start_s": 2.475,
+      "end_s": 3.462,
+      "status": "ok",
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "makespan_s": 3.462,
+    "cost_usd": 0.00035289,
+    "naive_makespan_s": 2.974,
+    "naive_cost_usd": 0.00028358
+  }
+}

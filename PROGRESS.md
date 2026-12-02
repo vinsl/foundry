@@ -1,12 +1,12 @@
 # PROGRESS — Foundry
 
 ## Statut
-- Phase en cours : 5 — Jour 5, apprentissage, scène, mesures
+- Phase en cours : 6 terminée en local ; reste la publication, puis la phase 7 (design, Vincent)
 - Budget de code de Vincent : 30 h (5 jours × 6 h) · consommé : environ 15,5 h
 - Dernière session : 2026-12-02
 
 ## Prochaine action
-Jour 5, exercice : vitesses apprises des traces précédentes.
+Activer Pages (Settings > Pages > Source : GitHub Actions), `git push`, vérifier https://vinsl.github.io/foundry/ ; réécrire les textes `draft: true` ; puis design.
 
 ## Feuille de route
 
@@ -48,20 +48,20 @@ Jour 5, exercice : vitesses apprises des traces précédentes.
 - [x] Un push sur `main` produit une vraie trace
 
 ### Jour 5 — Apprentissage, scène, mesures (Vincent)
-- [ ] Vitesses apprises des traces précédentes
-- [ ] `scene_jobs(company, role, project)` (tâches de la scène recruteur)
-- [ ] 5 vraies exécutions comparées au naïf, chiffres notés ici
-- [ ] Wheel testé sous Pyodide (< 1 s pour planifier)
-- [ ] README (schéma, chiffres, « Hand-written, AI-reviewed »), 3 ADR
+- [x] Vitesses apprises des traces précédentes
+- [x] `scene_jobs(company, role, project)` (tâches de la scène recruteur)
+- [x] 5 vraies exécutions comparées au naïf, chiffres notés ici
+- [x] Wheel testé sous Pyodide (< 1 s pour planifier)
+- [x] README (schéma, chiffres, « Hand-written, AI-reviewed »), 3 ADR
 
 ### Bonus — Kubernetes dans la CI (½ jour, coupé en premier)
 - [ ] Cluster kind dans la CI, une partie des ouvriers en pods
 
 ### Phase 6 — Portfolio MVP (Claude)
-- [ ] Site statique minimal (Astro, collections Markdown) qui lit `content/chapters/*.md`
+- [x] Site statique minimal (Astro, collections Markdown) qui lit `content/chapters/*.md`
 - [ ] Déploiement GitHub Pages (`pages.yml`) avec les briques et `trace.json`
-- [ ] Making-of : replay brut de `trace.json` (sans design)
-- [ ] Scène recruteur fonctionnelle : formulaire, Pyodide + wheel, mailto avec lien de scène
+- [x] Making-of : replay brut de `trace.json` (sans design)
+- [x] Scène recruteur fonctionnelle : formulaire, Pyodide + wheel, mailto avec lien de scène
 
 ### Phase 7 — Design du portfolio (Claude, en dernier)
 - [ ] Direction artistique (robot qui grandit), animations, responsive, accessibilité
@@ -76,6 +76,8 @@ Jour 5, exercice : vitesses apprises des traces précédentes.
 - 2026-12-02, essai non publiable (un seul, instances déjà chaudes, lancé du codespace, dépôt de remplacement pour un `repo-stats`) : 36 tâches en 4,0 s contre 7,0 s en naïf calculé ; 0,00038 $ contre 0,00035 $.
 - 2026-12-02, en local (pas sur Lambda) : compilation du CV 1,0 s ; image Lambda 1,49 Go.
 - 2026-12-02, première construction par GitHub Actions (commit 28ea260, exécution 46956643753) : 6,2 s contre 7,3 s en naïf calculé (gain 15 %) ; 0,00064 $ contre 0,00062 $.
+- 2026-12-02, 5 constructions réelles d'affilée (du codespace, `content/traces/local-*.json`), HEFT mesuré / naïf calculé : 7,7/10,1 s (à froid) ; 3,5/7,1 ; 3,3/3,1 ; 3,5/3,0 ; 3,2/3,0. HEFT ne bat pas le naïf sur les 3 dernières (tâches courtes, latence réseau comptée pour HEFT seulement).
+- 2026-12-02 : wheel sous Pyodide (Node) : scène planifiée avec panne en 17 ms.
 
 ## Décisions
 - 2026-11-27 : à la demande de Vincent, les tâches répétitives des chapitres `capteur`, `recherche`, `ecole`, `flotte` et `chef-d-orchestre` de `examples/portfolio.json` sont rédigées par Claude et copiées par Vincent (à mentionner honnêtement dans le README) ; `robot` et les tâches globales sont de Vincent.
@@ -123,6 +125,9 @@ Jour 5, exercice : vitesses apprises des traces précédentes.
 - 2026-12-02 : scripts `scan_infra`, `update_lambdas`, `check_build` et `.checkov.yaml` (écarts Checkov justifiés) écrits par Claude. Publication des briques au jour 4 = artefact Actions ; Pages en phase 6.
 - 2026-12-02 : `build.yml` écrit par Claude à la demande de Vincent (verrou retiré par Vincent) ; ce n’est pas un exercice fait par Vincent. ARN du rôle CI dans la variable de dépôt `AWS_ROLE_ARN`.
 
+- 2026-12-02 : à la demande de Vincent, fin des exercices : vitesses apprises, `scene_jobs`, flotte, site MVP, déploiement Pages, README et ADR 0003 écrits par Claude. Bonus Kubernetes coupé. Phase 7 (design) à Vincent.
+- 2026-12-02 : textes des chapitres = brouillons de Claude tirés des faits (`draft: true`). `trace.json`, briques et CV publiés avec le site ; adresse mail du CV public dans le `mailto:`.
+
 ## Journal
 (une ligne par session : date · durée de code · fait · tests · prochaine action)
 - 2026-11-27 · 3,5 h · `Job`/`Jobs`, tri de Kahn et détection de cycle, `WorkerType`, `Placement`, `Schedule.makespan` · `make check` vert (6 tests, couverture 73 %, `workers.py` sans test) · algorithme naïf, sur papier d'abord
@@ -135,3 +140,4 @@ Jour 5, exercice : vitesses apprises des traces précédentes.
 - 2026-12-02 · environ 3 h · Terraform jour 3 : état distant, ECR, bucket, 3 Lambdas, rôles, OIDC, jeton SSM, alarmes, `destroy` puis reconstruction · `make check` vert (46 tests, couverture 99 %), `tf-state-check`, `lambdas-check` et `oidc-check` OK · orchestrateur (jour 4)
 - 2026-12-02 · environ 1 h · `Schedule.replan` (Vincent) ; orchestrateur, audit et mise en public, première construction réelle (Claude) · `make check` vert (58 tests, couverture 99 %), `make construire` 36/36 · exercice `build.yml`
 - 2026-12-02 · 0 h · `build.yml`, scans et scripts de CI (Claude), verrou retiré par Vincent · `make check` vert (58 tests, couverture 99 %), syntaxe `build.yml` OK, jamais exécuté sur GitHub · variable `AWS_ROLE_ARN`, push, `make build-check`
+- 2026-12-02 · 0 h · jour 5 et phase 6 (Claude) · `make check` vert, `make site` et scène testée dans Chromium ; pas encore publié · activer Pages et pousser
